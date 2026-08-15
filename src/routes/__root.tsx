@@ -1,0 +1,76 @@
+/// <reference types="vite/client" />
+import { HeadContent, Outlet, Scripts, createRootRoute, redirect } from "@tanstack/react-router";
+import type { ReactNode } from "react";
+
+import appCss from "~/app.css?url";
+import { DefaultCatchBoundary } from "~/components/DefaultCatchBoundary";
+import { AppShell } from "~/components/layout/app-shell";
+import { NotFound } from "~/components/NotFound";
+import { getOnboardingStatus, getSession } from "~/core/auth/auth.functions";
+import { TanStackQueryProvider } from "~/core/integrations/tanstack-query/provider";
+import { seo } from "~/seo";
+
+export const Route = createRootRoute({
+  beforeLoad: async ({ location }) => {
+    const session = await getSession();
+    const isAuthPage = location.pathname === "/login" || location.pathname === "/signup";
+    const isAuthApi = location.pathname.startsWith("/api/auth/");
+    const isOnboardingPage = location.pathname === "/onboarding";
+    if (!session && !isAuthPage && !isAuthApi) {
+      throw redirect({ to: "/login", search: { redirect: location.href } });
+    }
+    if (session && !isAuthApi) {
+      const onboarding = await getOnboardingStatus();
+      if (!onboarding.completed && !isOnboardingPage) throw redirect({ to: "/onboarding" });
+      if (onboarding.completed && isOnboardingPage) throw redirect({ to: "/" });
+      if (isAuthPage) throw redirect({ to: onboarding.completed ? "/" : "/onboarding" });
+    }
+    return { isOnboardingPage, session };
+  },
+  head: () => ({
+    meta: [
+      { charSet: "utf-8" },
+      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "theme-color", content: "#f5f5f7" },
+      ...seo({
+        title: "Nia",
+        description:
+          "Organize your profile, documents, opportunities, and applications in one focused workspace.",
+      }),
+    ],
+    links: [{ rel: "stylesheet", href: appCss }],
+  }),
+  component: RootComponent,
+  errorComponent: DefaultCatchBoundary,
+  notFoundComponent: () => <NotFound />,
+  shellComponent: RootDocument,
+});
+
+function RootComponent() {
+  const { isOnboardingPage, session } = Route.useRouteContext();
+  return (
+    <TanStackQueryProvider>
+      {session && !isOnboardingPage ? (
+        <AppShell>
+          <Outlet />
+        </AppShell>
+      ) : (
+        <Outlet />
+      )}
+    </TanStackQueryProvider>
+  );
+}
+
+function RootDocument({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <HeadContent />
+      </head>
+      <body>
+        {children}
+        <Scripts />
+      </body>
+    </html>
+  );
+}

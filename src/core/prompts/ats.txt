@@ -1,0 +1,1232 @@
+# Practical Guide to Writing ATS-Compatible Resumes and AI Prompts
+
+## Executive summary
+
+The most important finding is that **there is no universal ATS-compliance standard and no meaningful universal "ATS score."** Employers use many different applicant tracking systems, configure them differently, and enable different parsing, search, filtering, ranking, and AI features. LinkedIn's 2026 guidance explicitly warns that generic ATS scores are of questionable value because neither the employer's system nor its configuration is usually known. Modern platforms range from relatively straightforward resume parsing and recruiter keyword search to AI-assisted matching that evaluates related skills and experience. citeturn5view0turn2search1turn3view3
+
+The practical objective is therefore:
+
+> **Make the resume reliably extractable, structurally obvious, truthful, keyword-aligned to the specific job, persuasive to a human, and free of unnecessary parsing risks.**
+
+The evidence converges strongly on a simple architecture: text-based file, single-column layout, conventional headings, contact details in the document body, reverse-chronological experience, recognizable job titles, standard fonts, simple bullets, and no dependence on tables, graphics, text boxes, columns, headers, footers, or images to communicate important information. Greenhouse specifically identifies graphics, images, tables, columns, headers, footers, text boxes, unclear sections, and abbreviated job titles as causes of incomplete parsing. Indeed and UC Berkeley independently recommend essentially the same conservative structure. citeturn3view2turn10search0turn8search2
+
+The second major principle is **tailoring, not keyword stuffing**. Indeed recommends extracting skills, technologies, certifications, job titles, industry terminology, and repeated phrases from each job description, then incorporating the applicable terms naturally in the summary, skills, and experience sections. Oracle Taleo documentation shows why exact terminology can matter: its candidate keyword search can operate on exact matches and Boolean queries. At the same time, Workday describes newer matching systems as capable of understanding similar expressions, while LinkedIn notes that AI-enabled ATS functionality varies substantially. The safest strategy is therefore to preserve important exact phrases from the posting while also writing naturally and supplying contextual evidence. citeturn1search0turn1search4turn7search7turn2search1turn5view0
+
+The third principle is **evidence beats adjectives**. Recruiter guidance published by Glassdoor recommends an action + specific detail + measurable result structure. Stanford's resume guidance similarly emphasizes outcomes and quantification when possible, while Berkeley recommends accomplishments, strong action verbs, and results rather than simple duty lists. citeturn5view1turn8search0turn8search2
+
+The fourth principle concerns file formats: **follow the employer's upload instructions first**. There is no universal winner between DOCX and PDF. Workday/HiredScore, Greenhouse, Jobvite, and Oracle Taleo all support common text-document formats including DOCX and PDF. Indeed currently describes DOCX as the safer general default when no format is specified, while Greenhouse's own MyGreenhouse candidate portal currently recommends PDF for best results. That contradiction is useful evidence that one-size-fits-all advice is bullshit. The sensible default is a clean DOCX when instructions are absent, with a text-based PDF version available when PDF is explicitly accepted or preferred. citeturn2search0turn7search0turn7search1turn7search2turn10search0turn3view3
+
+The fifth principle is that **ATS optimization cannot rescue a qualification mismatch**. Automated rejection may come from knockout application questions rather than resume parsing, such as work authorization, required credentials, location, degree, or certification questions. LinkedIn's 2026 analysis explicitly distinguishes such screening from mythical keyword bots automatically rejecting every imperfect resume. citeturn5view0
+
+### Priority recommendations
+
+| Priority | Recommendation | Why it matters | Evidence strength |
+|---|---|---|---|
+| Critical | Tailor each resume to the actual job description using truthful exact terminology | ATS/search/matching systems and recruiters use requisition-specific qualifications, skills, titles, and terminology | Very strong across Indeed, Workday, Oracle, USAJOBS and recruiter guidance. citeturn1search0turn2search1turn7search7turn4search18turn5view1 |
+| Critical | Use one logical text stream, preferably single-column | Complex layouts can scramble field extraction and reading order | Direct Greenhouse failure documentation plus Indeed and Berkeley guidance. citeturn3view2turn9search4turn8search2 |
+| Critical | Keep name and contact details in the main document body | Header/footer/text-box information can fail to parse | Greenhouse explicitly lists this failure mode. citeturn3view2 |
+| Critical | Use standard section names such as Summary, Experience, Skills, Education | Parsers use structural patterns and recognizable sections to classify information | Indeed, Greenhouse and Berkeley guidance converge on conventional structure. citeturn10search0turn10search11turn8search2 |
+| High | Convert duties into accomplishments with action, scope and result | Improves human evaluation while contextualizing keywords | Glassdoor recruiter guidance, Stanford and Berkeley. citeturn5view1turn8search0turn8search2 |
+| High | Include exact required tools, credentials and terms where genuinely applicable | Recruiter searches can use exact keywords while modern systems may also recognize related expressions | Oracle exact-match search, Indeed keyword guidance, Workday semantic matching. citeturn7search7turn1search4turn2search1 |
+| High | Spell out important acronyms once and include the acronym | Increases compatibility with searches for either representation | Indeed specifically recommends both forms for credentials and terminology. citeturn10search0 |
+| High | Submit the file type requested by the employer | Vendors support different formats and employers can configure acceptable formats | Greenhouse, Workday, Jobvite and Taleo document different capabilities. citeturn7search0turn2search0turn7search1turn7search2 |
+| High | Verify AI-generated text against your factual history | Generative AI can fabricate or exaggerate experience, metrics or credentials | Harvard explicitly recommends accuracy/authenticity review; LinkedIn likewise warns AI output can contain inaccuracies. citeturn9search3turn9search5turn9search7 |
+| Medium | Run a plain-text extraction test before submission | It catches broken reading order, image-only text and missing elements cheaply | Indeed recommends a plain-text preview; recruiter ATS guidance makes the same test practical. citeturn9search4turn0search17 |
+| Avoid | Hidden keywords, white text, copied job descriptions or keyword dumps | Modern systems and recruiters can identify stuffing, and it reduces credibility | LinkedIn and Indeed explicitly discourage these techniques. citeturn5view0turn9search14 |
+
+## Evidence base and ATS operating model
+
+"ATS" is an umbrella term. A modern recruiting stack may perform several distinct operations: accept an application, extract resume fields, store the original document, create a structured candidate profile, allow recruiter searches and filters, apply knockout questions, calculate an AI-assisted relevance score, and present the original resume to a human reviewer. Workday describes parsing engines that extract education, skills, and work history into structured profiles; Greenhouse similarly parses resumes to populate candidate fields; Oracle Taleo exposes candidate keyword searches; and Greenhouse now documents optional AI-assisted Talent Matching. citeturn2search1turn3view2turn7search7turn3view3
+
+This distinction matters because **parseability, searchability, qualification matching and hiring decisions are different problems**. A resume can parse correctly but contain the wrong qualifications; it can contain relevant keywords but parse poorly; it can receive a match score without being automatically rejected; or it can be rejected because the application form contains a mandatory knockout question. Greenhouse states that its Talent Matching score is assistive rather than an automatic hiring decision, while LinkedIn notes that scoring and automatic screening behavior depend on the specific system and employer configuration. citeturn3view3turn5view0
+
+```mermaid
+flowchart LR
+    A[Candidate selects job] --> B[Application form]
+    B --> C[Resume upload]
+    C --> D[Text extraction]
+    D --> E[Field parsing]
+    E --> F[Candidate profile]
+    F --> G[Keyword / Boolean search]
+    F --> H[Skills or AI matching]
+    B --> I[Knockout questions]
+    G --> J[Recruiter review]
+    H --> J
+    I --> J
+    J --> K[Human evaluation]
+```
+
+A useful resume strategy therefore optimizes **four layers simultaneously**:
+
+| Layer | What can go wrong | What the resume should do |
+|---|---|---|
+| Extraction | Text becomes missing or scrambled | Use selectable text and simple reading order. Greenhouse documents failures involving images, columns, headers, footers and text boxes. citeturn3view2 |
+| Classification | Employer, title, dates or education land in the wrong fields | Use recognizable headings, complete job titles and consistent entry structure. citeturn3view2turn10search11 |
+| Retrieval/matching | Relevant experience is expressed using terminology recruiters do not search | Preserve applicable job-description terminology and important variants. citeturn7search7turn1search4 |
+| Human review | Resume contains keywords but no evidence of competence or impact | Connect each critical skill to actions, scope and outcomes. citeturn5view1turn8search2 |
+
+### What "ATS-friendly" should mean
+
+Use the term to mean:
+
+**Parseable + searchable + job-aligned + truthful + human-readable.**
+
+Do not treat it as:
+
+**"A document that achieved 92% on an arbitrary third-party scanner."**
+
+LinkedIn's 2026 job-search guidance is particularly strong on this point: hundreds of systems exist, employers configure them differently, and external scoring tools generally cannot know the ATS configuration used for a particular requisition. citeturn5view0
+
+### A conservative baseline specification
+
+For a conventional non-federal, non-academic resume, the strongest cross-source baseline is:
+
+**One column; selectable text; conventional section headings; reverse-chronological employment; complete job titles; contact information in the body; simple bullets; standard font; no decorative graphics; job-specific terminology; concrete accomplishments; and a supported DOCX or text-based PDF.** This combines direct parsing guidance from Greenhouse with recommendations from Indeed, Workday, Berkeley, and recruiter guidance from Glassdoor. citeturn3view2turn10search0turn2search1turn8search2turn5view1
+
+Federal applications are a separate case. USAJOBS currently has its own resume requirements, recommends PDF for its platform, accepts numerous additional formats, and instructs candidates to address job-announcement qualifications explicitly. Do not blindly apply general private-sector advice to federal applications. citeturn4search3turn4search18
+
+## Resume architecture and prompt-ready templates
+
+A robust default sequence is:
+
+**Header → Professional Summary → Skills → Professional Experience → Education → Certifications → Projects**
+
+For an early-career applicant, Education and Projects can move above Experience when they contain the strongest evidence. For an experienced applicant, Experience normally carries most of the evidence. The core principle is to expose the most relevant qualifications early while keeping section names conventional. Indeed recommends recognizable headings and tailoring the summary, skills and experience to the job; Berkeley similarly recommends aligning skills and accomplishments to employer needs. citeturn10search0turn9search23turn8search2
+
+### Header
+
+**Recommended template**
+
+```text
+FULL NAME
+Target Job Title
+City, State/Country
+Phone | Email | LinkedIn | Portfolio/GitHub if relevant
+```
+
+Keep the data in the main document body rather than Word's header/footer feature. Greenhouse explicitly identifies contact information in headers, footers and text boxes as a potential parsing failure. citeturn3view2
+
+Do not routinely include a photograph, decorative logo, age, marital status or unrelated personal details. USAJOBS, for example, expressly warns against photos and unnecessary personal demographic information in federal resumes; local conventions can differ internationally, so employer or country-specific requirements take precedence. citeturn4search3
+
+**AI instruction**
+
+```text
+Create an ATS-safe resume header using only the factual contact information I provide.
+Do not put any information in document headers, footers, text boxes, tables or images.
+Do not invent URLs, locations, titles or credentials.
+Use plain text and standard punctuation.
+```
+
+### Professional summary
+
+The summary should answer four questions quickly:
+
+**Who are you? How experienced are you? What are your strongest job-relevant capabilities? What measurable or distinctive value have you produced?**
+
+Indeed recommends applying relevant keywords in the summary, while current recruiter guidance published by Glassdoor recommends leading with a strong professional positioning statement and accomplishment rather than an outdated generic objective. citeturn1search0turn5view1
+
+**Template**
+
+```text
+[Target professional identity] with [X years / relevant background] in [domain].
+Experienced in [2-4 high-priority competencies/tools from the job description],
+with a record of [specific business/technical outcome].
+[Optional distinguishing credential/domain scope].
+```
+
+**Weak**
+
+```text
+Hardworking professional seeking an opportunity to grow and use my excellent
+communication and teamwork skills.
+```
+
+**Better**
+
+```text
+Project Manager with 6 years of experience delivering cross-functional technology
+initiatives across product, engineering and operations. Experienced in Agile delivery,
+stakeholder management, budget tracking and Jira, with a record of improving on-time
+delivery and reducing project risk.
+```
+
+Do not manufacture a number merely because quantified summaries sound impressive. Harvard's AI guidance specifically requires AI-generated resume content to remain an accurate and authentic representation of the candidate's experience. citeturn9search3turn9search7
+
+### Experience bullets
+
+The most useful generic framework is:
+
+> **Action + object/scope + method/skill + result/business significance**
+
+This closely tracks Glassdoor's recruiter guidance to use an action verb, specific detail, and measurable result; Stanford emphasizes results and quantification where possible; Berkeley emphasizes outcomes rather than duty lists. citeturn5view1turn8search0turn8search2
+
+**Core formula**
+
+```text
+[Action verb] [what you changed/built/managed] using [skill/tool/method],
+resulting in [measurable outcome or business significance].
+```
+
+**With no available metric**
+
+```text
+[Action verb] [high-complexity responsibility] across [scope],
+enabling/supporting [specific business outcome].
+```
+
+Do **not** invent fake percentages. Complexity, scale, frequency, users, budget, geography, data volume, SLA, team size, transaction volume, or decision responsibility can provide meaningful scope when revenue/cost percentages are unavailable.
+
+**Before**
+
+```text
+Responsible for reports.
+```
+
+**After**
+
+```text
+Automated weekly operations reporting in Power BI and SQL, consolidating data
+from 6 sources and reducing manual preparation from 5 hours to 45 minutes.
+```
+
+**Before**
+
+```text
+Helped customers with technical problems.
+```
+
+**After**
+
+```text
+Resolved Tier 2 customer issues across authentication, API and configuration
+workflows while documenting recurring root causes for engineering escalation.
+```
+
+### Wording patterns by seniority
+
+| Level | Useful pattern | Example |
+|---|---|---|
+| Entry | **Applied [skill] to [task/project], producing [output/result].** | `Analyzed 45,000 transaction records using SQL and Python to identify product-return patterns and build a Tableau dashboard for a capstone project.` |
+| Entry | **Supported [team/process] by [action], improving/enabling [outcome].** | `Supported weekly inventory reconciliation by validating ERP data and investigating discrepancies across 3 locations.` |
+| Mid-level | **Led [initiative/scope] using [methods], delivering [result].** | `Led a cross-functional CRM migration across Sales and Customer Success, coordinating 14 stakeholders and completing cutover 2 weeks ahead of plan.` |
+| Mid-level | **Improved [process/KPI] by [action], resulting in [metric].** | `Redesigned the incident triage workflow and introduced severity-based routing, reducing median first-response time by 32%.` |
+| Senior | **Owned [function/portfolio/budget/team] and set [strategy], producing [business result].** | `Owned regional operations strategy across 5 markets and a 120-person organization, standardizing planning and performance reviews across business units.` |
+| Senior | **Scaled [capability] from [baseline] to [future state] while [constraint/result].** | `Scaled the implementation function from 8 to 27 specialists while maintaining customer launch SLAs during 70% year-over-year volume growth.` |
+| Executive | **Defined [enterprise strategy] across [scope], aligning [stakeholders] around [business objective].** | `Defined enterprise data-governance strategy across Finance, Operations and Technology, establishing common ownership and reporting standards.` |
+
+### Wording patterns by work type
+
+| Work type | Strong verbs and structures |
+|---|---|
+| Engineering/technical | `Designed`, `implemented`, `automated`, `refactored`, `migrated`, `optimized`, `deployed`, `integrated`, `diagnosed`, `secured` |
+| Data/analysis | `Analyzed`, `modeled`, `forecasted`, `validated`, `segmented`, `visualized`, `identified`, `measured` |
+| Product/project | `Led`, `launched`, `prioritized`, `coordinated`, `delivered`, `defined`, `planned`, `facilitated` |
+| Operations | `Streamlined`, `standardized`, `reduced`, `improved`, `implemented`, `consolidated`, `resolved` |
+| Sales | `Generated`, `closed`, `expanded`, `negotiated`, `prospected`, `retained`, `grew` |
+| Marketing | `Launched`, `optimized`, `increased`, `positioned`, `segmented`, `converted`, `tested` |
+| Leadership | `Directed`, `scaled`, `established`, `transformed`, `allocated`, `mentored`, `reorganized` |
+
+Harvard and Berkeley both provide extensive action-verb guidance; the important point is to choose the verb that accurately describes the candidate's actual contribution rather than inflating participation into ownership. citeturn8search1turn8search3turn8search2
+
+### Skills
+
+Treat Skills as a **search index**, not a dumping ground.
+
+**Recommended structure**
+
+```text
+SKILLS
+
+Core: Project Management, Stakeholder Management, Process Improvement, Risk Management
+Tools: Jira, Microsoft Project, Excel, Power BI
+Methods: Agile, Scrum, Waterfall
+Domain: SaaS Implementation, Customer Onboarding
+Languages: English (Fluent), French (Professional)
+```
+
+Relevant skills should also appear in experience bullets where they have actually been used. Indeed recommends distributing job-relevant keywords through summary, skills and work experience rather than relying on an isolated keyword list. citeturn1search0turn1search4
+
+Avoid skill bars such as:
+
+```text
+Python █████████ 90%
+Leadership ████████ 80%
+```
+
+They create unnecessary graphical parsing risk and usually communicate less than contextual evidence. Greenhouse explicitly documents graphics and complex layouts as parsing hazards. citeturn3view2
+
+### Education
+
+**Template**
+
+```text
+EDUCATION
+
+Bachelor of Science in Computer Science
+University Name, City, Country
+Graduated May 2026
+Relevant Coursework: Database Systems, Statistics, Software Engineering
+```
+
+For experienced professionals, omit coursework unless directly relevant. For entry-level applicants, coursework, research, honors and academic projects can provide missing evidence.
+
+When a degree abbreviation matters, including both the full form and acronym once is a sensible matching strategy:
+
+```text
+Master of Business Administration (MBA)
+```
+
+Indeed explicitly recommends combining acronym and spelled-out credential forms when relevant. citeturn10search0
+
+### Certifications
+
+Use the official certification name rather than an invented abbreviation:
+
+```text
+CERTIFICATIONS
+
+Project Management Professional (PMP), Project Management Institute, 2025
+AWS Certified Solutions Architect - Associate, Amazon Web Services, 2026
+```
+
+Certifications can function as hard eligibility criteria, ATS/search terms, and even knockout-question subjects, making accuracy particularly important. LinkedIn notes that knockout questions are commonly configured around mandatory credentials and qualifications. citeturn5view0
+
+### Projects
+
+Projects are especially valuable for early-career candidates, career changers, freelancers, open-source contributors and technical applicants whose paid employment does not fully demonstrate the target skill set.
+
+**Template**
+
+```text
+PROJECT NAME | Role
+Technology/Methods: [relevant keywords]
+
+- Built [thing] using [tools], serving/processing [scope].
+- Implemented [feature/method], improving [result].
+- Collaborated with [stakeholders/contributors] to [result].
+```
+
+Do not bury commercially relevant projects under a creatively named section like "Things I've Built." Use **Projects** or **Selected Projects** so the section remains immediately recognizable. Conventional section naming is consistently recommended by ATS guidance from Indeed and Berkeley. citeturn10search0turn8search2
+
+## Formatting, file types and parsing rules
+
+### Formatting do/don't comparison
+
+| Element | Do | Don't | Evidence |
+|---|---|---|---|
+| Layout | Single logical column | Multi-column newspaper layouts | Greenhouse explicitly identifies columned layouts as a parsing problem; Indeed recommends single-column formatting. citeturn3view2turn9search4 |
+| Contact information | Put it in normal body text | Put essential details only in header/footer/text box | Direct Greenhouse parser warning. citeturn3view2 |
+| Headings | `Summary`, `Experience`, `Skills`, `Education`, `Projects` | `My Journey`, `Toolkit`, `Where I've Made an Impact` | Indeed and Berkeley recommend standard headings. citeturn10search0turn8search2 |
+| Tables | Avoid for core resume information | Build the entire layout using tables | Tables are explicitly cited as potential parsing problems by Greenhouse and Indeed. citeturn3view2turn1search9 |
+| Graphics | Use text | Skill graphs, infographics, logos, photos, charts | Greenhouse documents graphics/photos/word art as parsing risks. citeturn3view2 |
+| Bullets | Standard Word bullet or simple hyphen | Icon fonts, arrows and decorative symbols | Indeed warns against intricate bullet symbols; simple formatting reduces extraction risk. citeturn10search4 |
+| Job titles | `Senior Account Executive` | `Sr. Acct. Exec.` when the full form fits | Greenhouse specifically reports incomplete titles as a parsing problem. citeturn3view2 |
+| Dates | Consistent `Month YYYY - Month YYYY` | Mixing `5/21`, `Summer '22`, `2023.08`, etc. | Indeed's ATS template uses Month/Year ranges; consistency also improves human scanning. citeturn10search8 |
+| Fonts | Arial, Calibri, Times New Roman or other standard readable fonts | Decorative/display/icon fonts | Indeed recommends common fonts; USAJOBS also recommends familiar sans-serif families. citeturn10search0turn4search3 |
+| Body font | Roughly 10-12 pt for conventional resumes | Tiny type to force content onto one page | Indeed recommends 10-12 pt; USAJOBS currently suggests 10 pt body text for its own resumes. citeturn10search0turn4search3 |
+| Text spacing | Normal character spacing | Artificially spaced headings such as `E X P E R I E N C E` | Greenhouse explicitly warns that spaced letters may not be recognized as one word. citeturn3view2 |
+| Images | Portfolio link when visual work matters | Image-only resume | Oracle states image-format resumes may be accepted in one Taleo configuration but will not be parsed; Greenhouse likewise warns against image resumes. citeturn0search18turn3view2 |
+
+### File type comparison
+
+| Format | ATS/vendor support observed | Practical recommendation |
+|---|---|---|
+| **DOCX** | Supported by Workday/HiredScore, Greenhouse, Jobvite and Oracle Taleo. citeturn2search0turn7search0turn7search1turn7search2 | **Best conservative default when the employer gives no instruction.** Indeed currently recommends DOCX as a broadly compatible choice. citeturn10search0 |
+| **Text-based PDF** | Supported by Workday/HiredScore, Greenhouse, Jobvite and Taleo. Greenhouse's MyGreenhouse portal specifically recommends PDF for its own candidates. citeturn2search0turn7search0turn7search1turn7search2turn3view3 | Excellent when explicitly accepted or preferred. Verify text extraction and reading order before submission. |
+| **DOC** | Broad legacy support across the cited ATS platforms. citeturn2search0turn7search0turn7search1turn7search2 | Acceptable legacy fallback, but DOCX is preferable for modern editing and document integrity. |
+| **RTF** | Supported across Workday/HiredScore, Greenhouse, Jobvite and Taleo. citeturn2search0turn7search0turn7search1turn7search2 | Useful fallback, but usually unnecessary if DOCX/PDF is accepted. |
+| **TXT** | Supported by several major systems including Workday/HiredScore, Greenhouse, Jobvite and Taleo. citeturn2search0turn7search0turn7search1turn7search2 | Extremely parseable but visually poor; best used as a diagnostic representation rather than normal submission. |
+| **JPG/PNG or image-only PDF** | Some systems may accept them as attachments, but parsing is unreliable or absent. Oracle explicitly states Taleo Business Edition image resumes are not parsed. citeturn0search18 | **Avoid for standard applications.** |
+| **HTML/other** | Some ATS platforms accept additional formats, but support is inconsistent. Jobvite and Oracle list HTML among supported formats. citeturn7search1turn7search2 | Use only when requested. |
+
+The apparent DOCX-versus-PDF conflict in career advice should therefore be resolved by a hierarchy:
+
+**Employer instruction > platform-specific vendor recommendation > conservative general default.**
+
+For example, Greenhouse currently tells MyGreenhouse candidates that PDF works best in that specific environment, while Indeed's general ATS guidance describes DOCX as the safer default across unknown systems. citeturn3view3turn10search0
+
+### PDF requirements
+
+A PDF is ATS-safe only when the textual content remains machine-extractable and its reading order is sane. A beautiful PDF generated from an image-heavy design tool can still be a terrible resume if copying its contents into a text editor yields missing, duplicated or scrambled text. Greenhouse warns specifically about image-based resumes and complex layouts, while Indeed recommends a plain-text preview as part of ATS validation. citeturn3view2turn9search4
+
+### Fonts
+
+Use something boring and readable:
+
+`Arial`, `Calibri`, `Times New Roman`, `Helvetica`, `Verdana`, `Roboto`, `Open Sans`, or comparable standard fonts.
+
+Indeed recommends Arial, Calibri or Times New Roman for ATS resumes, while USAJOBS recommends familiar sans-serif fonts including Lato, Calibri, Helvetica, Arial, Verdana, Open Sans, Roboto and Noto Sans. citeturn10search0turn4search3
+
+There is no evidence here that Arial magically earns an ATS ranking bonus. The actual goal is stable rendering and human readability.
+
+### Dates
+
+Use one consistent pattern:
+
+```text
+January 2024 - Present
+May 2021 - December 2023
+```
+
+or the more compact:
+
+```text
+Jan 2024 - Present
+May 2021 - Dec 2023
+```
+
+Avoid switching among multiple representations. Indeed's ATS template uses Month/Year ranges, which also makes employment duration obvious to both parsers and humans. citeturn10search8
+
+### Special characters
+
+Normal punctuation is fine. The risk lies primarily in **decorative Unicode glyphs, icon fonts, unusual bullet symbols, letter spacing, and characters being used to substitute for actual words**. Greenhouse directly documents spaced lettering and graphical/word-art formatting as parser problems, while Indeed recommends simple bullets. citeturn3view2turn10search4
+
+Safer:
+
+```text
+Email: person@example.com
+Phone: +1 555 555 5555
+Location: Chicago, IL
+```
+
+Riskier:
+
+```text
+✉ person@example.com  ◆  ☎ +1 555...
+```
+
+### Page count
+
+Page count is primarily a **human communication constraint rather than an ATS parsing rule**. Berkeley recommends a simple one-page resume for most college students and recent graduates but explicitly notes that longer resumes can be appropriate when relevant experience warrants them. citeturn8search2
+
+A good practical rule is:
+
+| Career stage | Working target |
+|---|---|
+| Student / early career | Usually one page |
+| Established professional | One or two pages |
+| Senior/executive with substantial relevant history | Usually two pages |
+| Academic CV | Different document entirely |
+| U.S. federal application | Follow current USAJOBS/agency instructions rather than private-sector conventions. Current federal guidance imposes its own requirements. citeturn4search13turn4search3 |
+
+Do not shrink your resume to 8-point type to obey a mythical one-page ATS rule.
+
+## Keyword strategy, job-description mapping and AI workflow
+
+### The keyword hierarchy
+
+The best keyword research source is the **actual requisition**. Indeed recommends examining duties, requirements, preferred qualifications, tools, credentials, job titles and repeated terminology. USAJOBS similarly tells applicants to review announcements and map their matching skills, experience, training and education to the announcement's language. citeturn1search4turn4search18
+
+Classify terms into these groups:
+
+| Keyword type | Examples | Treatment |
+|---|---|---|
+| Mandatory qualification | `CPA`, `RN`, `PMP`, `5+ years`, `German`, `AWS` | Highest priority. Include only if true. May also correspond to knockout questions. citeturn5view0 |
+| Technical/hard skill | `Python`, `SAP`, `Salesforce`, `Figma`, `SQL` | Use exact spelling in Skills and ideally contextual experience |
+| Method/framework | `Agile`, `ITIL`, `GAAP`, `Lean Six Sigma` | Use exact term if genuinely practiced |
+| Responsibility | `vendor management`, `forecasting`, `customer onboarding` | Demonstrate in accomplishment bullets |
+| Domain | `healthcare`, `fintech`, `B2B SaaS`, `supply chain` | Add where supported by experience |
+| Seniority/scope | `team leadership`, `P&L`, `global`, `enterprise`, `executive stakeholders` | Demonstrate scale, not merely list the phrase |
+| Soft competency | `communication`, `collaboration`, `problem-solving` | Prefer evidence in bullets over unsupported adjective lists |
+| Acronym/full form | `Search Engine Optimization (SEO)` | Include both once when important. citeturn10search0 |
+
+### Keyword strategies compared
+
+| Strategy | Verdict | Why |
+|---|---|---|
+| Exact JD wording where truthful | **Strong** | Oracle's recruiter search can operate on exact matches; Indeed explicitly recommends echoing relevant job-description terminology. citeturn7search7turn1search4 |
+| Exact phrase + contextual evidence | **Best** | Supports searchability while proving actual use. Indeed recommends integrating terms into real experience rather than isolated lists. citeturn1search0 |
+| Acronym + expanded term | **Strong for important credentials/terms** | Covers alternate searches. citeturn10search0 |
+| Natural synonyms in addition to exact term | **Useful** | Modern systems can use semantic matching, but capabilities vary. citeturn2search1turn5view0 |
+| Repeating a critical term several legitimate times | **Reasonable** | A major skill can naturally occur in Summary, Skills and Experience; context matters more than artificial repetition. citeturn1search0 |
+| Copying the whole JD into the resume | **Bad** | LinkedIn notes AI-enabled systems can flag keyword stuffing. citeturn5view0 |
+| Hidden white keywords | **Bad and deceptive** | Indeed explicitly warns against white-font keyword hacks. citeturn9search14 |
+| Generic keyword list unrelated to evidence | **Weak** | Recruiters ultimately evaluate whether experience supports the claimed capability. citeturn5view1 |
+| Chasing a third-party "95% ATS score" | **Misleading optimization target** | LinkedIn notes ATS configurations differ enough that universal scores have questionable validity. citeturn5view0 |
+
+### Job-description mapping process
+
+Start with the job posting, not your existing resume.
+
+```mermaid
+flowchart TD
+    A[Save exact job description] --> B[Extract mandatory requirements]
+    B --> C[Extract responsibilities and tools]
+    C --> D[Rank terms by importance]
+    D --> E[Map each term to factual evidence]
+    E --> F{Evidence exists?}
+    F -- Yes --> G[Choose strongest accomplishment]
+    F -- No --> H[Do not claim it]
+    G --> I[Rewrite summary]
+    I --> J[Reorder skills]
+    J --> K[Rewrite/reorder experience bullets]
+    K --> L[Validate keyword coverage]
+    L --> M[Parseability test]
+    M --> N[Human readability review]
+    N --> O[Submit]
+```
+
+A practical mapping worksheet:
+
+| JD requirement | Priority | Exact JD phrase | Your evidence | Resume location | Status |
+|---|---:|---|---|---|---|
+| Project management | High | `project management` | Led CRM migration | Summary + Experience + Skills | Covered |
+| Jira | High | `Jira` | Used for sprint/project tracking | Skills + Experience | Covered |
+| Executive communication | High | `executive stakeholders` | Monthly steering committee | Experience | Covered |
+| PMP | Required | `PMP certification` | Not certified | None | **Gap - never fabricate** |
+| Budget management | Medium | `manage project budgets` | Managed $450K implementation budget | Experience | Covered |
+
+This forces the applicant to distinguish a **wording gap** from a **qualification gap**. AI should fix wording gaps; it must never fabricate qualification gaps. Harvard's career guidance emphasizes that AI-created application materials must accurately represent actual accomplishments and warns generative AI can invent credentials, requirements, or other facts. citeturn9search3turn9search7
+
+### Tailoring workflow
+
+```mermaid
+flowchart LR
+    M[Master resume] --> JD[Job description]
+    JD --> X[Requirement extraction]
+    M --> MAP[Evidence inventory]
+    X --> MATCH[Requirement-to-evidence mapping]
+    MAP --> MATCH
+    MATCH --> S[Target summary]
+    MATCH --> K[Prioritized skills]
+    MATCH --> E[Relevant experience bullets]
+    S --> R[Tailored resume]
+    K --> R
+    E --> R
+    R --> P[Parse test]
+    P --> Q[Truth + human-quality review]
+    Q --> SUBMIT[Application]
+```
+
+### Prompt for extracting the job-description requirements
+
+```text
+You are analyzing a job description for resume tailoring.
+
+TASK
+Extract and classify every meaningful hiring requirement.
+
+OUTPUT A TABLE WITH:
+1. Requirement
+2. Exact wording from the job description
+3. Category:
+   - mandatory qualification
+   - preferred qualification
+   - responsibility
+   - hard skill
+   - tool/platform
+   - methodology
+   - domain knowledge
+   - leadership/scope
+   - soft competency
+4. Priority: Critical / High / Medium / Low
+5. Evidence that the requirement is important:
+   - explicitly required
+   - preferred
+   - repeated
+   - appears in major responsibility
+6. Likely keyword/search variants
+7. Whether an acronym and full form should both appear
+
+RULES
+- Do not invent requirements.
+- Preserve important exact terminology from the job description.
+- Distinguish mandatory requirements from preferences.
+- Give higher priority to explicit requirements and repeated responsibilities.
+- Ignore generic employer branding language.
+- Do not infer that I possess any skill.
+
+JOB DESCRIPTION:
+[PASTE JOB DESCRIPTION]
+```
+
+### Prompt for mapping a resume to the job
+
+```text
+Act as a rigorous resume-to-job evidence mapper.
+
+INPUTS
+A. Job description
+B. My current resume
+
+For every Critical, High and Medium job requirement:
+1. Quote or identify the requirement concisely.
+2. Find factual evidence in my resume.
+3. Rate coverage:
+   - Strong evidence
+   - Partial evidence
+   - Mention only
+   - No evidence
+4. Identify where the evidence appears.
+5. Recommend the best truthful wording.
+6. Identify exact job-description terminology worth preserving.
+7. Flag any requirement I do not appear to satisfy.
+
+STRICT RULES
+- Never invent a credential, tool, responsibility, metric, employer,
+  project, title or achievement.
+- Never convert "assisted" into "led" without evidence.
+- Never fabricate years of experience.
+- Never fabricate percentages or financial metrics.
+- When useful information is missing, write [EVIDENCE NEEDED].
+- Separate genuine qualification gaps from simple wording gaps.
+
+JOB DESCRIPTION:
+[PASTE]
+
+CURRENT RESUME:
+[PASTE]
+```
+
+### Prompt for converting duties into accomplishment bullets
+
+```text
+Rewrite the following resume bullet using this structure:
+
+ACTION + SPECIFIC SCOPE + RELEVANT METHOD/SKILL + RESULT OR BUSINESS SIGNIFICANCE
+
+Constraints:
+- 1 sentence.
+- Start with a strong, accurate action verb.
+- Preserve all factual meaning.
+- Include job-description keywords only when genuinely supported.
+- Prefer concrete nouns and verbs over adjectives.
+- Remove "responsible for," "helped with," "worked on," and filler.
+- Do not invent metrics.
+- If a useful metric is missing, provide:
+  Version A: a strong bullet without a fabricated metric.
+  Version B: the same bullet with [METRIC NEEDED] showing what I
+  could quantify if I have the data.
+- Maximum approximately 30 words unless additional detail is essential.
+
+Target role:
+[TITLE]
+
+Relevant job-description terms:
+[TERMS]
+
+Original bullet:
+[BULLET]
+```
+
+### Prompt for the professional summary
+
+```text
+Write a 3-line professional resume summary for the target role.
+
+Use only facts contained in MY BACKGROUND.
+
+Include:
+- target professional identity
+- years or depth of relevant experience when supported
+- 3-5 highest-priority job-relevant capabilities
+- one distinguishing result, scope item or credential if supported
+
+Optimize for both ATS searchability and human readability.
+
+Avoid:
+- "results-driven"
+- "dynamic"
+- "passionate"
+- "hardworking"
+- "go-getter"
+- "seasoned professional"
+unless the phrase is necessary for factual meaning.
+
+Do not invent metrics, skills, industries or credentials.
+Use important terminology from the job description naturally.
+
+TARGET JOB:
+[PASTE]
+
+MY BACKGROUND:
+[PASTE]
+```
+
+### Master prompt to create an ATS-compatible resume
+
+```text
+You are an expert resume editor working under strict factual constraints.
+
+GOAL
+Create a highly readable, ATS-compatible resume tailored to the supplied
+job description.
+
+DOCUMENT ARCHITECTURE
+Use this order unless my experience clearly justifies another:
+1. Name and contact information
+2. Professional Summary
+3. Skills
+4. Professional Experience
+5. Education
+6. Certifications
+7. Projects
+
+ATS FORMAT RULES
+- Single-column logical reading order.
+- Plain text content only.
+- Standard section headings.
+- No tables.
+- No text boxes.
+- No columns.
+- No images, logos, icons, skill bars or charts.
+- No information dependent on headers or footers.
+- Use simple bullets.
+- Use consistent Month YYYY - Month YYYY dates.
+- Preserve complete employer and job-title names.
+- Use common abbreviations only when useful; provide full form plus
+  acronym for critical credentials or terminology when appropriate.
+
+CONTENT RULES
+- Tailor the resume to the job description.
+- Preserve important exact job-description terms when truthful.
+- Demonstrate major keywords in experience bullets, not only Skills.
+- Prioritize accomplishments over duty lists.
+- Write bullets as:
+  Action + Scope + Method/Skill + Result/Significance.
+- Quantify only when source information supports the number.
+- Do not keyword-stuff.
+- Do not copy blocks of the job description.
+
+TRUTHFULNESS RULES
+- Never invent employers, employment dates, job titles, technologies,
+  certifications, degrees, clients, responsibilities, team sizes,
+  budgets, percentages, revenue, savings or achievements.
+- Never upgrade participation to ownership without evidence.
+- Mark missing useful information as [DETAIL NEEDED].
+- Flag qualification gaps rather than hiding them.
+
+OUTPUT
+A. Tailored resume
+B. Job requirements covered
+C. Important requirements not evidenced
+D. Keywords added or repositioned
+E. Claims requiring my verification
+F. Any potential ATS formatting risks
+
+JOB DESCRIPTION:
+[PASTE]
+
+MASTER RESUME / FACTUAL CAREER HISTORY:
+[PASTE]
+```
+
+### Prompt for final ATS and truth audit
+
+```text
+Audit this resume rather than rewriting it immediately.
+
+Perform these checks:
+
+PARSEABILITY
+- one-column reading order
+- standard headings
+- no critical information in headers/footers
+- no tables/text boxes/graphics dependency
+- consistent dates
+- complete job titles
+- text-based content
+
+JOB ALIGNMENT
+For each major requirement in the job description, mark:
+- Explicitly evidenced
+- Implicitly evidenced
+- Missing
+- Contradicted
+
+KEYWORDS
+- identify high-priority exact terms missing from the resume
+- identify important acronym/full-form pairs
+- identify keyword stuffing or unnatural repetition
+
+CONTENT QUALITY
+- identify duty-only bullets
+- vague verbs
+- unsupported adjectives
+- missing scope
+- possible quantification opportunities
+- repetitive bullets
+
+INTEGRITY
+Flag every statement that appears to add or exaggerate information
+not present in the factual career history.
+
+Return:
+1. Critical fixes
+2. High-value improvements
+3. Optional refinements
+4. Final pass/fail checklist
+
+Do not calculate a fake universal "ATS score."
+
+JOB DESCRIPTION:
+[PASTE]
+
+FACTUAL CAREER HISTORY:
+[PASTE]
+
+TAILORED RESUME:
+[PASTE]
+```
+
+This prompt philosophy matches current Harvard guidance to treat generative AI output as material that must be checked for factual accuracy and authenticity, and Indeed's current guidance to give AI detailed role/background information rather than simply asking it to "write a comprehensive resume." citeturn9search3turn9search7turn9search0
+
+## Example resumes and before/after optimization
+
+The following examples are **illustrative, with fictional people, companies and metrics**. The roles were selected only to demonstrate entry-, mid- and senior-level patterns across different types of work; they should not be interpreted as industry-specific hiring requirements.
+
+### Entry-level example: data analyst
+
+**Before optimization**
+
+```text
+JORDAN LEE
+
+OBJECTIVE
+Recent graduate looking for a challenging data job where I can use my
+analytical and communication skills.
+
+EXPERIENCE
+Intern, Example Company
+- Helped make reports.
+- Worked with Excel.
+- Did analysis.
+- Participated in meetings.
+
+SKILLS
+Hardworking, communication, Microsoft Office, analytics, teamwork
+
+EDUCATION
+B.S. Economics
+```
+
+**Problems**
+
+The document does not expose important technical terms, the objective describes what the applicant wants rather than what they offer, the bullets communicate participation rather than outputs, and "analytics" provides little evidence of what the candidate actually did. This runs against the accomplishment-oriented approach recommended by Glassdoor recruiter guidance, Stanford and Berkeley. citeturn5view1turn8search0turn8search2
+
+**Optimized example**
+
+```text
+JORDAN LEE
+Junior Data Analyst
+Chicago, IL
+jordan.lee@example.com | +1 555 555 0100 | linkedin.com/in/jordanlee
+
+PROFESSIONAL SUMMARY
+
+Entry-level Data Analyst with internship and academic project experience
+using SQL, Excel, Python and Tableau for data cleaning, analysis and
+visualization. Experienced in transforming operational datasets into
+dashboards and recurring reports for business stakeholders.
+
+SKILLS
+
+Data Analysis: SQL, Excel, Python, Pandas, Data Cleaning
+Visualization: Tableau, Excel PivotTables, Data Dashboards
+Methods: Exploratory Data Analysis, Data Validation, Reporting
+
+EXPERIENCE
+
+Data Analytics Intern
+Northwind Distribution, Chicago, IL
+June 2025 - August 2025
+
+- Cleaned and validated 40,000+ inventory records using Excel and SQL,
+  resolving duplicate and missing-value issues before weekly reporting.
+- Built an Excel dashboard tracking inventory turnover and fulfillment
+  performance across 4 warehouses.
+- Automated recurring spreadsheet transformations with Power Query,
+  reducing weekly report preparation from 3 hours to 45 minutes.
+- Presented inventory trend findings to operations analysts and
+  documented the reporting process for future interns.
+
+PROJECTS
+
+Customer Churn Analysis | University Capstone
+
+- Analyzed a 12,000-record customer dataset using Python and Pandas to
+  identify behaviors associated with churn.
+- Built Tableau visualizations comparing churn by tenure, contract type
+  and service usage.
+- Presented findings and recommendations to a faculty review panel.
+
+EDUCATION
+
+Bachelor of Science in Economics
+Example University, Chicago, IL
+May 2026
+
+Relevant Coursework: Statistics, Econometrics, Database Fundamentals
+```
+
+**What changed**
+
+The optimized version introduces recognizable title and section terminology, surfaces technical skills using exact searchable names, and supports those skills through experience rather than merely listing them. The bullets use action + scope + method + result, consistent with recruiter and university career guidance. citeturn5view1turn8search2
+
+If a target posting specifically requested `SQL`, `Tableau`, `data visualization`, `dashboards`, and `client reporting`, those exact terms should be assessed individually and added only where this fictional candidate's evidence genuinely supports them. Indeed explicitly recommends this form of requisition-specific keyword analysis. citeturn1search0
+
+### Mid-level example: project manager
+
+**Before optimization**
+
+```text
+MORGAN REYES
+Project Manager
+
+Summary
+Results-driven, dynamic project manager and excellent communicator with
+a proven track record of success.
+
+Experience
+Project Manager - ABC Company
+2021-Present
+
+- Responsible for managing projects.
+- Worked with different departments.
+- Managed schedules and budgets.
+- Used Agile.
+- Communicated with clients.
+
+Skills
+Leadership, communication, project management, organization, Agile
+```
+
+**Problems**
+
+The summary is adjective-heavy and provides almost no evidence. The bullets repeat the job description of a generic project manager rather than demonstrating scale, stakeholders, tools, complexity or outcomes.
+
+**Optimized example**
+
+```text
+MORGAN REYES
+Project Manager
+Austin, TX
+morgan.reyes@example.com | +1 555 555 0110 | linkedin.com/in/morganreyes
+
+PROFESSIONAL SUMMARY
+
+Project Manager with 7 years of experience delivering software
+implementation and process-improvement initiatives across product,
+engineering, operations and customer teams. Experienced in Agile delivery,
+Jira, project planning, budget management, risk management and executive
+stakeholder communication. Managed concurrent initiatives valued at up
+to $750K.
+
+SKILLS
+
+Project Management: Project Planning, Risk Management, Budget Management,
+Stakeholder Management, Vendor Management
+Methods: Agile, Scrum, Waterfall
+Tools: Jira, Confluence, Microsoft Project, Excel
+
+PROFESSIONAL EXPERIENCE
+
+Project Manager
+Example Systems, Austin, TX
+March 2021 - Present
+
+- Led 8 enterprise implementation projects valued at $250K-$750K,
+  coordinating engineering, product, customer success and client teams.
+- Managed project plans, budgets, dependencies, risks and executive
+  status reporting in Jira, Confluence and Microsoft Project.
+- Redesigned project intake and risk-review processes, increasing
+  on-time milestone completion from 78% to 91%.
+- Facilitated weekly customer steering meetings and translated technical
+  blockers into decisions, owners and mitigation plans.
+- Coordinated a CRM migration involving 14 internal stakeholders and
+  3 external vendors, completing production cutover 2 weeks ahead of plan.
+
+Associate Project Manager
+Example Systems, Austin, TX
+July 2019 - February 2021
+
+- Coordinated schedules, requirements and issue tracking for 12 customer
+  implementation projects.
+- Introduced a standardized project-status template adopted across the
+  6-person implementation team.
+- Tracked delivery risks and dependencies and escalated schedule conflicts
+  through weekly program reviews.
+
+EDUCATION
+
+Bachelor of Business Administration
+Example State University
+May 2019
+
+CERTIFICATIONS
+
+Project Management Professional (PMP), Project Management Institute, 2023
+Certified ScrumMaster (CSM), 2021
+```
+
+**What changed**
+
+Critical concepts now appear in both Skills and supporting Experience: `project planning`, `risk management`, `budget management`, `Jira`, `Agile`, `stakeholder management`, and `vendor management`. This is preferable to dumping terms into Skills because Indeed recommends connecting relevant keywords with actual experience, while recruiter guidance emphasizes specific actions and results. citeturn1search0turn5view1
+
+Notice also that the certification uses its full official name plus `PMP`. That improves retrieval for either form without artificial repetition, consistent with Indeed's acronym guidance. citeturn10search0
+
+### Senior example: operations director
+
+**Before optimization**
+
+```text
+ALEX CHEN
+Executive Leader
+
+PROFILE
+Visionary and strategic senior leader with excellent leadership abilities
+and decades of proven success. Team player who thinks outside the box.
+
+EMPLOYMENT
+Director, Example Corp
+- Responsible for operations.
+- Managed large teams.
+- Improved processes.
+- Worked with senior executives.
+- Helped reduce costs.
+
+Previous roles available upon request.
+
+SKILLS
+Leadership | Communication | Operations | Strategy | Management
+```
+
+**Problems**
+
+The executive positioning sounds senior but communicates little concrete scope. "Managed large teams" and "helped reduce costs" conceal the evidence a recruiter actually needs: how large, what function, what level of ownership, what operational complexity, what business outcome.
+
+**Optimized example**
+
+```text
+ALEX CHEN
+Director of Operations
+New York, NY
+alex.chen@example.com | +1 555 555 0120 | linkedin.com/in/alexchen
+
+EXECUTIVE SUMMARY
+
+Operations leader with 16 years of experience scaling multi-site service
+organizations, operating models and performance-management systems.
+Experience includes P&L ownership, workforce planning, process improvement,
+vendor strategy and executive leadership across organizations of up to
+220 employees and $38M in annual operating spend.
+
+CORE SKILLS
+
+Operations Strategy, P&L Management, Workforce Planning, Process Improvement,
+Vendor Management, Performance Management, Organizational Design,
+Executive Stakeholder Management
+
+PROFESSIONAL EXPERIENCE
+
+Director of Operations
+Example Services Group, New York, NY
+January 2020 - Present
+
+- Own operating strategy and $38M annual expense portfolio across
+  9 service locations and a 220-person organization.
+- Restructured regional capacity planning and staffing models, reducing
+  overtime expense by 18% while maintaining service-level targets.
+- Established monthly operating reviews across Finance, HR, Technology
+  and regional leadership using common KPI definitions and forecasts.
+- Consolidated 17 regional supplier agreements into a strategic vendor
+  program, reducing annual third-party spend by $1.6M.
+- Built succession and management-development plans that supported
+  promotion of 11 frontline managers into expanded leadership roles.
+- Sponsored automation of manual service-routing workflows, reducing
+  average processing time by 27%.
+
+Senior Operations Manager
+Example Services Group, Boston, MA
+April 2015 - December 2019
+
+- Managed operations across 4 locations with 85 employees and a
+  $12M annual budget.
+- Standardized workforce scheduling and performance reporting across
+  regional teams.
+- Led opening and operational launch of 2 new locations, including
+  staffing, vendor onboarding and readiness planning.
+
+Operations Manager
+Example Logistics, Boston, MA
+June 2010 - March 2015
+
+- Managed daily service operations, staffing and performance reporting
+  for a 35-person team.
+- Implemented quality-review procedures that reduced repeat customer
+  escalations.
+
+EDUCATION
+
+Master of Business Administration (MBA)
+Example University
+
+Bachelor of Science in Business Administration
+Example University
+```
+
+**What changed**
+
+The senior version replaces unsupported executive adjectives with **scope signals**: P&L responsibility, headcount, sites, budget, business processes, executive stakeholders and measurable operational outcomes. It also keeps the chronological employment record visible rather than hiding previous experience in a functional resume. Glassdoor's 2026 recruiter guidance recommends reverse-chronological structure for experienced candidates and emphasizes measurable, impact-oriented bullets. citeturn5view1
+
+The resulting resume is simultaneously more searchable and more persuasive because keywords such as `P&L Management`, `Workforce Planning`, `Vendor Management`, and `Process Improvement` are connected to evidence.
+
+## Validation tests, failure prevention and final checklist
+
+An ATS-oriented validation process should test **extraction, structure, terminology, factual accuracy and human readability**, rather than producing an invented compatibility percentage. Greenhouse itself instructs users to verify parsed candidate information because parsing can make mistakes, and its failure documentation shows that even accepted files can be only partially parsed. citeturn3view3turn3view2
+
+### Quick ATS tests
+
+**Plain-text extraction test**
+
+Open the final DOCX-exported PDF and:
+
+1. Select all text.
+2. Copy it.
+3. Paste into Notepad, TextEdit in plain-text mode, VS Code, or another text-only editor.
+4. Read from top to bottom.
+
+The output should look approximately like:
+
+```text
+NAME
+Target Title
+Contact information
+
+PROFESSIONAL SUMMARY
+...
+
+SKILLS
+...
+
+PROFESSIONAL EXPERIENCE
+
+Job Title
+Company
+January 2024 - Present
+- Achievement
+- Achievement
+
+EDUCATION
+...
+```
+
+If experience from the right side appears halfway through experience from the left side, your layout is broken. If contact details disappear, they may be in a non-extracted element. If nothing copies, the PDF may effectively be an image. Indeed recommends this kind of plain-text preview, while Greenhouse's documented failure modes explain what it catches. citeturn9search4turn3view2
+
+**Search test**
+
+Open the final document and search for every critical job-description term you legitimately possess:
+
+```text
+Target job title
+Critical certification
+Primary technical skill
+Primary tool
+Primary methodology
+Primary domain term
+Major responsibility
+```
+
+This matters because ATS databases can expose parsed resume contents for recruiter searching; Oracle Taleo documents exact-match keyword searching, and Lever allows recruiter search to be restricted to content parsed from resumes. citeturn7search7turn2search29
+
+**Field-identification test**
+
+Ask whether an unfamiliar person can immediately identify:
+
+```text
+Name
+Email
+Phone
+Current/recent job title
+Current/recent employer
+Employment dates
+Degree
+Institution
+Certifications
+Core skills
+```
+
+Those are precisely the types of structured fields modern parsing systems attempt to extract. Workday and Greenhouse both document extraction of candidate employment, education, contact or skill information. citeturn2search18turn3view2
+
+**Job-description coverage test**
+
+For every explicit requirement, classify:
+
+```text
+Strongly evidenced
+Partially evidenced
+Mentioned only
+Not evidenced
+Not qualified
+```
+
+Do not turn "Not qualified" into fabricated text. A resume optimized for a role you genuinely fit is vastly more useful than an artificially keyword-dense document. LinkedIn recommends focusing on roles the candidate can actually perform rather than treating ATS manipulation as the objective. citeturn5view0
+
+**Human skim test**
+
+Review only:
+
+```text
+Name/title
+Summary
+Skills
+First two bullets of each recent role
+Education/certifications
+```
+
+Can you explain the candidate's fit from those elements alone?
+
+USAJOBS explicitly tells federal applicants to assess whether major credentials are visible within roughly 10-15 seconds; while federal hiring is a special context, the underlying human-readability principle is useful generally. citeturn4search3
+
+### Common ATS failure modes
+
+| Failure | Why it is risky | Correction |
+|---|---|---|
+| Contact info in Word header/footer | May not populate candidate fields correctly | Move it into body text. citeturn3view2 |
+| Two-column resume | Reading sequence can become scrambled | Convert to one column. citeturn3view2turn9search4 |
+| Tables holding experience | Parser may extract cells in an unintended order | Replace with normal paragraphs/bullets. citeturn3view2turn1search9 |
+| Canva-style infographic | Graphics may not contain parseable textual structure | Maintain a separate plain ATS version. citeturn3view2 |
+| Image-only PDF | No reliable text extraction | Export as text-based PDF or DOCX. citeturn0search18turn3view2 |
+| Abbreviated job title | Parser/searcher may miss expected title | Write complete recognizable title when truthful. citeturn3view2 |
+| Clever headings | May reduce section classification reliability | Use `Experience`, `Education`, `Skills`, etc. citeturn10search0turn8search2 |
+| Keyword stuffing | Makes the resume unnatural and can be detectable | Use relevant terms contextually. citeturn5view0turn1search0 |
+| White-font keywords | Deceptive and potentially visible to recruiters | Delete completely. citeturn9search14 |
+| AI-invented metric | Creates integrity/interview/background-check risk | Retain verified figures or use qualitative scope | Harvard warns AI may fabricate application facts. citeturn9search7 |
+| Generic "soft skills" | Weak evidence and wastes limited space | Demonstrate behavior through accomplishments |
+| One resume for every application | Misses requisition-specific terminology and priorities | Tailor summary, skills and high-value bullets. citeturn1search0turn9search23 |
+| Blind reliance on ATS score | Scanner cannot know every employer's configuration | Use requirement coverage and parse tests instead. citeturn5view0 |
+
+### Final ATS-compatible resume checklist
+
+| Check | Requirement |
+|---|---|
+| ☐ | I followed the file-type instructions in the actual application. |
+| ☐ | If no format was specified, I used a clean DOCX or verified text-based PDF supported by the platform. |
+| ☐ | All resume text can be selected and copied. |
+| ☐ | Plain-text extraction preserves the intended reading order. |
+| ☐ | The document uses one logical column. |
+| ☐ | My name, phone and email are in normal body text. |
+| ☐ | I do not depend on headers, footers, text boxes or images for critical information. |
+| ☐ | I use conventional headings such as Summary, Experience, Skills, Education, Certifications and Projects. |
+| ☐ | Job titles are complete and recognizable. |
+| ☐ | Dates are formatted consistently. |
+| ☐ | Bullets use standard symbols rather than decorative icons. |
+| ☐ | Fonts are conventional and readable. |
+| ☐ | Every critical JD requirement has been evaluated individually. |
+| ☐ | Relevant exact JD terminology appears where truthful. |
+| ☐ | Important acronyms and full terms both appear when useful. |
+| ☐ | Critical skills appear in contextual experience, not only Skills. |
+| ☐ | I removed irrelevant keyword stuffing. |
+| ☐ | I have no hidden text or white-font keywords. |
+| ☐ | Recent experience prioritizes achievements rather than duty descriptions. |
+| ☐ | Bullets generally communicate action + scope + method + result/significance. |
+| ☐ | Metrics are factual and defensible in an interview. |
+| ☐ | AI did not invent skills, employers, dates, titles, tools, certifications, responsibilities or results. |
+| ☐ | Mandatory qualifications I lack remain acknowledged gaps rather than fabricated claims. |
+| ☐ | The highest-priority qualifications are visible in the upper part of the resume. |
+| ☐ | I searched the final file for every major keyword I intended to include. |
+| ☐ | I proofread the exported final file, not merely the editable source. |
+| ☐ | I reviewed any fields automatically populated by the employer's application system before submission. Greenhouse explicitly warns parsing can make mistakes. citeturn3view3 |
+| ☐ | I ignored arbitrary third-party ATS-score targets and focused on parseability, truthful requirement coverage and recruiter readability. citeturn5view0 |
+
+The most defensible final standard is simple: **a recruiter should be able to parse your value as easily as the software parses your text.** The resume should use the employer's language where that language truthfully describes your experience, expose evidence rather than buzzwords, survive conversion to plain text, and remain compelling when the recruiter opens the original document. That approach aligns far better with how Greenhouse, Workday, Taleo, LinkedIn, Indeed and recruiter guidance describe modern recruiting systems than any attempt to "beat the ATS." citeturn3view2turn2search1turn7search7turn5view0turn1search0turn5view1
