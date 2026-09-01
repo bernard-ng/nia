@@ -42,15 +42,15 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "~/core/components/ui/sidebar";
-import { useApplicationStore } from "~/core/store/application-store";
+import { useAppStore } from "~/core/store/app-store";
+import { CreateApplicationButton } from "~/features/applications/components/create-application";
 import { authClient } from "~/features/auth/client/auth-client";
 
-import { CreateApplicationButton } from "./create-application";
 import { ThemeToggle } from "./theme-toggle";
 
 const personalNav = [{ icon: Home, label: "Overview", to: "/" }] as const;
 
-const workspaceNav: Array<{
+const mainNav: Array<{
   to: "/applications" | "/opportunities" | "/documents" | "/career" | "/profile";
   label: string;
   icon: typeof Home;
@@ -68,14 +68,14 @@ export function AppSidebar() {
 
   return (
     <Sidebar collapsible="offcanvas">
-      <SidebarHeader>{isSettings ? <BackToApp /> : <WorkspaceSwitcher />}</SidebarHeader>
+      <SidebarHeader>{isSettings ? <BackToApp /> : <AppMenu />}</SidebarHeader>
       <SidebarContent>
         {isSettings ? (
           <SettingsNavigation pathname={pathname} />
         ) : (
           <>
             <PersonalNavigation />
-            <WorkspaceNavigation />
+            <MainNavigation />
           </>
         )}
       </SidebarContent>
@@ -86,9 +86,9 @@ export function AppSidebar() {
   );
 }
 
-function WorkspaceSwitcher() {
-  const open = useApplicationStore((state) => state.workspaceMenuOpen);
-  const setOpen = useApplicationStore((state) => state.setWorkspaceMenuOpen);
+function AppMenu() {
+  const open = useAppStore((state) => state.appMenuOpen);
+  const setOpen = useAppStore((state) => state.setAppMenuOpen);
   const { data: session } = authClient.useSession();
 
   return (
@@ -131,7 +131,7 @@ function WorkspaceSwitcher() {
             <DropdownMenuItem>Download desktop app</DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuSub>
-              <DropdownMenuSubTrigger>Switch Workspace</DropdownMenuSubTrigger>
+              <DropdownMenuSubTrigger>Accounts</DropdownMenuSubTrigger>
               <DropdownMenuPortal>
                 <DropdownMenuSubContent>
                   <DropdownMenuLabel className="max-w-56 truncate">
@@ -145,7 +145,7 @@ function WorkspaceSwitcher() {
                     Nia
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem>Create or join workspace</DropdownMenuItem>
+                  <DropdownMenuItem>Manage accounts</DropdownMenuItem>
                   <DropdownMenuItem>Add an account</DropdownMenuItem>
                 </DropdownMenuSubContent>
               </DropdownMenuPortal>
@@ -184,14 +184,14 @@ function PersonalNavigation() {
   );
 }
 
-function WorkspaceNavigation() {
+function MainNavigation() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
 
   return (
     <SidebarGroup>
-      <SidebarGroupLabel>Workspace</SidebarGroupLabel>
+      <SidebarGroupLabel>Organize</SidebarGroupLabel>
       <SidebarMenu>
-        {workspaceNav.map((item) => (
+        {mainNav.map((item) => (
           <SidebarMenuItem key={item.to}>
             <SidebarMenuButton asChild isActive={pathname.startsWith(item.to)}>
               <Link to={item.to}>
@@ -223,7 +223,7 @@ function SettingsNavigation({ pathname }: { pathname: string }) {
         </SidebarMenu>
       </SidebarGroup>
       <SidebarGroup>
-        <SidebarGroupLabel>Workspace</SidebarGroupLabel>
+        <SidebarGroupLabel>Organize</SidebarGroupLabel>
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton asChild>
@@ -278,8 +278,8 @@ function BackToApp() {
 }
 
 function CircleFooter() {
-  const helpOpen = useApplicationStore((state) => state.helpMenuOpen);
-  const setHelpOpen = useApplicationStore((state) => state.setHelpMenuOpen);
+  const helpOpen = useAppStore((state) => state.helpMenuOpen);
+  const setHelpOpen = useAppStore((state) => state.setHelpMenuOpen);
 
   return (
     <div className="w-full flex flex-col gap-2">

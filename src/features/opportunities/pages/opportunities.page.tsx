@@ -33,7 +33,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "~/core/components/ui/select";
-import { workspaceQueryKeys } from "~/core/integrations/tanstack-query/provider";
+import { queryKeys } from "~/core/integrations/tanstack-query/provider";
 import { cn } from "~/core/lib/utils";
 import {
   type OpportunityDisplayProperty,
@@ -51,8 +51,8 @@ import type {
   OpportunityStatus,
   OpportunitySummary,
   OpportunityType,
-} from "~/features/workspace/domain/types";
-import { getOpportunities } from "~/features/workspace/server/controllers/opportunity.functions";
+} from "~/features/opportunities/opportunity.contracts";
+import { getOpportunities } from "~/features/opportunities/opportunity.functions";
 
 type OpportunityFilterType = "status" | "type" | "organization" | "language";
 
@@ -89,7 +89,7 @@ export function OpportunitiesPage() {
   const { data: opportunities = initialOpportunities } = useQuery({
     initialData: initialOpportunities,
     queryFn: () => loadOpportunities(),
-    queryKey: workspaceQueryKeys.opportunities,
+    queryKey: queryKeys.opportunities,
   });
   const search = routeApi.useSearch();
   const navigate = useNavigate({ from: "/opportunities" });

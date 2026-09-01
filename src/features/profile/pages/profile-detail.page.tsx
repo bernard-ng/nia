@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { type ReactNode, useState } from "react";
 
+import type { ContentLocale } from "~/core/api/contracts";
 import { Button } from "~/core/components/ui/button";
 import { Checkbox } from "~/core/components/ui/checkbox";
 import {
@@ -27,14 +28,14 @@ import {
 } from "~/core/components/ui/dialog";
 import { SidebarTrigger } from "~/core/components/ui/sidebar";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/core/components/ui/tabs";
-import { workspaceQueryKeys } from "~/core/integrations/tanstack-query/provider";
+import { queryKeys } from "~/core/integrations/tanstack-query/provider";
 import { ProfileFormDialog } from "~/features/profile/components/profile-form-dialog";
 import { ProfileItemDialog } from "~/features/profile/components/profile-item-dialog";
 import {
   PROFILE_SECTION_CONFIG,
   PROFILE_SECTION_ORDER,
 } from "~/features/profile/model/profile-sections";
-import type { ContentLocale, ResumeSectionKey } from "~/features/workspace/domain/types";
+import type { ResumeSectionKey } from "~/features/profile/profile.contracts";
 import {
   deleteProfile,
   exportProfileResume,
@@ -42,7 +43,7 @@ import {
   removeProfileExperience,
   removeProfileItem,
   reuseProfileExperience,
-} from "~/features/workspace/server/controllers/profile.functions";
+} from "~/features/profile/profile.functions";
 
 const routeApi = getRouteApi("/profile_/$profileId");
 
@@ -60,7 +61,7 @@ export function ProfileDetailPage() {
   const { data: profile = initial } = useQuery({
     initialData: initial,
     queryFn: async () => (await loadProfile({ data: { id: profileId } })) ?? initial,
-    queryKey: [...workspaceQueryKeys.profile, profileId],
+    queryKey: [...queryKeys.profile, profileId],
   });
   const [error, setError] = useState("");
   const exportMutation = useMutation({ mutationFn: exportResume });
@@ -101,7 +102,7 @@ export function ProfileDetailPage() {
     )
       return;
     await deleteMutation.mutateAsync({ data: { id: profile.id } });
-    await queryClient.invalidateQueries({ queryKey: workspaceQueryKeys.profile });
+    await queryClient.invalidateQueries({ queryKey: queryKeys.profile });
     void navigate({ to: "/profile" });
   }
 
@@ -504,7 +505,7 @@ function ProfileItemRow({
   ].filter(Boolean);
   async function destroy() {
     await mutation.mutateAsync({ data: { itemId: item.id, profileId: profile.id } });
-    await queryClient.invalidateQueries({ queryKey: [...workspaceQueryKeys.profile, profile.id] });
+    await queryClient.invalidateQueries({ queryKey: [...queryKeys.profile, profile.id] });
     await router.invalidate();
   }
   return (
@@ -576,7 +577,7 @@ function ExperienceRow({
   const mutation = useMutation({ mutationFn: remove });
   async function destroy() {
     await mutation.mutateAsync({ data: { experienceId: experience.id, profileId: profile.id } });
-    await queryClient.invalidateQueries({ queryKey: [...workspaceQueryKeys.profile, profile.id] });
+    await queryClient.invalidateQueries({ queryKey: [...queryKeys.profile, profile.id] });
     await router.invalidate();
   }
   const content = experience[locale];
@@ -666,7 +667,7 @@ function ExperienceDialog({ profile }: { profile: Profile }) {
                         data: { experienceId: experience.id, profileId: profile.id },
                       });
                       await queryClient.invalidateQueries({
-                        queryKey: [...workspaceQueryKeys.profile, profile.id],
+                        queryKey: [...queryKeys.profile, profile.id],
                       });
                       await router.invalidate();
                       setOpen(false);

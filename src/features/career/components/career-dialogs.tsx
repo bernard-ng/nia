@@ -4,6 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { ArrowLeft, Pencil, Plus } from "lucide-react";
 import { type ReactNode, useState } from "react";
 
+import type { ContentLocale } from "~/core/api/contracts";
 import { Button } from "~/core/components/ui/button";
 import { Checkbox } from "~/core/components/ui/checkbox";
 import {
@@ -17,19 +18,19 @@ import {
 import { Input } from "~/core/components/ui/input";
 import { Switch } from "~/core/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/core/components/ui/tabs";
-import { workspaceQueryKeys } from "~/core/integrations/tanstack-query/provider";
-import {
-  PROFILE_SECTION_CONFIG,
-  PROFILE_SECTION_ORDER,
-} from "~/features/profile/model/profile-sections";
-import type { ContentLocale, ProfileItemKind } from "~/features/workspace/domain/types";
+import { queryKeys } from "~/core/integrations/tanstack-query/provider";
+import type { ProfileItemKind } from "~/features/career/career.contracts";
 import {
   createCareerExperience,
   createCareerItem,
   type getCareerLibrary,
   updateCareerExperience,
   updateCareerItem,
-} from "~/features/workspace/server/controllers/career.functions";
+} from "~/features/career/career.functions";
+import {
+  PROFILE_SECTION_CONFIG,
+  PROFILE_SECTION_ORDER,
+} from "~/features/profile/model/profile-sections";
 
 type CareerLibraryData = Awaited<ReturnType<typeof getCareerLibrary>>;
 type CareerExperience = CareerLibraryData["experiences"][number];
@@ -70,8 +71,8 @@ export function CareerExperienceDialog({ experience }: { experience?: CareerExpe
           await updateMutation.mutateAsync({ data: { id: experience.id, value: data } });
         else await createMutation.mutateAsync({ data });
         await Promise.all([
-          queryClient.invalidateQueries({ queryKey: workspaceQueryKeys.career }),
-          queryClient.invalidateQueries({ queryKey: workspaceQueryKeys.profile }),
+          queryClient.invalidateQueries({ queryKey: queryKeys.career }),
+          queryClient.invalidateQueries({ queryKey: queryKeys.profile }),
         ]);
         form.reset();
         setOpen(false);
@@ -423,8 +424,8 @@ function CareerItemForm({
         if (item) await updateMutation.mutateAsync({ data: { id: item.id, value: data } });
         else await createMutation.mutateAsync({ data });
         await Promise.all([
-          queryClient.invalidateQueries({ queryKey: workspaceQueryKeys.career }),
-          queryClient.invalidateQueries({ queryKey: workspaceQueryKeys.profile }),
+          queryClient.invalidateQueries({ queryKey: queryKeys.career }),
+          queryClient.invalidateQueries({ queryKey: queryKeys.profile }),
         ]);
         onSaved();
       } catch {

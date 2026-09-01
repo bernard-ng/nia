@@ -18,17 +18,20 @@ import { useState } from "react";
 
 import { Button } from "~/core/components/ui/button";
 import { SidebarTrigger } from "~/core/components/ui/sidebar";
-import { workspaceQueryKeys } from "~/core/integrations/tanstack-query/provider";
+import { queryKeys } from "~/core/integrations/tanstack-query/provider";
 import { cn } from "~/core/lib/utils";
 import { AddOpportunityDialog } from "~/features/opportunities/components/add-opportunity-dialog";
 import { MarkdownContent } from "~/features/opportunities/components/markdown-content";
 import { OpportunityStatusIcon } from "~/features/opportunities/components/opportunity-status-icon";
-import type { OpportunitySummary, OpportunityType } from "~/features/workspace/domain/types";
+import type {
+  OpportunitySummary,
+  OpportunityType,
+} from "~/features/opportunities/opportunity.contracts";
 import {
   deleteOpportunity,
   getOpportunity,
   setOpportunityStatus,
-} from "~/features/workspace/server/controllers/opportunity.functions";
+} from "~/features/opportunities/opportunity.functions";
 
 const routeApi = getRouteApi("/opportunities_/$opportunityId");
 
@@ -52,7 +55,7 @@ export function OpportunityDetailPage() {
   const { data: detail = initialDetail } = useQuery({
     initialData: initialDetail,
     queryFn: async () => (await loadOpportunity({ data: { id: opportunityId } })) ?? initialDetail,
-    queryKey: workspaceQueryKeys.opportunity(opportunityId),
+    queryKey: queryKeys.opportunity(opportunityId),
   });
   const [panelOpen, setPanelOpen] = useState(true);
   const opportunity = detail.opportunity;
@@ -193,13 +196,12 @@ function OpportunityOverview({ detail }: { detail: OpportunityDetail }) {
   const mutation = useMutation({
     mutationFn: changeStatus,
     onSuccess: (updated) => {
-      queryClient.setQueryData<OpportunityDetail>(workspaceQueryKeys.opportunity(opportunity.id), {
+      queryClient.setQueryData<OpportunityDetail>(queryKeys.opportunity(opportunity.id), {
         ...detail,
         opportunity: updated,
       });
-      queryClient.setQueryData<OpportunitySummary[]>(
-        workspaceQueryKeys.opportunities,
-        (current = []) => current.map((item) => (item.id === updated.id ? updated : item)),
+      queryClient.setQueryData<OpportunitySummary[]>(queryKeys.opportunities, (current = []) =>
+        current.map((item) => (item.id === updated.id ? updated : item)),
       );
     },
   });

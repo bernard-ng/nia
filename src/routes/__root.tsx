@@ -16,15 +16,18 @@ export const Route = createRootRoute({
     const isAuthPage = location.pathname === "/login" || location.pathname === "/signup";
     const isAuthApi = location.pathname.startsWith("/api/auth/");
     const isOnboardingPage = location.pathname === "/onboarding";
+
     if (!session && !isAuthPage && !isAuthApi) {
       throw redirect({ to: "/login", search: { redirect: location.href } });
     }
+
     if (session && !isAuthApi) {
       const onboarding = await getOnboardingStatus();
       if (!onboarding.completed && !isOnboardingPage) throw redirect({ to: "/onboarding" });
       if (onboarding.completed && isOnboardingPage) throw redirect({ to: "/" });
       if (isAuthPage) throw redirect({ to: onboarding.completed ? "/" : "/onboarding" });
     }
+
     return { isOnboardingPage, session };
   },
   head: () => ({
@@ -35,7 +38,7 @@ export const Route = createRootRoute({
       ...seo({
         title: "Nia",
         description:
-          "Organize your profile, documents, opportunities, and applications in one focused workspace.",
+          "Organize your career profiles, documents, opportunities, and applications in one place.",
       }),
     ],
     links: [{ rel: "stylesheet", href: appCss }],

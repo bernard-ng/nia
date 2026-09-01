@@ -5,8 +5,10 @@ import { BarChart3, PanelRight } from "lucide-react";
 import { type SetStateAction, useCallback, useEffect, useMemo } from "react";
 
 import { Button } from "~/core/components/ui/button";
-import { workspaceQueryKeys } from "~/core/integrations/tanstack-query/provider";
-import { useApplicationStore } from "~/core/store/application-store";
+import { queryKeys } from "~/core/integrations/tanstack-query/provider";
+import type { ApplicationStatus } from "~/features/applications/application.contracts";
+import { listApplications } from "~/features/applications/application.functions";
+import { useApplicationStore } from "~/features/applications/application.store";
 import { ApplicationDisplayOptions } from "~/features/applications/components/application-display-options";
 import {
   ApplicationsFilterBar,
@@ -25,8 +27,6 @@ import {
   sortApplications,
   toApplicationIssues,
 } from "~/features/applications/model/application-view-model";
-import type { ApplicationStatus } from "~/features/workspace/domain/types";
-import { listApplications } from "~/features/workspace/server/controllers/application.functions";
 
 const routeApi = getRouteApi("/applications/");
 
@@ -42,7 +42,7 @@ export function ApplicationsPage() {
   const { data: loadedApplications = initialApplications } = useQuery({
     initialData: initialApplications,
     queryFn: () => loadApplications({ data: EMPTY_APPLICATION_SEARCH }),
-    queryKey: workspaceQueryKeys.applications,
+    queryKey: queryKeys.applications,
   });
   const search = routeApi.useSearch();
   const navigate = useNavigate({ from: "/applications/" });

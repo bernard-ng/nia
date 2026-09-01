@@ -7,7 +7,7 @@ import { ThemeApplier } from "~/core/components/layout/sidebar/theme-toggle";
 import { Button } from "~/core/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "~/core/components/ui/popover";
 import { SidebarProvider, SidebarTrigger } from "~/core/components/ui/sidebar";
-import { useApplicationStore } from "~/core/store/application-store";
+import { useApplicationStore } from "~/features/applications/application.store";
 import type { ApplicationViewSearch } from "~/features/applications/model/application-view-model";
 import { UploadDocumentDialog } from "~/features/documents/components/upload-document-dialog";
 import { AddOpportunityDialog } from "~/features/opportunities/components/add-opportunity-dialog";

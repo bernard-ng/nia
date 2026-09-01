@@ -4,6 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { ArrowLeft, LibraryBig, Plus } from "lucide-react";
 import { useState } from "react";
 
+import type { ContentLocale } from "~/core/api/contracts";
 import { Button } from "~/core/components/ui/button";
 import {
   Dialog,
@@ -13,13 +14,13 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "~/core/components/ui/dialog";
-import { workspaceQueryKeys } from "~/core/integrations/tanstack-query/provider";
+import { queryKeys } from "~/core/integrations/tanstack-query/provider";
+import type { ProfileItemKind } from "~/features/career/career.contracts";
 import {
   PROFILE_SECTION_CONFIG,
   PROFILE_SECTION_ORDER,
 } from "~/features/profile/model/profile-sections";
-import type { ContentLocale, ProfileItemKind } from "~/features/workspace/domain/types";
-import { reuseProfileItem } from "~/features/workspace/server/controllers/profile.functions";
+import { reuseProfileItem } from "~/features/profile/profile.functions";
 
 type AvailableItem = {
   enTitle: string;
@@ -171,7 +172,7 @@ function ItemPicker({
                 onClick={async () => {
                   await mutation.mutateAsync({ data: { itemId: item.id, profileId } });
                   await queryClient.invalidateQueries({
-                    queryKey: [...workspaceQueryKeys.profile, profileId],
+                    queryKey: [...queryKeys.profile, profileId],
                   });
                   await router.invalidate();
                   onSaved();

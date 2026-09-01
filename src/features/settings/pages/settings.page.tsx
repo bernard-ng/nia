@@ -12,13 +12,13 @@ import {
   createMcpAccessToken,
   type getMcpAccessTokens,
   revokeMcpAccessToken,
-} from "~/features/mcp/server/mcp.functions.server";
+} from "~/core/mcp/mcp.functions";
 import {
   deleteAccountLink,
   type getAccountLinks,
   saveAccountLink,
   updateAccountSettings,
-} from "~/features/workspace/server/controllers/account.functions";
+} from "~/features/account/account.functions";
 
 const routeApi = getRouteApi("/settings");
 
@@ -276,7 +276,7 @@ function McpAccessTokensSettings({ initialTokens }: { initialTokens: McpAccessTo
 
   return (
     <SettingsSection
-      description="Create a workspace token for Codex or another MCP client. Reads are automatic; writes require client approval. Tokens expire after 90 days."
+      description="Create an MCP token for Codex or another client. Reads are automatic; writes require client approval. Tokens expire after 90 days."
       title="MCP access"
     >
       <div className="overflow-hidden rounded-lg border bg-container divide-y divide-border/60">

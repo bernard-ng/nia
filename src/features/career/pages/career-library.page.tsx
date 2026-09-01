@@ -6,7 +6,12 @@ import type { ReactNode } from "react";
 
 import { Button } from "~/core/components/ui/button";
 import { EmptyState } from "~/core/components/ui/data-state";
-import { workspaceQueryKeys } from "~/core/integrations/tanstack-query/provider";
+import { queryKeys } from "~/core/integrations/tanstack-query/provider";
+import {
+  deleteCareerExperience,
+  deleteCareerItem,
+  getCareerLibrary,
+} from "~/features/career/career.functions";
 import {
   CareerEntryDialog,
   CareerExperienceDialog,
@@ -15,11 +20,6 @@ import {
   PROFILE_SECTION_CONFIG,
   PROFILE_SECTION_ORDER,
 } from "~/features/profile/model/profile-sections";
-import {
-  deleteCareerExperience,
-  deleteCareerItem,
-  getCareerLibrary,
-} from "~/features/workspace/server/controllers/career.functions";
 
 type CareerLibrary = Awaited<ReturnType<typeof getCareerLibrary>>;
 type CareerExperience = CareerLibrary["experiences"][number];
@@ -33,7 +33,7 @@ export function CareerLibraryPage() {
   const { data = initialData } = useQuery({
     initialData,
     queryFn: () => loadCareerLibrary(),
-    queryKey: workspaceQueryKeys.career,
+    queryKey: queryKeys.career,
   });
 
   return (
@@ -197,8 +197,8 @@ function CareerRow({
         : removeItem({ data: { id } }),
     onSuccess: async () => {
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: workspaceQueryKeys.career }),
-        queryClient.invalidateQueries({ queryKey: workspaceQueryKeys.profile }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.career }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.profile }),
       ]);
     },
   });

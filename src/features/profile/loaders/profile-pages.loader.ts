@@ -1,6 +1,6 @@
 import { notFound } from "@tanstack/react-router";
 
-import { getProfile, getProfiles } from "~/features/workspace/server/controllers/profile.functions";
+import { getProfile, getProfiles } from "~/features/profile/profile.functions";
 
 export const loadProfilesPage = () => getProfiles();
 

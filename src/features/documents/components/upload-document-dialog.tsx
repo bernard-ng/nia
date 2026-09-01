@@ -26,15 +26,15 @@ import {
   DialogTrigger,
 } from "~/core/components/ui/dialog";
 import { PropertySelector } from "~/core/components/ui/property-selector";
-import { workspaceQueryKeys } from "~/core/integrations/tanstack-query/provider";
+import { queryKeys } from "~/core/integrations/tanstack-query/provider";
 import { cn } from "~/core/lib/utils";
 import type {
   DocumentCategory,
   DocumentLanguage,
   DocumentRendition,
   DocumentSummary,
-} from "~/features/workspace/domain/types";
-import { uploadDocument } from "~/features/workspace/server/controllers/document.functions";
+} from "~/features/documents/document.contracts";
+import { uploadDocument } from "~/features/documents/document.functions";
 
 const ACCEPTED_TYPES = [
   "application/pdf",
@@ -66,7 +66,7 @@ export function UploadDocumentDialog({ iconOnly = false }: { iconOnly?: boolean 
   const mutation = useMutation({
     mutationFn: upload,
     onSuccess: (created) => {
-      queryClient.setQueryData<DocumentSummary[]>(workspaceQueryKeys.documents, (current = []) => [
+      queryClient.setQueryData<DocumentSummary[]>(queryKeys.documents, (current = []) => [
         created,
         ...current.filter((item) => item.id !== created.id),
       ]);
@@ -96,7 +96,7 @@ export function UploadDocumentDialog({ iconOnly = false }: { iconOnly?: boolean 
             },
           });
         }
-        await queryClient.invalidateQueries({ queryKey: workspaceQueryKeys.documents });
+        await queryClient.invalidateQueries({ queryKey: queryKeys.documents });
         await router.invalidate();
         form.reset();
         setPreviewFile(null);
@@ -184,7 +184,7 @@ export function UploadDocumentDialog({ iconOnly = false }: { iconOnly?: boolean 
             <div>
               <h2 className="text-2xl font-medium tracking-tight">Upload documents</h2>
               <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                Add reusable evidence and application artifacts to your workspace.
+                Add reusable evidence and application artifacts to your account.
               </p>
             </div>
             <form.Field name="files">

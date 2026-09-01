@@ -14,11 +14,8 @@ import {
   SelectValue,
 } from "~/core/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/core/components/ui/tabs";
-import {
-  completeOnboardingCareer,
-  saveAccountLink,
-  updateAccountSettings,
-} from "~/features/workspace/server/controllers/account.functions";
+import { saveAccountLink, updateAccountSettings } from "~/features/account/account.functions";
+import { completeOnboardingCareer } from "~/features/onboarding/onboarding.functions";
 
 type PersonalValues = {
   email: string;
@@ -212,7 +209,7 @@ export function OnboardingPage() {
             </span>
             <div>
               <p className="text-lg font-semibold">Nia</p>
-              <p className="text-xs text-muted-foreground">Build your career workspace</p>
+              <p className="text-xs text-muted-foreground">Build your career profile</p>
             </div>
           </div>
           <p className="text-sm text-muted-foreground">Step {step} of 2</p>
@@ -491,7 +488,7 @@ export function OnboardingPage() {
                 <div className="flex flex-col items-end gap-2">
                   {error ? <p className="text-sm text-destructive">{error}</p> : null}
                   <Button disabled={saving} size="lg" type="submit">
-                    {saving ? "Creating workspace…" : "Finish setup"}
+                    {saving ? "Finishing setup…" : "Finish setup"}
                     {!saving && <ArrowRight />}
                   </Button>
                 </div>

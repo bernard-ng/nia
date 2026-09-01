@@ -5,6 +5,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { Circle, Languages, Pencil, Trash2, UserRound } from "lucide-react";
 import { useState } from "react";
 
+import type { ContentLocale } from "~/core/api/contracts";
 import { Button } from "~/core/components/ui/button";
 import {
   Dialog,
@@ -15,17 +16,16 @@ import {
   DialogTrigger,
 } from "~/core/components/ui/dialog";
 import { PropertySelector } from "~/core/components/ui/property-selector";
-import { workspaceQueryKeys } from "~/core/integrations/tanstack-query/provider";
+import { queryKeys } from "~/core/integrations/tanstack-query/provider";
 import type {
   ApplicationPriority,
   ApplicationStatus,
-  ContentLocale,
-  ProfileSummary,
-} from "~/features/workspace/domain/types";
+} from "~/features/applications/application.contracts";
 import {
   deleteApplication,
   updateApplication,
-} from "~/features/workspace/server/controllers/application.functions";
+} from "~/features/applications/application.functions";
+import type { ProfileSummary } from "~/features/profile/profile.contracts";
 
 import { ApplicationPriorityIcon } from "./application-priority-icon";
 
@@ -89,9 +89,9 @@ export function ApplicationEditDialog({
       setError("");
       try {
         await mutation.mutateAsync({ data: { id: application.id, ...value } });
-        await queryClient.invalidateQueries({ queryKey: workspaceQueryKeys.applications });
+        await queryClient.invalidateQueries({ queryKey: queryKeys.applications });
         await queryClient.invalidateQueries({
-          queryKey: workspaceQueryKeys.application(application.id),
+          queryKey: queryKeys.application(application.id),
         });
         await router.invalidate();
         setOpen(false);
@@ -104,7 +104,7 @@ export function ApplicationEditDialog({
   async function destroy() {
     if (!window.confirm("Delete this application and its requirements?")) return;
     await remove({ data: { id: application.id } });
-    await queryClient.invalidateQueries({ queryKey: workspaceQueryKeys.applications });
+    await queryClient.invalidateQueries({ queryKey: queryKeys.applications });
     void navigate({
       search: { filters: [], q: "", tab: "all", view: "list" },
       to: "/applications",

@@ -1,4 +1,4 @@
-import type { OpportunityStatus } from "~/features/workspace/domain/types";
+import type { OpportunityStatus } from "~/features/opportunities/opportunity.contracts";
 
 /** Circle initiative status mark adapted to Nia's open/closed opportunity lifecycle. */
 export function OpportunityStatusIcon({

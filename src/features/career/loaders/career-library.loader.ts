@@ -1,3 +1,3 @@
-import { getCareerLibrary } from "~/features/workspace/server/controllers/career.functions";
+import { getCareerLibrary } from "~/features/career/career.functions";
 
 export const loadCareerLibraryPage = () => getCareerLibrary();

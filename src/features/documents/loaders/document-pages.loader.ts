@@ -1,6 +1,6 @@
 import { notFound } from "@tanstack/react-router";
 
-import { getDocuments } from "~/features/workspace/server/controllers/document.functions";
+import { getDocuments } from "~/features/documents/document.functions";
 
 export const loadDocumentsPage = () => getDocuments();
 

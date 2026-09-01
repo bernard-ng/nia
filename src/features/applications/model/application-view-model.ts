@@ -1,10 +1,10 @@
+import type { ContentLocale } from "~/core/api/contracts";
 import type {
   ApplicationPriority,
   ApplicationStatus,
   ApplicationSummary,
-  ContentLocale,
-  OpportunityType,
-} from "~/features/workspace/domain/types";
+} from "~/features/applications/application.contracts";
+import type { OpportunityType } from "~/features/opportunities/opportunity.contracts";
 
 export const APPLICATION_TABS = ["all", "preparing", "submitted"] as const;
 export type ApplicationTab = (typeof APPLICATION_TABS)[number];

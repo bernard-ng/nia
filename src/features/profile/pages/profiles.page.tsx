@@ -15,9 +15,9 @@ import { useMemo } from "react";
 import { CapacityRing } from "~/core/components/ui/capacity-ring";
 import { EmptyState } from "~/core/components/ui/data-state";
 import { Input } from "~/core/components/ui/input";
-import { workspaceQueryKeys } from "~/core/integrations/tanstack-query/provider";
+import { queryKeys } from "~/core/integrations/tanstack-query/provider";
 import { cn } from "~/core/lib/utils";
-import { getProfiles } from "~/features/workspace/server/controllers/profile.functions";
+import { getProfiles } from "~/features/profile/profile.functions";
 
 const routeApi = getRouteApi("/profile");
 
@@ -33,7 +33,7 @@ export function ProfilesPage() {
   const { data: profiles = initialProfiles } = useQuery({
     initialData: initialProfiles,
     queryFn: () => loadProfiles(),
-    queryKey: workspaceQueryKeys.profile,
+    queryKey: queryKeys.profile,
   });
   const search = routeApi.useSearch();
   const navigate = useNavigate({ from: "/profile" });

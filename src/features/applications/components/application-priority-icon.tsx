@@ -1,6 +1,6 @@
 import type { SVGProps } from "react";
 
-import type { ApplicationPriority } from "~/features/workspace/domain/types";
+import type { ApplicationPriority } from "~/features/applications/application.contracts";
 
 export function ApplicationPriorityIcon({
   priority,

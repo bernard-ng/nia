@@ -11,7 +11,7 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "~/core/components/ui/dropdown-menu";
-import { type ThemeMode, useApplicationStore } from "~/core/store/application-store";
+import { type ThemeMode, useAppStore } from "~/core/store/app-store";
 
 const themeOptions: Array<{ value: ThemeMode; label: string; icon: typeof Sun }> = [
   { icon: Sun, label: "Light", value: "light" },
@@ -20,8 +20,8 @@ const themeOptions: Array<{ value: ThemeMode; label: string; icon: typeof Sun }>
 ];
 
 export function ThemeToggle() {
-  const mode = useApplicationStore((state) => state.themeMode);
-  const setMode = useApplicationStore((state) => state.setThemeMode);
+  const mode = useAppStore((state) => state.themeMode);
+  const setMode = useAppStore((state) => state.setThemeMode);
   const CurrentIcon = themeOptions.find((option) => option.value === mode)?.icon ?? Laptop;
 
   return (
@@ -79,7 +79,7 @@ export function ThemeToggle() {
 }
 
 export function ThemeApplier() {
-  const mode = useApplicationStore((state) => state.themeMode);
+  const mode = useAppStore((state) => state.themeMode);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-color-scheme: dark)");

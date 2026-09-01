@@ -25,6 +25,7 @@ import {
   useState,
 } from "react";
 
+import type { ContentLocale } from "~/core/api/contracts";
 import { Button } from "~/core/components/ui/button";
 import { Checkbox } from "~/core/components/ui/checkbox";
 import {
@@ -40,6 +41,11 @@ import { Input } from "~/core/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "~/core/components/ui/popover";
 import { Separator } from "~/core/components/ui/separator";
 import { cn } from "~/core/lib/utils";
+import type {
+  ApplicationPriority,
+  ApplicationStatus,
+  ApplicationSummary,
+} from "~/features/applications/application.contracts";
 import { ApplicationPriorityIcon } from "~/features/applications/components/application-priority-icon";
 import type {
   ApplicationFilter,
@@ -49,13 +55,7 @@ import {
   APPLICATION_PRIORITY_META,
   APPLICATION_PRIORITY_ORDER,
 } from "~/features/applications/model/application-view-model";
-import type {
-  ApplicationPriority,
-  ApplicationStatus,
-  ApplicationSummary,
-  ContentLocale,
-  OpportunityType,
-} from "~/features/workspace/domain/types";
+import type { OpportunityType } from "~/features/opportunities/opportunity.contracts";
 
 type ApplicationOptionFilterOperator = Extract<ApplicationFilter, { type: "option" }>["operator"];
 type ApplicationTextFilterOperator = Extract<ApplicationFilter, { type: "text" }>["operator"];

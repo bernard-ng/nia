@@ -15,10 +15,10 @@ import { useEffect, useState } from "react";
 import { Button } from "~/core/components/ui/button";
 import { EmptyState } from "~/core/components/ui/data-state";
 import { Skeleton } from "~/core/components/ui/skeleton";
-import { workspaceQueryKeys } from "~/core/integrations/tanstack-query/provider";
+import { queryKeys } from "~/core/integrations/tanstack-query/provider";
 import { DocumentEditDialog } from "~/features/documents/components/document-edit-dialog";
-import type { DocumentSummary } from "~/features/workspace/domain/types";
-import { getDocumentFile } from "~/features/workspace/server/controllers/document.functions";
+import type { DocumentSummary } from "~/features/documents/document.contracts";
+import { getDocumentFile } from "~/features/documents/document.functions";
 
 const routeApi = getRouteApi("/documents/$documentId");
 
@@ -78,7 +78,7 @@ function DocumentFilePreview({ document }: { document: DocumentSummary }) {
   const loadFile = useServerFn(getDocumentFile);
   const fileQuery = useQuery({
     queryFn: () => loadFile({ data: { category: document.category, id: document.id } }),
-    queryKey: workspaceQueryKeys.documentFile(document.id),
+    queryKey: queryKeys.documentFile(document.id),
   });
   const [objectUrl, setObjectUrl] = useState<string | null>(null);
 

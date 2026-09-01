@@ -18,7 +18,7 @@ import {
 } from "~/core/components/ui/select";
 import { Switch } from "~/core/components/ui/switch";
 import { cn } from "~/core/lib/utils";
-import { useApplicationStore } from "~/core/store/application-store";
+import { useApplicationStore } from "~/features/applications/application.store";
 import type {
   ApplicationDisplayProperty,
   ApplicationGrouping,

@@ -36,20 +36,20 @@ import {
   SelectValue,
 } from "~/core/components/ui/select";
 import { Switch } from "~/core/components/ui/switch";
-import { workspaceQueryKeys } from "~/core/integrations/tanstack-query/provider";
+import { queryKeys } from "~/core/integrations/tanstack-query/provider";
 import { cn } from "~/core/lib/utils";
 import {
   type DocumentDisplayProperty,
   type DocumentGrouping,
   useDocumentStore,
 } from "~/core/store/document-store";
+import { getDocuments } from "~/features/documents/document.functions";
 import {
   DOCUMENT_CATEGORIES,
   DOCUMENT_LANGUAGES,
   DOCUMENT_RENDITIONS,
   type DocumentSearch,
 } from "~/features/documents/model/document-route.contracts";
-import { getDocuments } from "~/features/workspace/server/controllers/document.functions";
 
 type DocumentFilterType = "category" | "language" | "rendition" | "certification" | "sort";
 type DocumentRecord = Awaited<ReturnType<typeof getDocuments>>[number];
@@ -77,7 +77,7 @@ export function DocumentsPage() {
   const { data: documents = initialDocuments } = useQuery({
     initialData: initialDocuments,
     queryFn: () => loadDocuments(),
-    queryKey: workspaceQueryKeys.documents,
+    queryKey: queryKeys.documents,
   });
   const search = routeApi.useSearch();
   const navigate = useNavigate({ from: "/documents/" });

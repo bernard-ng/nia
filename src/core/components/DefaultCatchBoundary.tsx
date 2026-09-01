@@ -9,11 +9,11 @@ export function DefaultCatchBoundary({ error }: ErrorComponentProps) {
   const isRoot = useLocation({ select: (location) => location.pathname === "/" });
   console.error("DefaultCatchBoundary Error:", error);
   return (
-    <div className="flex min-h-[440px] flex-col items-center justify-center gap-5 p-6">
+    <div className="flex min-h-110 flex-col items-center justify-center gap-5 p-6">
       <div className="w-full max-w-lg overflow-hidden rounded-md border">
         <div className="border-b px-4 py-3">
           <h1 className="text-sm font-semibold">Something went wrong</h1>
-          <p className="text-xs text-muted-foreground">The workspace could not render this view.</p>
+          <p className="text-xs text-muted-foreground">Nia could not render this view.</p>
         </div>
         <div className="p-4 text-xs text-muted-foreground">
           <ErrorComponent error={error} />

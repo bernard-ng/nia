@@ -30,17 +30,17 @@ import {
   DialogTrigger,
 } from "~/core/components/ui/dialog";
 import { SidebarTrigger } from "~/core/components/ui/sidebar";
-import { workspaceQueryKeys } from "~/core/integrations/tanstack-query/provider";
+import { queryKeys } from "~/core/integrations/tanstack-query/provider";
 import { cn } from "~/core/lib/utils";
-import { ApplicationEditDialog } from "~/features/applications/components/application-edit-dialog";
-import { ApplicationPriorityIcon } from "~/features/applications/components/application-priority-icon";
 import {
   createRequirement,
   deleteRequirement,
   getApplication,
   setRequirementCompleted,
-} from "~/features/workspace/server/controllers/application.functions";
-import type { getProfiles } from "~/features/workspace/server/controllers/profile.functions";
+} from "~/features/applications/application.functions";
+import { ApplicationEditDialog } from "~/features/applications/components/application-edit-dialog";
+import { ApplicationPriorityIcon } from "~/features/applications/components/application-priority-icon";
+import type { getProfiles } from "~/features/profile/profile.functions";
 
 const routeApi = getRouteApi("/applications/$applicationId");
 
@@ -57,7 +57,7 @@ export function ApplicationDetailPage() {
     initialData: initialApplication,
     queryFn: async () =>
       (await loadApplication({ data: { id: applicationId } })) ?? initialApplication,
-    queryKey: workspaceQueryKeys.application(applicationId),
+    queryKey: queryKeys.application(applicationId),
   });
   const [panelOpen, setPanelOpen] = useState(true);
 
@@ -323,12 +323,12 @@ function ApplicationRequirements({ application }: { application: Application }) 
   const mutation = useMutation({
     mutationFn: setCompleted,
     onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: workspaceQueryKeys.application(application.id) }),
+      queryClient.invalidateQueries({ queryKey: queryKeys.application(application.id) }),
   });
   const removeMutation = useMutation({
     mutationFn: remove,
     onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: workspaceQueryKeys.application(application.id) }),
+      queryClient.invalidateQueries({ queryKey: queryKeys.application(application.id) }),
   });
   return (
     <div className="mx-auto max-w-3xl px-6 py-10 lg:px-10">
@@ -394,7 +394,7 @@ function RequirementDialog({ applicationId }: { applicationId: string }) {
     event.preventDefault();
     await mutation.mutateAsync({ data: { applicationId, description, title } });
     await queryClient.invalidateQueries({
-      queryKey: workspaceQueryKeys.application(applicationId),
+      queryKey: queryKeys.application(applicationId),
     });
     setTitle("");
     setDescription("");

@@ -1,7 +1,7 @@
 import { createFileRoute, lazyRouteComponent } from "@tanstack/react-router";
 
+import { applicationFiltersSchema } from "~/features/applications/application.contracts";
 import { loadApplicationsPage } from "~/features/applications/loaders/application-pages.loader";
-import { applicationFiltersSchema } from "~/features/workspace/domain/contracts";
 
 const ApplicationsPage = lazyRouteComponent(
   () => import("~/features/applications/pages/applications.page"),

@@ -9,6 +9,7 @@ import { HTML5Backend, getEmptyImage } from "react-dnd-html5-backend";
 import { Badge } from "~/core/components/ui/badge";
 import { Button } from "~/core/components/ui/button";
 import { EmptyState } from "~/core/components/ui/data-state";
+import type { ApplicationStatus } from "~/features/applications/application.contracts";
 import { ApplicationPriorityIcon } from "~/features/applications/components/application-priority-icon";
 import type {
   ApplicationDisplayProperty,
@@ -20,7 +21,6 @@ import {
   APPLICATION_STATUS_META,
   getApplicationCompletion,
 } from "~/features/applications/model/application-view-model";
-import type { ApplicationStatus } from "~/features/workspace/domain/types";
 
 export type {
   ApplicationGroup,

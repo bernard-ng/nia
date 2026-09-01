@@ -6,13 +6,11 @@ import { NotFound } from "~/core/components/NotFound";
 import { routeTree } from "./routeTree.gen";
 
 export function getRouter() {
-  const router = createRouter({
+  return createRouter({
     defaultErrorComponent: DefaultCatchBoundary,
     defaultNotFoundComponent: () => <NotFound />,
     defaultPreload: "intent",
     routeTree,
     scrollRestoration: true,
   });
-
-  return router;
 }

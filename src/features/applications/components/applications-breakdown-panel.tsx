@@ -2,14 +2,15 @@ import { X } from "lucide-react";
 import { useMemo } from "react";
 
 import { cn } from "~/core/lib/utils";
-import { useApplicationStore } from "~/core/store/application-store";
+import type { ApplicationPriority } from "~/features/applications/application.contracts";
+import { useApplicationStore } from "~/features/applications/application.store";
 import { ApplicationPriorityIcon } from "~/features/applications/components/application-priority-icon";
 import type {
   ApplicationFilter,
   ApplicationIssue,
 } from "~/features/applications/model/application-view-model";
 import { APPLICATION_PRIORITY_META } from "~/features/applications/model/application-view-model";
-import type { ApplicationPriority, OpportunityType } from "~/features/workspace/domain/types";
+import type { OpportunityType } from "~/features/opportunities/opportunity.contracts";
 
 type BreakdownRow = {
   key: string;

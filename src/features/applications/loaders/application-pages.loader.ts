@@ -1,11 +1,8 @@
 import { notFound } from "@tanstack/react-router";
 
+import { getApplication, listApplications } from "~/features/applications/application.functions";
 import { EMPTY_APPLICATION_SEARCH } from "~/features/applications/model/application-route.contracts";
-import {
-  getApplication,
-  listApplications,
-} from "~/features/workspace/server/controllers/application.functions";
-import { getProfiles } from "~/features/workspace/server/controllers/profile.functions";
+import { getProfiles } from "~/features/profile/profile.functions";
 
 export const loadApplicationsPage = () => listApplications({ data: EMPTY_APPLICATION_SEARCH });
 

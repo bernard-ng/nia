@@ -5,6 +5,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { Pencil, Plus } from "lucide-react";
 import { type ReactNode, useState } from "react";
 
+import type { ContentLocale } from "~/core/api/contracts";
 import { Button } from "~/core/components/ui/button";
 import { Checkbox } from "~/core/components/ui/checkbox";
 import {
@@ -24,13 +25,9 @@ import {
   SelectValue,
 } from "~/core/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/core/components/ui/tabs";
-import { workspaceQueryKeys } from "~/core/integrations/tanstack-query/provider";
-import type { ContentLocale } from "~/features/workspace/domain/types";
-import { getAccountLinks } from "~/features/workspace/server/controllers/account.functions";
-import {
-  createProfile,
-  updateProfile,
-} from "~/features/workspace/server/controllers/profile.functions";
+import { queryKeys } from "~/core/integrations/tanstack-query/provider";
+import { getAccountLinks } from "~/features/account/account.functions";
+import { createProfile, updateProfile } from "~/features/profile/profile.functions";
 
 type ProfileDraft = {
   id?: string;
@@ -82,7 +79,7 @@ export function ProfileFormDialog({
       try {
         const saved = await mutation.mutateAsync(value);
         if (!saved) throw new Error("Profile could not be saved");
-        await queryClient.invalidateQueries({ queryKey: workspaceQueryKeys.profile });
+        await queryClient.invalidateQueries({ queryKey: queryKeys.profile });
         await router.invalidate();
         setOpen(false);
         if (!profile?.id)

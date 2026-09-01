@@ -9,7 +9,7 @@ export const seo = ({
   image?: string;
   keywords?: string;
 }) => {
-  const tags = [
+  return [
     { title },
     ...(description ? [{ content: description, name: "description" }] : []),
     ...(keywords ? [{ content: keywords, name: "keywords" }] : []),
@@ -26,6 +26,4 @@ export const seo = ({
         ]
       : []),
   ];
-
-  return tags;
 };

@@ -1,9 +1,6 @@
 import { notFound } from "@tanstack/react-router";
 
-import {
-  getOpportunities,
-  getOpportunity,
-} from "~/features/workspace/server/controllers/opportunity.functions";
+import { getOpportunities, getOpportunity } from "~/features/opportunities/opportunity.functions";
 
 export const loadOpportunitiesPage = () => getOpportunities();
 

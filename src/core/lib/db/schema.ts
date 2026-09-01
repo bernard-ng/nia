@@ -526,7 +526,7 @@ export const applicationStatusHistory = pgTable(
   (table) => [index("status_history_application_idx").on(table.applicationId, table.changedAt)],
 );
 
-export const workspaceActivities = pgTable(
+export const activities = pgTable(
   "workspace_activities",
   {
     detail: text("detail").notNull(),

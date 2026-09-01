@@ -1,14 +1,12 @@
 import PDFDocument from "pdfkit";
 
+import type { ContentLocale } from "~/core/api/contracts";
+import type { ProfileItemKind } from "~/features/career/career.contracts";
 import {
   PROFILE_SECTION_CONFIG,
   PROFILE_SECTION_ORDER,
 } from "~/features/profile/model/profile-sections";
-import type {
-  ContentLocale,
-  ProfileItemKind,
-  ResumeSectionKey,
-} from "~/features/workspace/domain/types";
+import type { ResumeSectionKey } from "~/features/profile/profile.contracts";
 
 type ResumeProfile = {
   content: Record<ContentLocale, { headline: string; name: string; summary: string }>;

@@ -19,7 +19,7 @@ import {
 } from "~/core/components/ui/tooltip";
 import { useIsMobile } from "~/core/hooks/use-mobile";
 import { cn } from "~/core/lib/utils";
-import { useApplicationStore } from "~/core/store/application-store";
+import { useAppStore } from "~/core/store/app-store";
 
 const SIDEBAR_WIDTH = "244px";
 const SIDEBAR_WIDTH_MOBILE = "260px";
@@ -45,10 +45,10 @@ function useSidebar() {
 
 function SidebarProvider({ className, style, children, ...props }: React.ComponentProps<"div">) {
   const isMobile = useIsMobile();
-  const open = useApplicationStore((state) => state.sidebarOpen);
-  const openMobile = useApplicationStore((state) => state.sidebarMobileOpen);
-  const setOpen = useApplicationStore((state) => state.setSidebarOpen);
-  const setOpenMobile = useApplicationStore((state) => state.setSidebarMobileOpen);
+  const open = useAppStore((state) => state.sidebarOpen);
+  const openMobile = useAppStore((state) => state.sidebarMobileOpen);
+  const setOpen = useAppStore((state) => state.setSidebarOpen);
+  const setOpenMobile = useAppStore((state) => state.setSidebarMobileOpen);
 
   const toggleSidebar = React.useCallback(() => {
     if (isMobile) setOpenMobile(!openMobile);

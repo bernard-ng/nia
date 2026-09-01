@@ -46,7 +46,7 @@ export function AuthForm({ mode, redirectTo }: { mode: AuthMode; redirectTo?: st
           </span>
           <div>
             <p className="text-sm font-semibold">Nia</p>
-            <p className="text-xs text-muted-foreground">Application workspace</p>
+            <p className="text-xs text-muted-foreground">Career application organizer</p>
           </div>
         </div>
         <div className="mb-7">
@@ -59,7 +59,7 @@ export function AuthForm({ mode, redirectTo }: { mode: AuthMode; redirectTo?: st
           <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
             {isSignup
               ? "Your profiles, applications, and documents stay linked to your account."
-              : "Sign in to open your private workspace."}
+              : "Sign in to access your private career data."}
           </p>
         </div>
 

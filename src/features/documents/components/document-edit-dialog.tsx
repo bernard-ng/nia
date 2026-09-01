@@ -15,12 +15,9 @@ import {
   DialogTrigger,
 } from "~/core/components/ui/dialog";
 import { PropertySelector } from "~/core/components/ui/property-selector";
-import { workspaceQueryKeys } from "~/core/integrations/tanstack-query/provider";
-import type { DocumentRendition, DocumentSummary } from "~/features/workspace/domain/types";
-import {
-  deleteDocument,
-  updateDocument,
-} from "~/features/workspace/server/controllers/document.functions";
+import { queryKeys } from "~/core/integrations/tanstack-query/provider";
+import type { DocumentRendition, DocumentSummary } from "~/features/documents/document.contracts";
+import { deleteDocument, updateDocument } from "~/features/documents/document.functions";
 
 export function DocumentEditDialog({ document }: { document: DocumentSummary }) {
   const [open, setOpen] = useState(false);
@@ -44,7 +41,7 @@ export function DocumentEditDialog({ document }: { document: DocumentSummary }) 
         await mutation.mutateAsync({
           data: { category: document.category, id: document.id, ...value },
         });
-        await queryClient.invalidateQueries({ queryKey: workspaceQueryKeys.documents });
+        await queryClient.invalidateQueries({ queryKey: queryKeys.documents });
         await router.invalidate();
         setOpen(false);
       } catch {
@@ -56,7 +53,7 @@ export function DocumentEditDialog({ document }: { document: DocumentSummary }) 
   async function destroy() {
     if (!window.confirm(`Delete “${document.name}”?`)) return;
     await remove({ data: { category: document.category, id: document.id } });
-    await queryClient.invalidateQueries({ queryKey: workspaceQueryKeys.documents });
+    await queryClient.invalidateQueries({ queryKey: queryKeys.documents });
     void navigate({
       search: {
         category: [],

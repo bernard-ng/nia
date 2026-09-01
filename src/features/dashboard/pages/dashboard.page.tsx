@@ -159,7 +159,7 @@ export function DashboardPage() {
         <section>
           <div>
             <h2 className="text-xl font-semibold">Recent activity</h2>
-            <p className="mt-1 text-xs text-muted-foreground">Your latest workspace updates</p>
+            <p className="mt-1 text-xs text-muted-foreground">Your latest updates</p>
           </div>
           <Suspense fallback={<ActivitySkeleton />}>
             <Await promise={recentActivity}>

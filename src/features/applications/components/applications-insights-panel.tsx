@@ -11,13 +11,14 @@ import {
   SelectValue,
 } from "~/core/components/ui/select";
 import { cn } from "~/core/lib/utils";
-import { useApplicationStore } from "~/core/store/application-store";
+import type { ApplicationStatus } from "~/features/applications/application.contracts";
+import { useApplicationStore } from "~/features/applications/application.store";
 import type { ApplicationIssue } from "~/features/applications/model/application-view-model";
 import {
   APPLICATION_PRIORITY_META,
   APPLICATION_PRIORITY_ORDER,
 } from "~/features/applications/model/application-view-model";
-import type { ApplicationStatus, OpportunityType } from "~/features/workspace/domain/types";
+import type { OpportunityType } from "~/features/opportunities/opportunity.contracts";
 
 const TYPES: Array<{ id: OpportunityType; name: string; color: string }> = [
   { color: "#5e6ad2", id: "job", name: "Job" },

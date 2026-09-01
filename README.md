@@ -1,4 +1,4 @@
-# Nia
+# Nia - Purpose in one focused workspace.
 
 A TanStack Start application for organizing reusable profile facts, English/French document variants, opportunities, applications, requirements, and application history.
 
@@ -10,7 +10,10 @@ The interface directly reuses the MIT-licensed Circle layout and component langu
 - File-based TanStack Router routes
 - Zod-validated URL search parameters and server-function inputs
 - Typed route loaders and typed GET/POST server functions
-- Explicit `.server.ts` boundaries for repository and database access
+- Feature-local contracts, server functions, services, and repositories under `src/features/<domain>`
+- A single namespaced internal API and actor boundary under `src/core/api`
+- MCP authentication, transport, and tools under `src/core/mcp`
+- Explicit `.server.ts` boundaries for server-only implementation files
 - Route-specific rendering modes:
   - full SSR for overview, lists, application detail, and profile
   - data-only SSR for the private document preview
@@ -21,7 +24,7 @@ The interface directly reuses the MIT-licensed Circle layout and component langu
 - Nitro Node server output for self-hosting
 - Docker production image
 
-All workspace reads and mutations cross typed TanStack server functions and use the Drizzle PostgreSQL repository. No application data is held in browser or process-memory fixtures.
+All application reads and mutations cross typed TanStack server functions and feature-local Drizzle repositories. No application data is held in browser or process-memory fixtures.
 
 ## Local development
 
@@ -62,7 +65,7 @@ Every record has a stable `key`. The importer derives deterministic IDs from the
 those keys, so rerunning the same seed updates its records instead of creating duplicates. It merges
 seeded records into the account and does not delete data created through the interface.
 
-## MCP workspace server
+## MCP server
 
 Nia exposes an authenticated Streamable HTTP MCP endpoint at `http://localhost:3000/mcp`. The
 server can read profiles, opportunities, and applications, and can create opportunities and

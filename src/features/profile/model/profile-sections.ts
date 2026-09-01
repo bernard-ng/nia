@@ -1,4 +1,4 @@
-import type { ProfileItemKind } from "~/features/workspace/domain/types";
+import type { ProfileItemKind } from "~/features/career/career.contracts";
 
 export const PROFILE_SECTION_CONFIG: Record<
   ProfileItemKind,
