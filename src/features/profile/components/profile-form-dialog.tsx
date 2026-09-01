@@ -25,7 +25,7 @@ import {
   SelectValue,
 } from "~/core/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/core/components/ui/tabs";
-import { queryKeys } from "~/core/integrations/tanstack-query/provider";
+import { queryKeys } from "~/core/integrations/tanstack-query-provider";
 import { getAccountLinks } from "~/features/account/account.functions";
 import { createProfile, updateProfile } from "~/features/profile/profile.functions";
 

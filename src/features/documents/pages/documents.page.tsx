@@ -36,7 +36,7 @@ import {
   SelectValue,
 } from "~/core/components/ui/select";
 import { Switch } from "~/core/components/ui/switch";
-import { queryKeys } from "~/core/integrations/tanstack-query/provider";
+import { queryKeys } from "~/core/integrations/tanstack-query-provider";
 import { cn } from "~/core/lib/utils";
 import {
   type DocumentDisplayProperty,

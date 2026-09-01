@@ -1,5 +1,7 @@
 # Nia - Purpose in one focused workspace.
 
+---
+
 A TanStack Start application for organizing reusable profile facts, English/French document variants, opportunities, applications, requirements, and application history.
 
 The interface directly reuses the MIT-licensed Circle layout and component language, mapped to Nia's application-tracking domain. It keeps Circle's compact navigation, grouped list views, board columns, detail panels, controls, tokens, and dark mode.
@@ -20,7 +22,7 @@ The interface directly reuses the MIT-licensed Circle layout and component langu
   - client-only rendering for device-local settings
 - PostgreSQL schema modeled with Drizzle ORM
 - Better Auth email/password sessions persisted in PostgreSQL
-- Private object-storage interface for S3-compatible implementations
+- Private MinIO/S3 document storage through the official AWS SDK for JavaScript
 - Nitro Node server output for self-hosting
 - Docker production image
 
@@ -36,6 +38,9 @@ bun run dev
 ```
 
 The default local URL is `http://localhost:3000`. MinIO's S3 API is available at `http://localhost:9000`, and its console is at `http://localhost:9001`. The `minio-init` service creates the private `application-workspace` bucket automatically. Adminer is available at `http://localhost:8080`; use system `PostgreSQL`, server `postgres` when Adminer runs in Compose (or `localhost` outside Compose), username/password `nia`, and database `nia`.
+
+Document bytes are stored only in that private bucket. PostgreSQL keeps the document metadata and
+an `s3://bucket/key` URL.
 
 To run the complete application stack, including automatic migrations:
 
@@ -55,7 +60,7 @@ identify it without storing its email address in the seed fixture:
 SEED_USER_EMAIL=you@example.com bun run db:seed
 ```
 
-The default fixture is `data/linkedin-profile.seed.json`. Pass another file to reuse the importer:
+The default fixture is `data.json`. Pass another file to reuse the importer:
 
 ```sh
 SEED_USER_EMAIL=you@example.com bun run db:seed -- data/my-profile.seed.json
@@ -139,3 +144,10 @@ Copy `.env.example` to `.env` and replace the placeholder values. Keep `DATABASE
 - Translation certification is advisory and produces warnings rather than attachment blocks.
 - Profile facts are stored once; only descriptive content is localized.
 - AI is intentionally outside the MVP runtime boundary and may only operate on stored facts when added.
+
+
+## Contributors
+
+<a href="https://github.com/bernard-ng/nia/graphs/contributors" title="show all contributors">
+  <img src="https://contrib.rocks/image?repo=bernard-ng/nia" alt="contributors"/>
+</a>

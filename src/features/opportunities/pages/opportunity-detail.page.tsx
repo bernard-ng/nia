@@ -18,7 +18,7 @@ import { useState } from "react";
 
 import { Button } from "~/core/components/ui/button";
 import { SidebarTrigger } from "~/core/components/ui/sidebar";
-import { queryKeys } from "~/core/integrations/tanstack-query/provider";
+import { queryKeys } from "~/core/integrations/tanstack-query-provider";
 import { cn } from "~/core/lib/utils";
 import { AddOpportunityDialog } from "~/features/opportunities/components/add-opportunity-dialog";
 import { MarkdownContent } from "~/features/opportunities/components/markdown-content";

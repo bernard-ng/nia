@@ -16,7 +16,7 @@ import {
   DialogTrigger,
 } from "~/core/components/ui/dialog";
 import { PropertySelector } from "~/core/components/ui/property-selector";
-import { queryKeys } from "~/core/integrations/tanstack-query/provider";
+import { queryKeys } from "~/core/integrations/tanstack-query-provider";
 import type {
   ApplicationPriority,
   ApplicationStatus,

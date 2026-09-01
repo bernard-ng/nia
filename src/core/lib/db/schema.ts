@@ -408,17 +408,16 @@ export const storedFiles = pgTable(
   {
     byteSize: integer("byte_size").notNull(),
     checksum: text("checksum").notNull(),
-    contentBase64: text("content_base64"),
     contentType: text("content_type").notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
     id: uuid("id").defaultRandom().primaryKey(),
     originalName: text("original_name").notNull(),
-    storageKey: text("storage_key").notNull(),
+    url: text("url").notNull(),
     userId: uuid("user_id")
       .references(() => users.id, { onDelete: "cascade" })
       .notNull(),
   },
-  (table) => [uniqueIndex("stored_files_storage_key_idx").on(table.storageKey)],
+  (table) => [uniqueIndex("stored_files_url_idx").on(table.url)],
 );
 
 export const evidenceDocuments = pgTable("evidence_documents", {

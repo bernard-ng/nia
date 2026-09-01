@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, LoaderCircle, LockKeyhole } from "lucide-react";
 import { useState } from "react";
 
+import { AppLogo } from "~/core/components/brand/app-logo";
 import { Button } from "~/core/components/ui/button";
 import { Input } from "~/core/components/ui/input";
 import { Label } from "~/core/components/ui/label";
@@ -41,9 +42,7 @@ export function AuthForm({ mode, redirectTo }: { mode: AuthMode; redirectTo?: st
     <main className="flex min-h-svh items-center justify-center bg-background px-5 py-12">
       <div className="w-full max-w-sm">
         <div className="mb-8 flex items-center gap-3">
-          <span className="flex size-9 items-center justify-center rounded-lg bg-orange-500 text-xs font-semibold text-white">
-            NI
-          </span>
+          <AppLogo className="size-12" />
           <div>
             <p className="text-sm font-semibold">Nia</p>
             <p className="text-xs text-muted-foreground">Career application organizer</p>

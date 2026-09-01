@@ -9,13 +9,6 @@ export const getDocuments = createServerFn({ method: "GET" }).handler(async () =
   return api.documents.list();
 });
 
-export const getDocumentFile = createServerFn({ method: "GET" })
-  .validator(documentIdSchema)
-  .handler(async ({ data }) => {
-    const api = await createAppApi();
-    return api.documents.getFile(data);
-  });
-
 export const uploadDocument = createServerFn({ method: "POST" })
   .validator(uploadDocumentSchema)
   .handler(async ({ data }) => {

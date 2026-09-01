@@ -5,7 +5,6 @@ export const queryKeys = {
   application: (id: string) => ["applications", id] as const,
   applications: ["applications"] as const,
   career: ["career"] as const,
-  documentFile: (id: string) => ["documents", id, "file"] as const,
   documents: ["documents"] as const,
   openOpportunities: ["opportunities", "open"] as const,
   opportunities: ["opportunities"] as const,

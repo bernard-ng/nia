@@ -28,7 +28,7 @@ import {
 } from "~/core/components/ui/dialog";
 import { SidebarTrigger } from "~/core/components/ui/sidebar";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/core/components/ui/tabs";
-import { queryKeys } from "~/core/integrations/tanstack-query/provider";
+import { queryKeys } from "~/core/integrations/tanstack-query-provider";
 import { ProfileFormDialog } from "~/features/profile/components/profile-form-dialog";
 import { ProfileItemDialog } from "~/features/profile/components/profile-item-dialog";
 import {

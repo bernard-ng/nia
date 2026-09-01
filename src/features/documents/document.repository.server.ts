@@ -16,6 +16,7 @@ import {
   evidenceRenditions,
   storedFiles,
 } from "~/core/lib/db/schema";
+import { getS3 } from "~/core/lib/storage/s3.server";
 
 import type {
   DocumentRendition,
@@ -129,9 +130,12 @@ export const readDocumentFile = createServerOnlyFn(
             .orderBy(desc(artifactVersions.version))
             .limit(1);
 
-    if (!row?.file.contentBase64) throw new Error("File content is unavailable.");
+    if (!row) throw new Error("File content is unavailable.");
+    const object = await getS3().get(row.file.url);
+    const checksum = createHash("sha256").update(object.body).digest("hex");
+    if (checksum !== row.file.checksum) throw new Error("File integrity verification failed.");
     return {
-      base64: row.file.contentBase64,
+      body: object.body,
       byteSize: row.file.byteSize,
       contentType: row.file.contentType,
       fileName: row.file.originalName,
@@ -143,63 +147,87 @@ export const appendDocument = createServerOnlyFn(
   async (input: z.output<typeof uploadDocumentSchema>) => {
     const db = getDatabase();
     const user = await currentUser(db);
-    return db.transaction(async (transaction) => {
-      const [file] = await transaction
-        .insert(storedFiles)
-        .values({
-          byteSize: input.byteSize,
-          checksum: createHash("sha256").update(input.base64).digest("hex"),
-          contentBase64: input.base64,
-          contentType: input.contentType,
-          originalName: input.fileName,
-          storageKey: `${user.id}/${crypto.randomUUID()}/${input.fileName}`,
-          userId: user.id,
-        })
-        .returning();
+    const body = Uint8Array.from(Buffer.from(input.base64, "base64"));
+    if (body.byteLength !== input.byteSize) throw new Error("Document byte size does not match.");
+    const checksum = createHash("sha256").update(body).digest("hex");
+    const s3 = getS3();
+    const url = await s3.put({
+      body,
+      checksum,
+      contentType: input.contentType,
+      key: documentObjectKey(user.id, input.fileName),
+    });
 
-      let id: string;
-      if (input.category === "Evidence") {
-        const [document] = await transaction
-          .insert(evidenceDocuments)
-          .values({ name: input.name, userId: user.id })
-          .returning();
-        const [rendition] = await transaction
-          .insert(evidenceRenditions)
+    try {
+      return await db.transaction(async (transaction) => {
+        const [file] = await transaction
+          .insert(storedFiles)
           .values({
-            certified: input.certified,
-            documentId: document.id,
-            kind: input.rendition === "Original" ? "original" : "translation",
-            locale: input.language.toLowerCase() as ContentLocale,
-          })
-          .returning();
-        await transaction
-          .insert(evidenceFileVersions)
-          .values({ fileId: file.id, renditionId: rendition.id, version: 1 });
-        id = rendition.id;
-      } else {
-        const [artifact] = await transaction
-          .insert(artifacts)
-          .values({
-            locale: input.language.toLowerCase() as ContentLocale,
-            name: input.name,
-            type: input.rendition === "Resume" ? "resume" : "motivation_letter",
+            byteSize: body.byteLength,
+            checksum,
+            contentType: input.contentType,
+            originalName: input.fileName,
+            url,
             userId: user.id,
           })
           .returning();
-        await transaction
-          .insert(artifactVersions)
-          .values({ artifactId: artifact.id, fileId: file.id, sourceSnapshot: {}, version: 1 });
-        id = artifact.id;
-      }
-      await transaction.insert(activities).values({
-        detail: `${input.name} · ${input.language}`,
-        title: "Document uploaded",
-        tone: "blue",
-        userId: user.id,
+
+        let id: string;
+        if (input.category === "Evidence") {
+          const [document] = await transaction
+            .insert(evidenceDocuments)
+            .values({ name: input.name, userId: user.id })
+            .returning();
+          const [rendition] = await transaction
+            .insert(evidenceRenditions)
+            .values({
+              certified: input.certified,
+              documentId: document.id,
+              kind: input.rendition === "Original" ? "original" : "translation",
+              locale: input.language.toLowerCase() as ContentLocale,
+            })
+            .returning();
+          await transaction
+            .insert(evidenceFileVersions)
+            .values({ fileId: file.id, renditionId: rendition.id, version: 1 });
+          id = rendition.id;
+        } else {
+          const [artifact] = await transaction
+            .insert(artifacts)
+            .values({
+              locale: input.language.toLowerCase() as ContentLocale,
+              name: input.name,
+              type: input.rendition === "Resume" ? "resume" : "motivation_letter",
+              userId: user.id,
+            })
+            .returning();
+          await transaction
+            .insert(artifactVersions)
+            .values({ artifactId: artifact.id, fileId: file.id, sourceSnapshot: {}, version: 1 });
+          id = artifact.id;
+        }
+        await transaction.insert(activities).values({
+          detail: `${input.name} · ${input.language}`,
+          title: "Document uploaded",
+          tone: "blue",
+          userId: user.id,
+        });
+        const { base64: _base64, ...documentInput } = input;
+        return {
+          ...documentInput,
+          id,
+          updatedAt: toDateOnly(file.createdAt) ?? "",
+          version: "v1",
+        };
       });
-      const { base64: _base64, ...documentInput } = input;
-      return { ...documentInput, id, updatedAt: toDateOnly(file.createdAt) ?? "", version: "v1" };
-    });
+    } catch (error) {
+      await s3
+        .delete(url)
+        .catch((cleanupError) =>
+          console.error("Could not remove an uncommitted document object", cleanupError),
+        );
+      throw error;
+    }
   },
 );
 
@@ -257,6 +285,7 @@ export const deleteDocumentRecord = createServerOnlyFn(
   async (input: z.output<typeof documentIdSchema>) => {
     const db = getDatabase();
     const user = await currentUser(db);
+    let urls: string[];
     if (input.category === "Evidence") {
       const [row] = await db
         .select({ document: evidenceDocuments, rendition: evidenceRenditions })
@@ -265,7 +294,7 @@ export const deleteDocumentRecord = createServerOnlyFn(
         .where(and(eq(evidenceRenditions.id, input.id), eq(evidenceDocuments.userId, user.id)))
         .limit(1);
       if (!row) throw new Error("Document not found");
-      await db.transaction(async (transaction) => {
+      urls = await db.transaction(async (transaction) => {
         const versions = await transaction
           .delete(evidenceFileVersions)
           .where(eq(evidenceFileVersions.renditionId, input.id))
@@ -280,13 +309,17 @@ export const deleteDocumentRecord = createServerOnlyFn(
           await transaction
             .delete(evidenceDocuments)
             .where(eq(evidenceDocuments.id, row.document.id));
-        if (versions.length)
-          await transaction.delete(storedFiles).where(
+        if (!versions.length) return [];
+        const files = await transaction
+          .delete(storedFiles)
+          .where(
             inArray(
               storedFiles.id,
               versions.map((version) => version.fileId),
             ),
-          );
+          )
+          .returning({ url: storedFiles.url });
+        return files.map((file) => file.url);
       });
     } else {
       const [artifact] = await db
@@ -295,21 +328,32 @@ export const deleteDocumentRecord = createServerOnlyFn(
         .where(and(eq(artifacts.id, input.id), eq(artifacts.userId, user.id)))
         .limit(1);
       if (!artifact) throw new Error("Document not found");
-      await db.transaction(async (transaction) => {
+      urls = await db.transaction(async (transaction) => {
         const versions = await transaction
           .delete(artifactVersions)
           .where(eq(artifactVersions.artifactId, input.id))
           .returning({ fileId: artifactVersions.fileId });
         await transaction.delete(artifacts).where(eq(artifacts.id, input.id));
         const fileIds = versions.flatMap((version) => (version.fileId ? [version.fileId] : []));
-        if (fileIds.length)
-          await transaction.delete(storedFiles).where(inArray(storedFiles.id, fileIds));
+        if (!fileIds.length) return [];
+        const files = await transaction
+          .delete(storedFiles)
+          .where(inArray(storedFiles.id, fileIds))
+          .returning({ url: storedFiles.url });
+        return files.map((file) => file.url);
       });
     }
+    const s3 = getS3();
+    await Promise.all(urls.map((url) => s3.delete(url)));
     return { id: input.id };
   },
 );
 
 function artifactRendition(type: typeof artifacts.$inferSelect.type): DocumentRendition {
   return type === "resume" ? "Resume" : "Motivation letter";
+}
+
+function documentObjectKey(userId: string, fileName: string) {
+  const extension = fileName.match(/\.[a-z\d]{1,10}$/i)?.[0].toLowerCase() ?? "";
+  return `documents/${userId}/${crypto.randomUUID()}${extension}`;
 }

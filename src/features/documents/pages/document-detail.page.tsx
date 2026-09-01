@@ -1,6 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
 import { Link, getRouteApi } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -10,15 +8,11 @@ import {
   Languages,
   LockKeyhole,
 } from "lucide-react";
-import { useEffect, useState } from "react";
 
 import { Button } from "~/core/components/ui/button";
 import { EmptyState } from "~/core/components/ui/data-state";
-import { Skeleton } from "~/core/components/ui/skeleton";
-import { queryKeys } from "~/core/integrations/tanstack-query/provider";
 import { DocumentEditDialog } from "~/features/documents/components/document-edit-dialog";
 import type { DocumentSummary } from "~/features/documents/document.contracts";
-import { getDocumentFile } from "~/features/documents/document.functions";
 
 const routeApi = getRouteApi("/documents/$documentId");
 
@@ -75,84 +69,34 @@ export function DocumentDetailPage() {
 }
 
 function DocumentFilePreview({ document }: { document: DocumentSummary }) {
-  const loadFile = useServerFn(getDocumentFile);
-  const fileQuery = useQuery({
-    queryFn: () => loadFile({ data: { category: document.category, id: document.id } }),
-    queryKey: queryKeys.documentFile(document.id),
-  });
-  const [objectUrl, setObjectUrl] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!fileQuery.data) {
-      setObjectUrl(null);
-      return;
-    }
-    const binary = atob(fileQuery.data.base64);
-    const bytes = new Uint8Array(binary.length);
-    for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
-    const url = URL.createObjectURL(new Blob([bytes], { type: fileQuery.data.contentType }));
-    setObjectUrl(url);
-    return () => URL.revokeObjectURL(url);
-  }, [fileQuery.data]);
-
-  if (fileQuery.isPending)
-    return (
-      <section className="mt-10 overflow-hidden rounded-lg bg-muted/20">
-        <div className="flex h-10 items-center gap-2 px-3">
-          <Skeleton className="size-4" />
-          <Skeleton className="h-3 w-44" />
-        </div>
-        <Skeleton className="h-[620px] w-full rounded-none" />
-      </section>
-    );
-
-  if (fileQuery.isError)
-    return (
-      <EmptyState
-        action={
-          <Button onClick={() => fileQuery.refetch()} size="sm" variant="outline">
-            Try again
-          </Button>
-        }
-        className="mt-10 bg-muted/20"
-        description="The uploaded file could not be loaded."
-        icon={<FileText className="size-5" />}
-        title="Preview unavailable"
-      />
-    );
+  const fileUrl = `/api/documents/${document.id}?category=${encodeURIComponent(document.category)}`;
 
   return (
     <section className="mt-10 overflow-hidden rounded-lg bg-muted/20">
       <div className="flex h-10 items-center gap-2 px-3">
         <FileText className="size-4 shrink-0 text-muted-foreground" />
-        <span className="min-w-0 flex-1 truncate text-xs font-medium">
-          {fileQuery.data.fileName}
-        </span>
+        <span className="min-w-0 flex-1 truncate text-xs font-medium">{document.fileName}</span>
         <span className="hidden items-center gap-1 text-[11px] text-muted-foreground sm:inline-flex">
           <LockKeyhole className="size-3" />
           Private
         </span>
-        {objectUrl && (
-          <>
-            <Button asChild className="h-7 gap-1.5 px-2 text-xs" size="xs" variant="ghost">
-              <a href={objectUrl} rel="noreferrer" target="_blank">
-                <ExternalLink className="size-3.5" />
-                Open
-              </a>
-            </Button>
-            <Button asChild className="h-7 gap-1.5 px-2 text-xs" size="xs" variant="ghost">
-              <a download={fileQuery.data.fileName} href={objectUrl}>
-                <Download className="size-3.5" />
-                Download
-              </a>
-            </Button>
-          </>
-        )}
+        <Button asChild className="h-7 gap-1.5 px-2 text-xs" size="xs" variant="ghost">
+          <a href={fileUrl} rel="noreferrer" target="_blank">
+            <ExternalLink className="size-3.5" />
+            Open
+          </a>
+        </Button>
+        <Button asChild className="h-7 gap-1.5 px-2 text-xs" size="xs" variant="ghost">
+          <a href={`${fileUrl}&download=1`}>
+            <Download className="size-3.5" />
+            Download
+          </a>
+        </Button>
       </div>
       <PersistedDocumentPreview
-        contentType={fileQuery.data.contentType}
-        fileName={fileQuery.data.fileName}
-        url={objectUrl}
+        contentType={document.contentType}
+        fileName={document.fileName}
+        url={fileUrl}
       />
     </section>
   );
@@ -165,9 +109,8 @@ function PersistedDocumentPreview({
 }: {
   contentType: string;
   fileName: string;
-  url: string | null;
+  url: string;
 }) {
-  if (!url) return <Skeleton className="h-[620px] w-full rounded-none" />;
   if (contentType === "application/pdf")
     return (
       <iframe

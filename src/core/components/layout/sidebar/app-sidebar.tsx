@@ -15,6 +15,7 @@ import {
   UserRound,
 } from "lucide-react";
 
+import { AppLogo } from "~/core/components/brand/app-logo";
 import { Button } from "~/core/components/ui/button";
 import {
   DropdownMenu,
@@ -101,9 +102,7 @@ function AppMenu() {
                 className="h-8 p-1 data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
                 size="lg"
               >
-                <div className="flex aspect-square size-6 items-center justify-center rounded bg-orange-500 text-sidebar-primary-foreground text-[10px] font-semibold">
-                  NI
-                </div>
+                <AppLogo className="size-6" />
                 <div className="grid flex-1 text-left text-sm leading-tight">
                   <span className="truncate font-semibold">Nia</span>
                 </div>
@@ -139,9 +138,7 @@ function AppMenu() {
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem>
-                    <div className="flex aspect-square size-6 items-center justify-center rounded bg-orange-500 text-sidebar-primary-foreground text-[10px] font-semibold">
-                      NI
-                    </div>
+                    <AppLogo className="size-6" />
                     Nia
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />

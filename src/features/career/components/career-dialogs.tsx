@@ -18,7 +18,7 @@ import {
 import { Input } from "~/core/components/ui/input";
 import { Switch } from "~/core/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/core/components/ui/tabs";
-import { queryKeys } from "~/core/integrations/tanstack-query/provider";
+import { queryKeys } from "~/core/integrations/tanstack-query-provider";
 import type { ProfileItemKind } from "~/features/career/career.contracts";
 import {
   createCareerExperience,

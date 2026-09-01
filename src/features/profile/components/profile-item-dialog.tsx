@@ -14,7 +14,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "~/core/components/ui/dialog";
-import { queryKeys } from "~/core/integrations/tanstack-query/provider";
+import { queryKeys } from "~/core/integrations/tanstack-query-provider";
 import type { ProfileItemKind } from "~/features/career/career.contracts";
 import {
   PROFILE_SECTION_CONFIG,

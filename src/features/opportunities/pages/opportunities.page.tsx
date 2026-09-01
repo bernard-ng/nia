@@ -33,7 +33,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "~/core/components/ui/select";
-import { queryKeys } from "~/core/integrations/tanstack-query/provider";
+import { queryKeys } from "~/core/integrations/tanstack-query-provider";
 import { cn } from "~/core/lib/utils";
 import {
   type OpportunityDisplayProperty,

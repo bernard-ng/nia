@@ -5,7 +5,7 @@ import { BarChart3, PanelRight } from "lucide-react";
 import { type SetStateAction, useCallback, useEffect, useMemo } from "react";
 
 import { Button } from "~/core/components/ui/button";
-import { queryKeys } from "~/core/integrations/tanstack-query/provider";
+import { queryKeys } from "~/core/integrations/tanstack-query-provider";
 import type { ApplicationStatus } from "~/features/applications/application.contracts";
 import { listApplications } from "~/features/applications/application.functions";
 import { useApplicationStore } from "~/features/applications/application.store";

@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 
 import { Button } from "~/core/components/ui/button";
 import { EmptyState } from "~/core/components/ui/data-state";
-import { queryKeys } from "~/core/integrations/tanstack-query/provider";
+import { queryKeys } from "~/core/integrations/tanstack-query-provider";
 import {
   deleteCareerExperience,
   deleteCareerItem,

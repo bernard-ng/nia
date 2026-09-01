@@ -15,7 +15,7 @@ import {
   DialogTrigger,
 } from "~/core/components/ui/dialog";
 import { PropertySelector } from "~/core/components/ui/property-selector";
-import { queryKeys } from "~/core/integrations/tanstack-query/provider";
+import { queryKeys } from "~/core/integrations/tanstack-query-provider";
 import type { DocumentRendition, DocumentSummary } from "~/features/documents/document.contracts";
 import { deleteDocument, updateDocument } from "~/features/documents/document.functions";
 

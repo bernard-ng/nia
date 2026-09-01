@@ -22,6 +22,15 @@ CREATE TABLE "accounts" (
 	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
+CREATE TABLE "workspace_activities" (
+	"detail" text NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"occurred_at" timestamp with time zone DEFAULT now() NOT NULL,
+	"title" text NOT NULL,
+	"tone" text DEFAULT 'blue' NOT NULL,
+	"user_id" uuid NOT NULL
+);
+--> statement-breakpoint
 CREATE TABLE "application_documents" (
 	"application_id" uuid NOT NULL,
 	"artifact_version_id" uuid,
@@ -261,12 +270,11 @@ CREATE TABLE "sessions" (
 CREATE TABLE "stored_files" (
 	"byte_size" integer NOT NULL,
 	"checksum" text NOT NULL,
-	"content_base64" text,
 	"content_type" text NOT NULL,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"original_name" text NOT NULL,
-	"storage_key" text NOT NULL,
+	"url" text NOT NULL,
 	"user_id" uuid NOT NULL
 );
 --> statement-breakpoint
@@ -302,16 +310,8 @@ CREATE TABLE "verifications" (
 	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
-CREATE TABLE "workspace_activities" (
-	"detail" text NOT NULL,
-	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
-	"occurred_at" timestamp with time zone DEFAULT now() NOT NULL,
-	"title" text NOT NULL,
-	"tone" text DEFAULT 'blue' NOT NULL,
-	"user_id" uuid NOT NULL
-);
---> statement-breakpoint
 ALTER TABLE "accounts" ADD CONSTRAINT "accounts_user_id_users_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "workspace_activities" ADD CONSTRAINT "workspace_activities_user_id_users_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "application_documents" ADD CONSTRAINT "application_documents_application_id_applications_id_fk" FOREIGN KEY ("application_id") REFERENCES "public"."applications"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "application_documents" ADD CONSTRAINT "application_documents_artifact_version_id_artifact_versions_id_fk" FOREIGN KEY ("artifact_version_id") REFERENCES "public"."artifact_versions"("id") ON DELETE restrict ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "application_documents" ADD CONSTRAINT "application_documents_evidence_file_version_id_evidence_file_versions_id_fk" FOREIGN KEY ("evidence_file_version_id") REFERENCES "public"."evidence_file_versions"("id") ON DELETE restrict ON UPDATE no action;--> statement-breakpoint
@@ -345,9 +345,9 @@ ALTER TABLE "profiles" ADD CONSTRAINT "profiles_user_id_users_id_fk" FOREIGN KEY
 ALTER TABLE "sessions" ADD CONSTRAINT "sessions_user_id_users_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "stored_files" ADD CONSTRAINT "stored_files_user_id_users_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "user_links" ADD CONSTRAINT "user_links_user_id_users_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
-ALTER TABLE "workspace_activities" ADD CONSTRAINT "workspace_activities_user_id_users_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 CREATE INDEX "accounts_user_id_idx" ON "accounts" USING btree ("user_id");--> statement-breakpoint
 CREATE UNIQUE INDEX "accounts_provider_identity_idx" ON "accounts" USING btree ("provider_id","account_id");--> statement-breakpoint
+CREATE INDEX "workspace_activity_owner_date_idx" ON "workspace_activities" USING btree ("user_id","occurred_at");--> statement-breakpoint
 CREATE INDEX "application_documents_application_idx" ON "application_documents" USING btree ("application_id");--> statement-breakpoint
 CREATE INDEX "requirements_application_idx" ON "application_requirements" USING btree ("application_id");--> statement-breakpoint
 CREATE INDEX "status_history_application_idx" ON "application_status_history" USING btree ("application_id","changed_at");--> statement-breakpoint
@@ -371,8 +371,7 @@ CREATE UNIQUE INDEX "profile_link_identity_idx" ON "profile_links" USING btree (
 CREATE INDEX "profiles_user_id_idx" ON "profiles" USING btree ("user_id");--> statement-breakpoint
 CREATE UNIQUE INDEX "sessions_token_idx" ON "sessions" USING btree ("token");--> statement-breakpoint
 CREATE INDEX "sessions_user_id_idx" ON "sessions" USING btree ("user_id");--> statement-breakpoint
-CREATE UNIQUE INDEX "stored_files_storage_key_idx" ON "stored_files" USING btree ("storage_key");--> statement-breakpoint
+CREATE UNIQUE INDEX "stored_files_url_idx" ON "stored_files" USING btree ("url");--> statement-breakpoint
 CREATE INDEX "user_links_user_position_idx" ON "user_links" USING btree ("user_id","position");--> statement-breakpoint
 CREATE UNIQUE INDEX "users_email_idx" ON "users" USING btree ("email");--> statement-breakpoint
-CREATE INDEX "verifications_identifier_idx" ON "verifications" USING btree ("identifier");--> statement-breakpoint
-CREATE INDEX "workspace_activity_owner_date_idx" ON "workspace_activities" USING btree ("user_id","occurred_at");
+CREATE INDEX "verifications_identifier_idx" ON "verifications" USING btree ("identifier");

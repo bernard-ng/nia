@@ -27,7 +27,7 @@ import { Input } from "~/core/components/ui/input";
 import { Label } from "~/core/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "~/core/components/ui/popover";
 import { Switch } from "~/core/components/ui/switch";
-import { queryKeys } from "~/core/integrations/tanstack-query/provider";
+import { queryKeys } from "~/core/integrations/tanstack-query-provider";
 import { OpportunityStatusIcon } from "~/features/opportunities/components/opportunity-status-icon";
 import type {
   OpportunitySummary,

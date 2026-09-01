@@ -7,13 +7,14 @@ export async function downloadDocument(request: Request, documentId: string) {
 
   const api = await createAppApi();
   const file = await api.documents.getFile({ category, id: documentId });
-  const bytes = Uint8Array.from(Buffer.from(file.base64, "base64"));
+  const disposition = new URL(request.url).searchParams.has("download") ? "attachment" : "inline";
+  const body = Uint8Array.from(file.body);
 
-  return new Response(bytes.buffer, {
+  return new Response(body.buffer, {
     headers: {
       "Cache-Control": "private, max-age=60",
-      "Content-Disposition": `inline; filename*=UTF-8''${encodeURIComponent(file.fileName)}`,
-      "Content-Length": String(bytes.byteLength),
+      "Content-Disposition": `${disposition}; filename*=UTF-8''${encodeURIComponent(file.fileName)}`,
+      "Content-Length": String(body.byteLength),
       "Content-Type": file.contentType,
     },
   });

@@ -30,7 +30,7 @@ import {
   DialogTrigger,
 } from "~/core/components/ui/dialog";
 import { SidebarTrigger } from "~/core/components/ui/sidebar";
-import { queryKeys } from "~/core/integrations/tanstack-query/provider";
+import { queryKeys } from "~/core/integrations/tanstack-query-provider";
 import { cn } from "~/core/lib/utils";
 import {
   createRequirement,

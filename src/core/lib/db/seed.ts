@@ -155,7 +155,7 @@ async function readSeed(filePath: string): Promise<Seed> {
   return seedSchema.parse(input);
 }
 
-const seedPath = resolve(process.cwd(), process.argv[2] ?? "data/linkedin-profile.seed.json");
+const seedPath = resolve(process.cwd(), process.argv[2] ?? "data.json");
 const seed = await readSeed(seedPath);
 const sql = postgres(process.env.DATABASE_URL ?? "postgresql://nia:nia@localhost:5432/nia", {
   max: 1,

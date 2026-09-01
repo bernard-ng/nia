@@ -1,8 +1,9 @@
 import { getRouteApi } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { ArrowLeft, ArrowRight, BriefcaseBusiness, Check, Sparkles, UserRound } from "lucide-react";
+import { ArrowLeft, ArrowRight, BriefcaseBusiness, Check, UserRound } from "lucide-react";
 import { type FormEvent, type ReactNode, useState } from "react";
 
+import { AppLogo } from "~/core/components/brand/app-logo";
 import { Button } from "~/core/components/ui/button";
 import { Checkbox } from "~/core/components/ui/checkbox";
 import { Input } from "~/core/components/ui/input";
@@ -204,9 +205,7 @@ export function OnboardingPage() {
       <div className="mx-auto max-w-4xl">
         <header className="mb-8 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-              <Sparkles className="size-5" />
-            </span>
+            <AppLogo className="size-10" />
             <div>
               <p className="text-lg font-semibold">Nia</p>
               <p className="text-xs text-muted-foreground">Build your career profile</p>
