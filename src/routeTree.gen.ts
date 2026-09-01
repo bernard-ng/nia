@@ -14,6 +14,7 @@ import { Route as ApplicationsRouteImport } from './routes/applications'
 import { Route as CareerRouteImport } from './routes/career'
 import { Route as DocumentsRouteImport } from './routes/documents'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as McpRouteImport } from './routes/mcp'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as OpportunitiesRouteImport } from './routes/opportunities'
 import { Route as ProfileRouteImport } from './routes/profile'
@@ -51,6 +52,11 @@ const DocumentsRoute = DocumentsRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OnboardingRoute = OnboardingRouteImport.update({
@@ -127,6 +133,7 @@ export interface FileRoutesByFullPath {
   '/career': typeof CareerRoute
   '/documents': typeof DocumentsRouteWithChildren
   '/login': typeof LoginRoute
+  '/mcp': typeof McpRoute
   '/onboarding': typeof OnboardingRoute
   '/opportunities': typeof OpportunitiesRoute
   '/profile': typeof ProfileRoute
@@ -145,6 +152,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/career': typeof CareerRoute
   '/login': typeof LoginRoute
+  '/mcp': typeof McpRoute
   '/onboarding': typeof OnboardingRoute
   '/opportunities': typeof OpportunitiesRoute
   '/profile': typeof ProfileRoute
@@ -166,6 +174,7 @@ export interface FileRoutesById {
   '/career': typeof CareerRoute
   '/documents': typeof DocumentsRouteWithChildren
   '/login': typeof LoginRoute
+  '/mcp': typeof McpRoute
   '/onboarding': typeof OnboardingRoute
   '/opportunities': typeof OpportunitiesRoute
   '/profile': typeof ProfileRoute
@@ -188,6 +197,7 @@ export interface FileRouteTypes {
     | '/career'
     | '/documents'
     | '/login'
+    | '/mcp'
     | '/onboarding'
     | '/opportunities'
     | '/profile'
@@ -206,6 +216,7 @@ export interface FileRouteTypes {
     | '/'
     | '/career'
     | '/login'
+    | '/mcp'
     | '/onboarding'
     | '/opportunities'
     | '/profile'
@@ -226,6 +237,7 @@ export interface FileRouteTypes {
     | '/career'
     | '/documents'
     | '/login'
+    | '/mcp'
     | '/onboarding'
     | '/opportunities'
     | '/profile'
@@ -247,6 +259,7 @@ export interface RootRouteChildren {
   CareerRoute: typeof CareerRoute
   DocumentsRoute: typeof DocumentsRouteWithChildren
   LoginRoute: typeof LoginRoute
+  McpRoute: typeof McpRoute
   OnboardingRoute: typeof OnboardingRoute
   OpportunitiesRoute: typeof OpportunitiesRoute
   ProfileRoute: typeof ProfileRoute
@@ -293,6 +306,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/onboarding': {
@@ -423,6 +443,7 @@ const rootRouteChildren: RootRouteChildren = {
   CareerRoute: CareerRoute,
   DocumentsRoute: DocumentsRouteWithChildren,
   LoginRoute: LoginRoute,
+  McpRoute: McpRoute,
   OnboardingRoute: OnboardingRoute,
   OpportunitiesRoute: OpportunitiesRoute,
   ProfileRoute: ProfileRoute,

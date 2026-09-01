@@ -232,7 +232,7 @@ function SectionHeader({
 function ActivitySkeleton() {
   return (
     <div className="mt-3 space-y-2">
-      {[1, 2, 3].map((item) => (
+      {[1, 2, 3, 4, 5].map((item) => (
         <div className="flex animate-pulse items-center gap-3 py-2" key={item}>
           <span className="size-6 rounded-full bg-muted" />
           <span className="flex-1 space-y-2">

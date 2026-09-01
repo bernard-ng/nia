@@ -42,6 +42,51 @@ docker compose up --build
 
 PostgreSQL data is retained in the `nia_postgres_data` named volume, and MinIO objects are retained in `nia_minio_data`. Nia starts with an empty workspace. Create an account at `/signup`; profiles, opportunities, applications, and documents are then created through the interface and belong only to that account.
 
+### Seed a profile from JSON
+
+The seed command imports account links, localized profiles, experience, education, skills, and
+other career entries from a validated JSON file. Create the account through `/signup` first, then
+identify it without storing its email address in the seed fixture:
+
+```sh
+SEED_USER_EMAIL=you@example.com bun run db:seed
+```
+
+The default fixture is `data/linkedin-profile.seed.json`. Pass another file to reuse the importer:
+
+```sh
+SEED_USER_EMAIL=you@example.com bun run db:seed -- data/my-profile.seed.json
+```
+
+Every record has a stable `key`. The importer derives deterministic IDs from the account email and
+those keys, so rerunning the same seed updates its records instead of creating duplicates. It merges
+seeded records into the account and does not delete data created through the interface.
+
+## MCP workspace server
+
+Nia exposes an authenticated Streamable HTTP MCP endpoint at `http://localhost:3000/mcp`. The
+server can read profiles, opportunities, and applications, and can create opportunities and
+applications, update application status, and mark requirements complete. Documents and document
+metadata are entirely outside the MCP server's scope.
+
+After applying migrations and starting Nia:
+
+1. Open `/settings` and create a token under **MCP access**.
+2. Copy the token when it appears. Nia stores only its hash and cannot display it again.
+3. Export the token before starting Codex:
+
+   ```sh
+   export NIA_MCP_TOKEN="nia_mcp_..."
+   ```
+
+4. Trust this project and restart Codex. The checked-in `.codex/config.toml` connects the `nia` MCP
+   server to the local endpoint. Use `/mcp` to confirm that it is active.
+
+Codex is configured with `default_tools_approval_mode = "writes"`: read tools run without a prompt,
+while every state-changing MCP tool asks for permission. Tokens include `workspace:read` and
+`workspace:write`, expire after 90 days, and can be revoked immediately from `/settings`. Generate a
+separate token for each MCP client so access can be revoked independently.
+
 ## Production build
 
 ```sh

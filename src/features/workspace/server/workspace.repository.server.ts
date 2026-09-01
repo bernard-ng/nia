@@ -47,11 +47,15 @@ import type {
 type Database = ReturnType<typeof getDatabase>;
 type AuthenticatedUser = typeof users.$inferSelect;
 
-async function workspaceUser(db: Database): Promise<AuthenticatedUser> {
-  const authenticated = await requireAuthenticatedUser();
-  const [user] = await db.select().from(users).where(eq(users.id, authenticated.id)).limit(1);
+async function workspaceUserById(db: Database, userId: string): Promise<AuthenticatedUser> {
+  const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
   if (!user) throw new Error("Authenticated user not found");
   return user;
+}
+
+async function workspaceUser(db: Database): Promise<AuthenticatedUser> {
+  const authenticated = await requireAuthenticatedUser();
+  return workspaceUserById(db, authenticated.id);
 }
 
 function dateOnly(value: Date | null) {
@@ -158,6 +162,17 @@ export const readWorkspaceUser = createServerOnlyFn(async () => {
     physicalAddress: user.physicalAddress,
   };
 });
+
+export async function readWorkspaceUserForUser(userId: string) {
+  const user = await workspaceUserById(getDatabase(), userId);
+  return {
+    email: user.email,
+    id: user.id,
+    name: user.name,
+    phoneNumber: user.phoneNumber,
+    physicalAddress: user.physicalAddress,
+  };
+}
 
 export const readAccountSettings = createServerOnlyFn(async () => {
   const db = getDatabase();
@@ -366,23 +381,23 @@ export const completeOnboardingCareerRecord = createServerOnlyFn(
   },
 );
 
-export const readApplications = createServerOnlyFn(async () => {
+export async function readApplicationsForUser(userId: string) {
   const db = getDatabase();
-  const user = await workspaceUser(db);
-  return applicationSummaries(db, user.id);
-});
+  await workspaceUserById(db, userId);
+  return applicationSummaries(db, userId);
+}
 
-export const readApplicationDetail = createServerOnlyFn(async (id: string) => {
+export async function readApplicationDetailForUser(userId: string, id: string) {
   const db = getDatabase();
-  const user = await workspaceUser(db);
-  const summaries = await applicationSummaries(db, user.id);
+  await workspaceUserById(db, userId);
+  const summaries = await applicationSummaries(db, userId);
   const summary = summaries.find((item) => item.id === id);
   if (!summary) return null;
 
   const [application] = await db
     .select()
     .from(applications)
-    .where(and(eq(applications.id, id), eq(applications.userId, user.id)))
+    .where(and(eq(applications.id, id), eq(applications.userId, userId)))
     .limit(1);
   if (!application) return null;
 
@@ -435,6 +450,16 @@ export const readApplicationDetail = createServerOnlyFn(async (id: string) => {
     })),
     timeline,
   };
+}
+
+export const readApplications = createServerOnlyFn(async () => {
+  const user = await workspaceUser(getDatabase());
+  return readApplicationsForUser(user.id);
+});
+
+export const readApplicationDetail = createServerOnlyFn(async (id: string) => {
+  const user = await workspaceUser(getDatabase());
+  return readApplicationDetailForUser(user.id, id);
 });
 
 export const readActivity = createServerOnlyFn(async (): Promise<ActivityItem[]> => {
@@ -445,7 +470,7 @@ export const readActivity = createServerOnlyFn(async (): Promise<ActivityItem[]>
     .from(workspaceActivities)
     .where(eq(workspaceActivities.userId, user.id))
     .orderBy(desc(workspaceActivities.occurredAt))
-    .limit(10);
+    .limit(5);
   return rows.map((row) => ({
     detail: row.detail,
     id: row.id,
@@ -455,35 +480,48 @@ export const readActivity = createServerOnlyFn(async (): Promise<ActivityItem[]>
   }));
 });
 
+export async function closeExpiredOpportunitiesForUser(
+  userId: string,
+  today = new Date().toISOString().slice(0, 10),
+) {
+  const db = getDatabase();
+  await workspaceUserById(db, userId);
+  const closed = await db
+    .update(opportunities)
+    .set({ status: "closed", updatedAt: new Date() })
+    .where(
+      and(
+        eq(opportunities.userId, userId),
+        eq(opportunities.status, "open"),
+        lt(opportunities.deadline, new Date(`${today}T00:00:00.000Z`)),
+      ),
+    )
+    .returning({ id: opportunities.id });
+  return closed.length;
+}
+
 export const closeExpiredOpportunities = createServerOnlyFn(
   async (today = new Date().toISOString().slice(0, 10)) => {
-    const db = getDatabase();
-    const user = await workspaceUser(db);
-    const closed = await db
-      .update(opportunities)
-      .set({ status: "closed", updatedAt: new Date() })
-      .where(
-        and(
-          eq(opportunities.userId, user.id),
-          eq(opportunities.status, "open"),
-          lt(opportunities.deadline, new Date(`${today}T00:00:00.000Z`)),
-        ),
-      )
-      .returning({ id: opportunities.id });
-    return closed.length;
+    const user = await workspaceUser(getDatabase());
+    return closeExpiredOpportunitiesForUser(user.id, today);
   },
 );
 
-export const readOpportunities = createServerOnlyFn(async () => {
-  await closeExpiredOpportunities();
+export async function readOpportunitiesForUser(userId: string) {
   const db = getDatabase();
-  const user = await workspaceUser(db);
+  await workspaceUserById(db, userId);
   const rows = await db
     .select()
     .from(opportunities)
-    .where(eq(opportunities.userId, user.id))
+    .where(eq(opportunities.userId, userId))
     .orderBy(desc(opportunities.createdAt));
   return rows.map(opportunitySummary);
+}
+
+export const readOpportunities = createServerOnlyFn(async () => {
+  await closeExpiredOpportunities();
+  const user = await workspaceUser(getDatabase());
+  return readOpportunitiesForUser(user.id);
 });
 
 export const readOpenOpportunities = createServerOnlyFn(async () => {
@@ -505,32 +543,40 @@ export const readOpenOpportunities = createServerOnlyFn(async () => {
   return rows.map(({ opportunity }) => opportunitySummary(opportunity));
 });
 
+export async function appendOpportunityForUser(
+  userId: string,
+  input: Omit<OpportunitySummary, "id">,
+) {
+  const db = getDatabase();
+  const user = await workspaceUserById(db, userId);
+  const [created] = await db
+    .insert(opportunities)
+    .values({
+      deadline: new Date(`${input.deadline}T12:00:00.000Z`),
+      description: input.description,
+      location: input.location,
+      organization: input.organization,
+      sourceLocale: input.sourceLocale,
+      status: input.status,
+      title: input.title,
+      type: input.type,
+      userId: user.id,
+    })
+    .returning();
+  await recordActivity(
+    db,
+    user.id,
+    "Opportunity added",
+    `${created.organization} · ${created.title}`,
+    "blue",
+  );
+  return opportunitySummary(created);
+}
+
 export const appendOpportunity = createServerOnlyFn(
   async (input: Omit<OpportunitySummary, "id">) => {
-    const db = getDatabase();
-    const user = await workspaceUser(db);
-    const [created] = await db
-      .insert(opportunities)
-      .values({
-        deadline: new Date(`${input.deadline}T12:00:00.000Z`),
-        description: input.description,
-        location: input.location,
-        organization: input.organization,
-        sourceLocale: input.sourceLocale,
-        status: input.status,
-        title: input.title,
-        type: input.type,
-        userId: user.id,
-      })
-      .returning();
-    await recordActivity(
-      db,
-      user.id,
-      "Opportunity added",
-      `${created.organization} · ${created.title}`,
-      "blue",
-    );
-    return opportunitySummary(created);
+    const user = await workspaceUser(getDatabase());
+    return appendOpportunityForUser(user.id, input);
   },
 );
 
@@ -616,6 +662,70 @@ export const deleteOpportunityRecord = createServerOnlyFn(async (id: string) => 
   return deleted;
 });
 
+export async function appendApplicationFromOpportunityForUser(
+  userId: string,
+  input: {
+    opportunityId: string;
+    profileId: string;
+    locale: ContentLocale;
+    priority: ApplicationPriority;
+  },
+) {
+  await closeExpiredOpportunitiesForUser(userId);
+  const db = getDatabase();
+  const user = await workspaceUserById(db, userId);
+  const [opportunity] = await db
+    .select()
+    .from(opportunities)
+    .where(and(eq(opportunities.id, input.opportunityId), eq(opportunities.userId, user.id)))
+    .limit(1);
+  if (!opportunity) throw new Error("Opportunity not found");
+  if (opportunity.status !== "open")
+    throw new Error("Only open opportunities can become applications");
+  const [linked] = await db
+    .select({ id: applications.id })
+    .from(applications)
+    .where(eq(applications.opportunityId, opportunity.id))
+    .limit(1);
+  if (linked) throw new Error("An application already exists for this opportunity");
+  const [profile] = await db
+    .select({ id: profiles.id })
+    .from(profiles)
+    .where(and(eq(profiles.id, input.profileId), eq(profiles.userId, user.id)))
+    .limit(1);
+  if (!profile) throw new Error("Profile not found");
+
+  const [created] = await db
+    .insert(applications)
+    .values({
+      accent: "#5e6ad2",
+      locale: input.locale,
+      nextAction: "Complete application details",
+      notes: "",
+      opportunityId: opportunity.id,
+      priority: input.priority,
+      profileId: profile.id,
+      status: "preparing",
+      userId: user.id,
+    })
+    .returning();
+  await db.insert(applicationRequirements).values(defaultRequirements(created.id));
+  await db
+    .insert(applicationStatusHistory)
+    .values({ applicationId: created.id, toStatus: "preparing" });
+  await recordActivity(
+    db,
+    user.id,
+    "Application created",
+    `${opportunity.organization} · ${opportunity.title}`,
+    "violet",
+  );
+  const summaries = await applicationSummaries(db, user.id);
+  const summary = summaries.find((item) => item.id === created.id);
+  if (!summary) throw new Error("Application could not be reloaded");
+  return summary;
+}
+
 export const appendApplicationFromOpportunity = createServerOnlyFn(
   async (input: {
     opportunityId: string;
@@ -623,59 +733,8 @@ export const appendApplicationFromOpportunity = createServerOnlyFn(
     locale: ContentLocale;
     priority: ApplicationPriority;
   }) => {
-    await closeExpiredOpportunities();
-    const db = getDatabase();
-    const user = await workspaceUser(db);
-    const [opportunity] = await db
-      .select()
-      .from(opportunities)
-      .where(and(eq(opportunities.id, input.opportunityId), eq(opportunities.userId, user.id)))
-      .limit(1);
-    if (!opportunity) throw new Error("Opportunity not found");
-    if (opportunity.status !== "open")
-      throw new Error("Only open opportunities can become applications");
-    const [linked] = await db
-      .select({ id: applications.id })
-      .from(applications)
-      .where(eq(applications.opportunityId, opportunity.id))
-      .limit(1);
-    if (linked) throw new Error("An application already exists for this opportunity");
-    const [profile] = await db
-      .select({ id: profiles.id })
-      .from(profiles)
-      .where(and(eq(profiles.id, input.profileId), eq(profiles.userId, user.id)))
-      .limit(1);
-    if (!profile) throw new Error("Profile not found");
-
-    const [created] = await db
-      .insert(applications)
-      .values({
-        accent: "#5e6ad2",
-        locale: input.locale,
-        nextAction: "Complete application details",
-        notes: "",
-        opportunityId: opportunity.id,
-        priority: input.priority,
-        profileId: profile.id,
-        status: "preparing",
-        userId: user.id,
-      })
-      .returning();
-    await db.insert(applicationRequirements).values(defaultRequirements(created.id));
-    await db
-      .insert(applicationStatusHistory)
-      .values({ applicationId: created.id, toStatus: "preparing" });
-    await recordActivity(
-      db,
-      user.id,
-      "Application created",
-      `${opportunity.organization} · ${opportunity.title}`,
-      "violet",
-    );
-    const summaries = await applicationSummaries(db, user.id);
-    const summary = summaries.find((item) => item.id === created.id);
-    if (!summary) throw new Error("Application could not be reloaded");
-    return summary;
+    const user = await workspaceUser(getDatabase());
+    return appendApplicationFromOpportunityForUser(user.id, input);
   },
 );
 
@@ -726,39 +785,47 @@ export const updateApplicationRecord = createServerOnlyFn(
   },
 );
 
+export async function setApplicationStatusRecordForUser(
+  userId: string,
+  input: { id: string; status: ApplicationStatus },
+) {
+  const db = getDatabase();
+  const user = await workspaceUserById(db, userId);
+  const [current] = await db
+    .select()
+    .from(applications)
+    .where(and(eq(applications.id, input.id), eq(applications.userId, user.id)))
+    .limit(1);
+  if (!current) throw new Error("Application not found");
+  if (current.status === input.status) return current;
+
+  const [updated] = await db
+    .update(applications)
+    .set({
+      status: input.status,
+      submittedAt:
+        input.status === "submitted" && !current.submittedAt ? new Date() : current.submittedAt,
+      updatedAt: new Date(),
+    })
+    .where(eq(applications.id, current.id))
+    .returning();
+  await db
+    .insert(applicationStatusHistory)
+    .values({ applicationId: current.id, fromStatus: current.status, toStatus: input.status });
+  await recordActivity(
+    db,
+    user.id,
+    "Application status changed",
+    statusLabel(input.status),
+    "green",
+  );
+  return updated;
+}
+
 export const setApplicationStatusRecord = createServerOnlyFn(
   async (input: { id: string; status: ApplicationStatus }) => {
-    const db = getDatabase();
-    const user = await workspaceUser(db);
-    const [current] = await db
-      .select()
-      .from(applications)
-      .where(and(eq(applications.id, input.id), eq(applications.userId, user.id)))
-      .limit(1);
-    if (!current) throw new Error("Application not found");
-    if (current.status === input.status) return current;
-
-    const [updated] = await db
-      .update(applications)
-      .set({
-        status: input.status,
-        submittedAt:
-          input.status === "submitted" && !current.submittedAt ? new Date() : current.submittedAt,
-        updatedAt: new Date(),
-      })
-      .where(eq(applications.id, current.id))
-      .returning();
-    await db
-      .insert(applicationStatusHistory)
-      .values({ applicationId: current.id, fromStatus: current.status, toStatus: input.status });
-    await recordActivity(
-      db,
-      user.id,
-      "Application status changed",
-      statusLabel(input.status),
-      "green",
-    );
-    return updated;
+    const user = await workspaceUser(getDatabase());
+    return setApplicationStatusRecordForUser(user.id, input);
   },
 );
 
@@ -773,28 +840,36 @@ export const deleteApplicationRecord = createServerOnlyFn(async (id: string) => 
   return deleted;
 });
 
+export async function setRequirementCompletedRecordForUser(
+  userId: string,
+  input: { applicationId: string; requirementId: string; completed: boolean },
+) {
+  const db = getDatabase();
+  const user = await workspaceUserById(db, userId);
+  const [application] = await db
+    .select({ id: applications.id })
+    .from(applications)
+    .where(and(eq(applications.id, input.applicationId), eq(applications.userId, user.id)))
+    .limit(1);
+  if (!application) throw new Error("Application not found");
+  const [updated] = await db
+    .update(applicationRequirements)
+    .set({ completed: input.completed, updatedAt: new Date() })
+    .where(
+      and(
+        eq(applicationRequirements.id, input.requirementId),
+        eq(applicationRequirements.applicationId, input.applicationId),
+      ),
+    )
+    .returning();
+  if (!updated) throw new Error("Requirement not found");
+  return updated;
+}
+
 export const setRequirementCompletedRecord = createServerOnlyFn(
   async (input: { applicationId: string; requirementId: string; completed: boolean }) => {
-    const db = getDatabase();
-    const user = await workspaceUser(db);
-    const [application] = await db
-      .select({ id: applications.id })
-      .from(applications)
-      .where(and(eq(applications.id, input.applicationId), eq(applications.userId, user.id)))
-      .limit(1);
-    if (!application) throw new Error("Application not found");
-    const [updated] = await db
-      .update(applicationRequirements)
-      .set({ completed: input.completed, updatedAt: new Date() })
-      .where(
-        and(
-          eq(applicationRequirements.id, input.requirementId),
-          eq(applicationRequirements.applicationId, input.applicationId),
-        ),
-      )
-      .returning();
-    if (!updated) throw new Error("Requirement not found");
-    return updated;
+    const user = await workspaceUser(getDatabase());
+    return setRequirementCompletedRecordForUser(user.id, input);
   },
 );
 
@@ -851,9 +926,9 @@ export const deleteRequirementRecord = createServerOnlyFn(
   },
 );
 
-export const readDocuments = createServerOnlyFn(async (): Promise<DocumentSummary[]> => {
+export async function readDocumentsForUser(userId: string): Promise<DocumentSummary[]> {
   const db = getDatabase();
-  const user = await workspaceUser(db);
+  await workspaceUserById(db, userId);
   const evidence = await db
     .select({
       document: evidenceDocuments,
@@ -865,14 +940,14 @@ export const readDocuments = createServerOnlyFn(async (): Promise<DocumentSummar
     .innerJoin(evidenceRenditions, eq(evidenceRenditions.documentId, evidenceDocuments.id))
     .innerJoin(evidenceFileVersions, eq(evidenceFileVersions.renditionId, evidenceRenditions.id))
     .innerJoin(storedFiles, eq(storedFiles.id, evidenceFileVersions.fileId))
-    .where(eq(evidenceDocuments.userId, user.id))
+    .where(eq(evidenceDocuments.userId, userId))
     .orderBy(desc(evidenceFileVersions.version));
   const artifactRows = await db
     .select({ artifact: artifacts, file: storedFiles, version: artifactVersions })
     .from(artifacts)
     .innerJoin(artifactVersions, eq(artifactVersions.artifactId, artifacts.id))
     .innerJoin(storedFiles, eq(storedFiles.id, artifactVersions.fileId))
-    .where(eq(artifacts.userId, user.id))
+    .where(eq(artifacts.userId, userId))
     .orderBy(desc(artifactVersions.version));
 
   const records = new Map<string, DocumentSummary>();
@@ -909,6 +984,11 @@ export const readDocuments = createServerOnlyFn(async (): Promise<DocumentSummar
     });
   }
   return [...records.values()].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+}
+
+export const readDocuments = createServerOnlyFn(async (): Promise<DocumentSummary[]> => {
+  const user = await workspaceUser(getDatabase());
+  return readDocumentsForUser(user.id);
 });
 
 export const readDocumentFile = createServerOnlyFn(
@@ -1305,9 +1385,9 @@ async function profileDetail(db: Database, user: AuthenticatedUser, profileId: s
   };
 }
 
-export const readProfiles = createServerOnlyFn(async (): Promise<ProfileSummary[]> => {
+export async function readProfilesForUser(userId: string): Promise<ProfileSummary[]> {
   const db = getDatabase();
-  const user = await workspaceUser(db);
+  const user = await workspaceUserById(db, userId);
   const rows = await db
     .select()
     .from(profiles)
@@ -1351,12 +1431,22 @@ export const readProfiles = createServerOnlyFn(async (): Promise<ProfileSummary[
       updatedAt: profile.updatedAt.toISOString(),
     };
   });
+}
+
+export const readProfiles = createServerOnlyFn(async (): Promise<ProfileSummary[]> => {
+  const user = await workspaceUser(getDatabase());
+  return readProfilesForUser(user.id);
 });
 
-export const readProfile = createServerOnlyFn(async (profileId: string) => {
+export async function readProfileForUser(userId: string, profileId: string) {
   const db = getDatabase();
-  const user = await workspaceUser(db);
+  const user = await workspaceUserById(db, userId);
   return profileDetail(db, user, profileId);
+}
+
+export const readProfile = createServerOnlyFn(async (profileId: string) => {
+  const user = await workspaceUser(getDatabase());
+  return readProfileForUser(user.id, profileId);
 });
 
 export const readCareerLibrary = createServerOnlyFn(async () => {

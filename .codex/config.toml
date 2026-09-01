@@ -1,0 +1,8 @@
+[mcp_servers.nia]
+url = "http://localhost:3000/mcp"
+bearer_token_env_var = "NIA_MCP_TOKEN"
+default_tools_approval_mode = "writes"
+enabled = true
+required = false
+startup_timeout_sec = 10
+tool_timeout_sec = 30

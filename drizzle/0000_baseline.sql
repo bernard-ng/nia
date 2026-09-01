@@ -116,6 +116,19 @@ CREATE TABLE "evidence_renditions" (
 	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
+CREATE TABLE "mcp_access_tokens" (
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
+	"expires_at" timestamp with time zone NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"last_used_at" timestamp with time zone,
+	"name" text NOT NULL,
+	"revoked_at" timestamp with time zone,
+	"scopes" jsonb DEFAULT '["workspace:read"]'::jsonb NOT NULL,
+	"token_hash" text NOT NULL,
+	"token_prefix" text NOT NULL,
+	"user_id" uuid NOT NULL
+);
+--> statement-breakpoint
 CREATE TABLE "opportunities" (
 	"deadline" timestamp with time zone,
 	"description" text DEFAULT '' NOT NULL,
@@ -315,6 +328,7 @@ ALTER TABLE "evidence_documents" ADD CONSTRAINT "evidence_documents_user_id_user
 ALTER TABLE "evidence_file_versions" ADD CONSTRAINT "evidence_file_versions_file_id_stored_files_id_fk" FOREIGN KEY ("file_id") REFERENCES "public"."stored_files"("id") ON DELETE restrict ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "evidence_file_versions" ADD CONSTRAINT "evidence_file_versions_rendition_id_evidence_renditions_id_fk" FOREIGN KEY ("rendition_id") REFERENCES "public"."evidence_renditions"("id") ON DELETE restrict ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "evidence_renditions" ADD CONSTRAINT "evidence_renditions_document_id_evidence_documents_id_fk" FOREIGN KEY ("document_id") REFERENCES "public"."evidence_documents"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "mcp_access_tokens" ADD CONSTRAINT "mcp_access_tokens_user_id_users_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "opportunities" ADD CONSTRAINT "opportunities_user_id_users_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "profile_contents" ADD CONSTRAINT "profile_contents_profile_id_profiles_id_fk" FOREIGN KEY ("profile_id") REFERENCES "public"."profiles"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "experience_contents" ADD CONSTRAINT "experience_contents_experience_id_experiences_id_fk" FOREIGN KEY ("experience_id") REFERENCES "public"."experiences"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
@@ -341,6 +355,8 @@ CREATE INDEX "applications_owner_status_idx" ON "applications" USING btree ("use
 CREATE UNIQUE INDEX "artifact_version_idx" ON "artifact_versions" USING btree ("artifact_id","version");--> statement-breakpoint
 CREATE UNIQUE INDEX "evidence_file_version_idx" ON "evidence_file_versions" USING btree ("rendition_id","version");--> statement-breakpoint
 CREATE UNIQUE INDEX "rendition_identity_idx" ON "evidence_renditions" USING btree ("document_id","locale","kind");--> statement-breakpoint
+CREATE UNIQUE INDEX "mcp_access_tokens_hash_idx" ON "mcp_access_tokens" USING btree ("token_hash");--> statement-breakpoint
+CREATE INDEX "mcp_access_tokens_user_created_idx" ON "mcp_access_tokens" USING btree ("user_id","created_at");--> statement-breakpoint
 CREATE INDEX "opportunities_owner_deadline_idx" ON "opportunities" USING btree ("user_id","deadline");--> statement-breakpoint
 CREATE UNIQUE INDEX "profile_content_locale_idx" ON "profile_contents" USING btree ("profile_id","locale");--> statement-breakpoint
 CREATE UNIQUE INDEX "experience_content_locale_idx" ON "experience_contents" USING btree ("experience_id","locale");--> statement-breakpoint

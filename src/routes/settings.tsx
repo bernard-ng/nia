@@ -2,13 +2,18 @@ import { useForm } from "@tanstack/react-form";
 import { useMutation } from "@tanstack/react-query";
 import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { Plus, Trash2 } from "lucide-react";
+import { Copy, KeyRound, Plus, Trash2 } from "lucide-react";
 import { type ReactNode, useState } from "react";
 
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar";
 import { Button } from "~/components/ui/button";
 import { PageSkeleton, RouteErrorState } from "~/components/ui/data-state";
 import { Input } from "~/components/ui/input";
+import {
+  createMcpAccessToken,
+  getMcpAccessTokens,
+  revokeMcpAccessToken,
+} from "~/features/mcp/server/mcp.functions";
 import {
   deleteAccountLink,
   getAccountLinks,
@@ -20,8 +25,12 @@ import {
 export const Route = createFileRoute("/settings")({
   ssr: true,
   loader: async () => {
-    const [account, links] = await Promise.all([getAccountSettings(), getAccountLinks()]);
-    return { account, links };
+    const [account, links, mcpTokens] = await Promise.all([
+      getAccountSettings(),
+      getAccountLinks(),
+      getMcpAccessTokens(),
+    ]);
+    return { account, links, mcpTokens };
   },
   pendingComponent: () => <PageSkeleton />,
   errorComponent: ({ error, reset }) => <RouteErrorState error={error} reset={reset} />,
@@ -162,6 +171,7 @@ function SettingsPage() {
       </SettingsSection>
 
       <AccountLinksSettings initialLinks={initial.links} />
+      <McpAccessTokensSettings initialTokens={initial.mcpTokens} />
     </SettingsShell>
   );
 }
@@ -237,6 +247,136 @@ function StatusMessage({ message }: { message: string }) {
 }
 
 type AccountLink = Awaited<ReturnType<typeof getAccountLinks>>[number];
+type McpAccessToken = Awaited<ReturnType<typeof getMcpAccessTokens>>[number];
+
+function formatTokenDate(value: string | null) {
+  return value
+    ? new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(
+        new Date(value),
+      )
+    : "Never";
+}
+
+function McpAccessTokensSettings({ initialTokens }: { initialTokens: McpAccessToken[] }) {
+  const createToken = useServerFn(createMcpAccessToken);
+  const revokeToken = useServerFn(revokeMcpAccessToken);
+  const [tokens, setTokens] = useState(initialTokens);
+  const [name, setName] = useState("Codex");
+  const [newToken, setNewToken] = useState("");
+  const [message, setMessage] = useState("");
+
+  async function create() {
+    setMessage("");
+    try {
+      const created = await createToken({ data: { expiresInDays: 90, name } });
+      const { token, ...summary } = created;
+      setTokens((current) => [summary, ...current]);
+      setNewToken(token);
+      setMessage("Access token created. Copy it now; Nia will not show it again.");
+    } catch {
+      setMessage("Enter a token name between 2 and 80 characters.");
+    }
+  }
+
+  async function revoke(id: string) {
+    setMessage("");
+    try {
+      const revoked = await revokeToken({ data: { id } });
+      setTokens((current) => current.map((token) => (token.id === revoked.id ? revoked : token)));
+      setNewToken("");
+      setMessage("Access token revoked.");
+    } catch {
+      setMessage("Could not revoke this access token.");
+    }
+  }
+
+  return (
+    <SettingsSection
+      description="Create a workspace token for Codex or another MCP client. Reads are automatic; writes require client approval. Tokens expire after 90 days."
+      title="MCP access"
+    >
+      <div className="overflow-hidden rounded-lg border bg-container divide-y divide-border/60">
+        {newToken && (
+          <div className="bg-muted/30 px-4 py-3">
+            <p className="mb-2 text-sm font-medium">New access token</p>
+            <div className="flex gap-2">
+              <Input
+                aria-label="New MCP access token"
+                className="h-8 font-mono"
+                readOnly
+                value={newToken}
+              />
+              <Button
+                onClick={() => {
+                  void navigator.clipboard.writeText(newToken);
+                  setMessage("Access token copied.");
+                }}
+                size="sm"
+                type="button"
+                variant="outline"
+              >
+                <Copy />
+                Copy
+              </Button>
+            </div>
+          </div>
+        )}
+        {tokens.map((token) => (
+          <div className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center" key={token.id}>
+            <div className="flex min-w-0 flex-1 items-start gap-3">
+              <KeyRound className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+              <div className="min-w-0">
+                <p className="text-sm font-medium">{token.name}</p>
+                <p className="truncate font-mono text-xs text-muted-foreground">
+                  {token.tokenPrefix}
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Expires {formatTokenDate(token.expiresAt)} · Last used{" "}
+                  {formatTokenDate(token.lastUsedAt)}
+                  {token.revokedAt ? ` · Revoked ${formatTokenDate(token.revokedAt)}` : ""}
+                </p>
+              </div>
+            </div>
+            <Button
+              disabled={Boolean(token.revokedAt)}
+              onClick={() => void revoke(token.id)}
+              size="sm"
+              type="button"
+              variant="outline"
+            >
+              Revoke
+            </Button>
+          </div>
+        ))}
+        {!tokens.length && (
+          <p className="px-4 py-3 text-sm text-muted-foreground">No MCP access tokens yet.</p>
+        )}
+        <div className="px-4 py-3">
+          <p className="mb-2 text-sm font-medium">Create a token</p>
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <Input
+              aria-label="MCP token name"
+              className="h-8 min-w-0 flex-1"
+              maxLength={80}
+              onChange={(event) => setName(event.target.value)}
+              placeholder="Codex"
+              value={name}
+            />
+            <Button onClick={() => void create()} size="sm" type="button" variant="outline">
+              <Plus />
+              Create 90-day token
+            </Button>
+          </div>
+        </div>
+        {message && (
+          <div className="bg-container px-4 py-3">
+            <StatusMessage message={message} />
+          </div>
+        )}
+      </div>
+    </SettingsSection>
+  );
+}
 
 function AccountLinksSettings({ initialLinks }: { initialLinks: AccountLink[] }) {
   const saveLink = useServerFn(saveAccountLink);

@@ -106,6 +106,28 @@ export const sessions = pgTable(
   ],
 );
 
+export const mcpAccessTokens = pgTable(
+  "mcp_access_tokens",
+  {
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    id: uuid("id").defaultRandom().primaryKey(),
+    lastUsedAt: timestamp("last_used_at", { withTimezone: true }),
+    name: text("name").notNull(),
+    revokedAt: timestamp("revoked_at", { withTimezone: true }),
+    scopes: jsonb("scopes").$type<string[]>().default(["workspace:read"]).notNull(),
+    tokenHash: text("token_hash").notNull(),
+    tokenPrefix: text("token_prefix").notNull(),
+    userId: uuid("user_id")
+      .references(() => users.id, { onDelete: "cascade" })
+      .notNull(),
+  },
+  (table) => [
+    uniqueIndex("mcp_access_tokens_hash_idx").on(table.tokenHash),
+    index("mcp_access_tokens_user_created_idx").on(table.userId, table.createdAt),
+  ],
+);
+
 export const accounts = pgTable(
   "accounts",
   {

@@ -1,0 +1,1651 @@
+{
+  "version": 1,
+  "ownerEmail": "ngandubernard@gmail.com",
+  "user": {
+    "name": "Bernard Ngandu",
+    "physicalAddress": "Lubumbashi, Haut-Katanga, Democratic Republic of the Congo",
+    "onboardingCompleted": true
+  },
+  "links": [
+    {
+      "key": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/bernard-ngandu/"
+    },
+    {
+      "key": "portfolio",
+      "label": "Portfolio",
+      "url": "https://ngandu.dev"
+    }
+  ],
+  "profiles": [
+    {
+      "key": "linkedin-primary",
+      "primaryLocale": "fr",
+      "completeness": 95,
+      "linkKeys": [
+        "linkedin",
+        "portfolio"
+      ],
+      "contents": [
+        {
+          "locale": "fr",
+          "name": "Profil principal",
+          "headline": "Ingénieur logiciel | Chercheur",
+          "summary": "Passionné par le développement web depuis 2015, avec une expertise particulière en backend. Mon parcours m'a permis de réaliser des projets clients de toutes tailles et de livrer des solutions robustes et innovantes. Contributeur actif à des projets open source, je m'intéresse particulièrement à l'intelligence artificielle et à la recherche informatique appliquée aux réalités des pays en développement, notamment la République démocratique du Congo."
+        },
+        {
+          "locale": "en",
+          "name": "Primary profile",
+          "headline": "Software Engineer | Researcher",
+          "summary": "Passionate about web development since 2015, with particular expertise in backend engineering. I have delivered client projects of many sizes and built robust, innovative solutions. As an active open-source contributor, I am especially interested in artificial intelligence and applied computing research for developing countries, including the Democratic Republic of the Congo."
+        }
+      ],
+      "experiences": [
+        {
+          "key": "auto-lubumbashi-software-engineer",
+          "organization": "Auto Lubumbashi",
+          "employmentType": "Full-time",
+          "location": "Lubumbashi, Haut-Katanga, Democratic Republic of the Congo",
+          "locationType": "On-site",
+          "current": true,
+          "startDate": "2025-06-01",
+          "skills": [
+            "TypeScript",
+            "Node.js",
+            "React.js",
+            "MySQL",
+            "Application Security"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "Ingénieur logiciel",
+              "summary": "Conduite de la migration complète d'applications legacy vers des architectures modernes basées sur Node.js et React.js. Refactoring en profondeur, optimisation des bases de données et renforcement de la gestion des accès et permissions pour des applications métier critiques."
+            },
+            {
+              "locale": "en",
+              "title": "Software Engineer",
+              "summary": "Leading the migration of legacy applications to modern Node.js and React.js architectures. Performing deep refactoring, database optimization, and stronger access and permission controls for critical internal business applications."
+            }
+          ]
+        },
+        {
+          "key": "leganews-technical-lead",
+          "organization": "Leganews Pro | Veille juridique",
+          "employmentType": "Part-time",
+          "location": "Lubumbashi, Haut-Katanga, Democratic Republic of the Congo",
+          "locationType": "Hybrid",
+          "current": true,
+          "startDate": "2025-03-01",
+          "skills": [
+            "MySQL",
+            "JavaScript",
+            "Technical Leadership"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "Responsable technique",
+              "summary": "Pilotage technique de la plateforme Leganews Pro, une base de données de législation et de jurisprudence de la République démocratique du Congo."
+            },
+            {
+              "locale": "en",
+              "title": "Technical Lead",
+              "summary": "Technical leadership for Leganews Pro, a platform providing access to legislation and case law from the Democratic Republic of the Congo."
+            }
+          ]
+        },
+        {
+          "key": "leganews-web-consultant",
+          "organization": "Leganews Pro | Veille juridique",
+          "employmentType": "Freelance",
+          "location": "Lubumbashi, Haut-Katanga, Democratic Republic of the Congo",
+          "locationType": "Remote",
+          "startDate": "2023-02-01",
+          "endDate": "2025-02-28",
+          "skills": [
+            "PHP",
+            "Symfony",
+            "MySQL",
+            "Search",
+            "Data Protection"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "Consultant développeur web",
+              "summary": "Migration d'un SaaS de veille juridique de WordPress vers Symfony, avec une amélioration de 80 % de la vitesse de chargement. Création d'une recherche indexée, mise en œuvre de mesures de protection des données et développement d'un système d'abonnement personnalisé."
+            },
+            {
+              "locale": "en",
+              "title": "Web Development Consultant",
+              "summary": "Migrated a legal intelligence SaaS from WordPress to Symfony, improving page speed by 80%. Built indexed search, introduced data-protection measures, and developed a personalized subscription system."
+            }
+          ]
+        },
+        {
+          "key": "investing-in-people-consultant",
+          "organization": "Investing In People ASBL",
+          "employmentType": "Part-time",
+          "location": "Kinshasa, Democratic Republic of the Congo",
+          "locationType": "Remote",
+          "current": true,
+          "startDate": "2023-02-01",
+          "skills": [
+            "PHP",
+            "Symfony",
+            "MySQL",
+            "Data Migration"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "Consultant développeur web",
+              "summary": "Migration d'une base Excel et Google Forms vers une plateforme Symfony dédiée aux profils des femmes travaillant dans les STIM en RDC. Automatisation de règles métier complexes, économie de plus de dix jours de sélection manuelle et amélioration de la précision des données."
+            },
+            {
+              "locale": "en",
+              "title": "Web Development Consultant",
+              "summary": "Migrated Excel and Google Forms data to a Symfony platform for women working in STEM in the DRC. Automated complex selection rules, saved more than ten days of manual work, and improved data accuracy."
+            }
+          ]
+        },
+        {
+          "key": "itot-africa-consultant",
+          "organization": "Itot Africa",
+          "employmentType": "Part-time",
+          "location": "Kalubwe, Haut-Katanga, Democratic Republic of the Congo",
+          "locationType": "On-site",
+          "startDate": "2020-11-01",
+          "endDate": "2024-05-31",
+          "skills": [
+            "PHP",
+            "Symfony",
+            "MySQL",
+            "Software Architecture"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "Consultant développeur web",
+              "summary": "Développement de SMF, une plateforme de mise en réseau employeurs-travailleurs soutenue par la FEC. La plateforme a recruté plus de 4 000 utilisateurs et établi des partenariats avec 20 entreprises durant ses six premiers mois."
+            },
+            {
+              "locale": "en",
+              "title": "Web Development Consultant",
+              "summary": "Developed SMF, an employer-worker networking platform supported by the FEC. The platform recruited more than 4,000 users and partnered with 20 companies in its first six months."
+            }
+          ]
+        },
+        {
+          "key": "itot-africa-web-developer",
+          "organization": "Itot Africa",
+          "employmentType": "Contract",
+          "location": "Lubumbashi, Democratic Republic of the Congo",
+          "locationType": "On-site",
+          "startDate": "2019-07-01",
+          "endDate": "2020-11-30",
+          "skills": [
+            "PHP",
+            "Slim Framework",
+            "MySQL",
+            "JavaScript",
+            "React.js"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "Développeur web",
+              "summary": "Conception de solutions open source, développement de fonctionnalités robustes, optimisation des bases de données et création d'interfaces dynamiques et réactives."
+            },
+            {
+              "locale": "en",
+              "title": "Web Developer",
+              "summary": "Designed open-source solutions, developed robust features, optimized databases, and created dynamic, responsive user interfaces."
+            }
+          ]
+        },
+        {
+          "key": "itot-africa-intern",
+          "organization": "Itot Africa",
+          "employmentType": "Internship",
+          "location": "Lubumbashi, Democratic Republic of the Congo",
+          "locationType": "On-site",
+          "startDate": "2018-07-01",
+          "endDate": "2019-07-31",
+          "skills": [
+            "PHP",
+            "Laravel",
+            "MySQL",
+            "Object-Oriented Programming"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "Stagiaire développeur web",
+              "summary": "Création de Walimaji, une plateforme agroalimentaire bâtie avec Laravel, avec une architecture robuste et des fonctionnalités adaptées aux agriculteurs et aux consommateurs."
+            },
+            {
+              "locale": "en",
+              "title": "Web Developer Intern",
+              "summary": "Built Walimaji, an agrifood platform using Laravel, with a robust architecture and features designed for farmers and consumers."
+            }
+          ]
+        },
+        {
+          "key": "goodbytes-consultant",
+          "organization": "GoodBytes.nl",
+          "employmentType": "Freelance",
+          "location": "Amsterdam, North Holland, Netherlands",
+          "locationType": "Remote",
+          "startDate": "2021-02-01",
+          "endDate": "2022-04-30",
+          "skills": [
+            "JavaScript",
+            "Angular",
+            "Openfire",
+            "XMPP",
+            "Open Source"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "Consultant développeur web",
+              "summary": "Développement de solutions de communication avec Openfire, Angular et XMPP. Contribution au client de messagerie open source Converse.js et optimisation de ses fonctionnalités."
+            },
+            {
+              "locale": "en",
+              "title": "Web Development Consultant",
+              "summary": "Developed communication solutions with Openfire, Angular, and XMPP. Contributed to the open-source Converse.js chat client and improved its features and performance."
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "key": "education-software-engineering-masters",
+          "kind": "education",
+          "organization": "Université Nouveaux Horizons",
+          "current": true,
+          "startDate": "2025-12-01",
+          "skills": [
+            "Software Engineering",
+            "Computer Science"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "Master en ingénierie logicielle",
+              "subtitle": "Informatique"
+            },
+            {
+              "locale": "en",
+              "title": "Master of Software Engineering",
+              "subtitle": "Computer Science"
+            }
+          ]
+        },
+        {
+          "key": "education-network-infrastructure-bachelors",
+          "kind": "education",
+          "organization": "Université Nouveaux Horizons",
+          "startDate": "2021-10-01",
+          "endDate": "2024-07-31",
+          "score": "Grande distinction — 84.5%",
+          "skills": [
+            "Computer Networks",
+            "Infrastructure",
+            "Artificial Intelligence",
+            "Leadership"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "Licence",
+              "subtitle": "Informatique des réseaux et des infrastructures",
+              "description": "Président du club informatique et premier Google Developer Student Club Lead de l'université. Ambassadeur Zindi pour la République démocratique du Congo, avec un engagement en science des données, intelligence artificielle et innovation étudiante."
+            },
+            {
+              "locale": "en",
+              "title": "Bachelor's degree",
+              "subtitle": "Computer Networks and Infrastructure",
+              "description": "President of the computer club and the university's first Google Developer Student Club Lead. Zindi ambassador for the Democratic Republic of the Congo, supporting data science, artificial intelligence, and student innovation."
+            }
+          ]
+        },
+        {
+          "key": "cert-ai-foundations",
+          "kind": "certification",
+          "organization": "LinkedIn",
+          "startDate": "2024-02-01",
+          "url": "https://www.linkedin.com/learning/certificates/e5e4de354acf8f3399fcee3d9d3fe50df29a934a0ca0d1f8c5ec9952c3aeaae7/",
+          "skills": [
+            "Artificial Intelligence"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "Les fondements de l'intelligence artificielle"
+            },
+            {
+              "locale": "en",
+              "title": "Artificial Intelligence Foundations"
+            }
+          ]
+        },
+        {
+          "key": "cert-data-analysis",
+          "kind": "certification",
+          "organization": "LinkedIn",
+          "startDate": "2024-02-01",
+          "url": "https://www.linkedin.com/learning/certificates/130bb0b83bd89c18d86a4999a20acbeef550dc2e16c5883963ad9d64c5e1b635/",
+          "skills": [
+            "Data Analysis"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "Découvrir l'analyse de données"
+            },
+            {
+              "locale": "en",
+              "title": "Learning Data Analysis"
+            }
+          ]
+        },
+        {
+          "key": "volunteer-freecodecamp-translator",
+          "kind": "volunteer",
+          "organization": "freeCodeCamp",
+          "cause": "Science and Technology",
+          "startDate": "2022-08-01",
+          "endDate": "2023-08-31",
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "Traducteur | Relecteur francophone",
+              "description": "Traduction et adaptation en français des cours, exercices et articles techniques de freeCodeCamp, en préservant leur précision et leur clarté."
+            },
+            {
+              "locale": "en",
+              "title": "French Translator | Proofreader",
+              "description": "Translated and adapted freeCodeCamp courses, exercises, and technical articles for French-speaking learners while preserving technical accuracy and clarity."
+            }
+          ]
+        },
+        {
+          "key": "volunteer-gdsc-lead",
+          "kind": "volunteer",
+          "organization": "Google Developer Student Clubs",
+          "cause": "Education",
+          "startDate": "2022-07-01",
+          "endDate": "2023-07-31",
+          "url": "https://gdg.community.dev/gdg-lubumbashi/",
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "Lead à l'Université Nouveaux Horizons",
+              "description": "Animation d'une communauté universitaire ouverte aux étudiants souhaitant développer leurs compétences en technologies et en développement logiciel."
+            },
+            {
+              "locale": "en",
+              "title": "Lead at Université Nouveaux Horizons",
+              "description": "Led a university community open to students who wanted to grow their technology and software-development skills."
+            }
+          ]
+        },
+        {
+          "key": "project-juro",
+          "kind": "project",
+          "associatedWith": "Université Nouveaux Horizons",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7202549466497748994/",
+          "skills": [
+            "Artificial Intelligence",
+            "Large Language Models",
+            "Legal Technology",
+            "Research"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "Juro",
+              "subtitle": "Intelligence artificielle spécialisée en droit congolais",
+              "description": "Projet de recherche visant à vulgariser le droit congolais avec un modèle d'intelligence artificielle adapté au contexte et aux données juridiques de la RDC."
+            },
+            {
+              "locale": "en",
+              "title": "Juro",
+              "subtitle": "Artificial intelligence for Congolese law",
+              "description": "Research project that makes Congolese law more accessible through an AI model grounded in the legal context and data of the DRC."
+            }
+          ]
+        },
+        {
+          "key": "award-deep-learning-indaba-2023",
+          "kind": "honor_award",
+          "organization": "Deep Learning Indaba",
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "Poster de recherche primé — Deep Learning Indaba 2023",
+              "description": "Poster de recherche sur la prédiction de la popularité musicale, présenté et primé au Ghana lors de Deep Learning Indaba 2023."
+            },
+            {
+              "locale": "en",
+              "title": "Award-winning research poster — Deep Learning Indaba 2023",
+              "description": "Research poster on music popularity prediction, presented and awarded in Ghana at Deep Learning Indaba 2023."
+            }
+          ]
+        },
+        {
+          "key": "publication-congonames-data-journal",
+          "kind": "publication",
+          "organization": "MDPI",
+          "startDate": "2026-07-08",
+          "url": "https://doi.org/10.3390/data11070169",
+          "contributors": [
+            "Bernard Tshabu Ngandu",
+            "Amaury Cansa Kayembe",
+            "Merlec Mpyana Mwamba"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "CongoNames Corpus: A Large-Scale Labeled Dataset of Congolese Personal Names",
+              "subtitle": "Data",
+              "description": "Présentation de CongoNames, le premier grand corpus structuré de noms personnels de la République démocratique du Congo : 8 053 983 enregistrements couvrant 16 années d’examens, 12 provinces et 304 sous-divisions provinciales."
+            },
+            {
+              "locale": "en",
+              "title": "CongoNames Corpus: A Large-Scale Labeled Dataset of Congolese Personal Names",
+              "subtitle": "Data",
+              "description": "Introduces CongoNames, the first large-scale structured corpus of personal names from the Democratic Republic of the Congo: 8,053,983 records spanning 16 examination years, 12 provinces, and 304 sub-provincial regions."
+            }
+          ]
+        },
+        {
+          "key": "publication-congonames-zenodo-19809984",
+          "kind": "publication",
+          "organization": "Zenodo",
+          "startDate": "2026-04-27",
+          "url": "https://doi.org/10.5281/zenodo.19809984",
+          "contributors": [
+            "Bernard Tshabu Ngandu",
+            "Amaury Cansa Kayembe",
+            "Merlec Mpyana Mwamba"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "CongoNames Corpus: A Large-Scale Labeled Dataset of Congolese Personal Names",
+              "subtitle": "Jeu de données · DOI 10.5281/zenodo.19809984",
+              "description": "Publication ouverte du corpus CongoNames et de sa documentation pour la recherche en traitement automatique des langues africaines, en onomastique et en sciences sociales computationnelles."
+            },
+            {
+              "locale": "en",
+              "title": "CongoNames Corpus: A Large-Scale Labeled Dataset of Congolese Personal Names",
+              "subtitle": "Dataset · DOI 10.5281/zenodo.19809984",
+              "description": "Open release of the CongoNames corpus and documentation for research in African natural language processing, onomastics, and computational social science."
+            }
+          ]
+        },
+        {
+          "key": "publication-congonames-zenodo-19809985",
+          "kind": "publication",
+          "organization": "Zenodo",
+          "startDate": "2026-04-27",
+          "url": "https://doi.org/10.5281/zenodo.19809985",
+          "contributors": [
+            "Bernard Tshabu Ngandu",
+            "Amaury Cansa Kayembe",
+            "Merlec Mpyana Mwamba"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "CongoNames Corpus: A Large-Scale Labeled Dataset of Congolese Personal Names",
+              "subtitle": "Jeu de données · DOI 10.5281/zenodo.19809985",
+              "description": "Publication ouverte du corpus CongoNames et de sa documentation pour la recherche en traitement automatique des langues africaines, en onomastique et en sciences sociales computationnelles."
+            },
+            {
+              "locale": "en",
+              "title": "CongoNames Corpus: A Large-Scale Labeled Dataset of Congolese Personal Names",
+              "subtitle": "Dataset · DOI 10.5281/zenodo.19809985",
+              "description": "Open release of the CongoNames corpus and documentation for research in African natural language processing, onomastics, and computational social science."
+            }
+          ]
+        },
+        {
+          "key": "publication-congolese-legal-citation-detection",
+          "kind": "publication",
+          "organization": "IEEE",
+          "startDate": "2025-08-05",
+          "url": "https://doi.org/10.1109/etncc66224.2025.11299672",
+          "contributors": [
+            "Bernard Ngandu",
+            "Jovita Mateus",
+            "Landry Mbale",
+            "Antoine Bagula"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "Automated Citation Detection in Congolese Legal Texts: Leveraging LLM-Based NER for Knowledge Graph Construction",
+              "subtitle": "2025 International Conference on Emerging Trends in Networks and Computer Communications (ETNCC)",
+              "description": "Approche de bout en bout combinant annotation par grand modèle de langage et reconnaissance d’entités nommées pour détecter les citations dans les textes juridiques congolais et construire un graphe de connaissances."
+            },
+            {
+              "locale": "en",
+              "title": "Automated Citation Detection in Congolese Legal Texts: Leveraging LLM-Based NER for Knowledge Graph Construction",
+              "subtitle": "2025 International Conference on Emerging Trends in Networks and Computer Communications (ETNCC)",
+              "description": "An end-to-end approach combining large-language-model annotation and named entity recognition to detect citations in Congolese legal texts and construct a legal knowledge graph."
+            }
+          ]
+        },
+        {
+          "key": "publication-juro-rag-chatbot",
+          "kind": "publication",
+          "organization": "Springer Nature Switzerland",
+          "startDate": "2025-07-27",
+          "url": "https://doi.org/10.1007/978-3-031-94439-0_15",
+          "contributors": [
+            "Bernard Ngandu",
+            "Landry Mbale",
+            "Antoine Bagula"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "Juro: A Retrieval-Augmented Generation AI Chatbot for Enhancing Legal Information Access in Resource-Constrained Settings",
+              "subtitle": "Lecture Notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering",
+              "description": "Chapitre publié dans la collection Lecture Notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering."
+            },
+            {
+              "locale": "en",
+              "title": "Juro: A Retrieval-Augmented Generation AI Chatbot for Enhancing Legal Information Access in Resource-Constrained Settings",
+              "subtitle": "Lecture Notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering",
+              "description": "Published in Lecture Notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering."
+            }
+          ]
+        },
+        {
+          "key": "project-github-bernard-ng-drc-names-classifier",
+          "kind": "project",
+          "associatedWith": "GitHub · @bernard-ng",
+          "startDate": "2025-03-24",
+          "url": "https://github.com/bernard-ng/drc-names-classifier",
+          "skills": [
+            "Python",
+            "Cultural Sociology",
+            "Gender Detection",
+            "Named Entity Recognition",
+            "Natural Language Processing"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "drc-names-classifier",
+              "subtitle": "bernard-ng/drc-names-classifier",
+              "description": "Mesurer la prédictibilité du sexe à partir des noms congolais : comparaison contrôlée de modèles utilisant uniquement les noms natifs et les noms complets."
+            },
+            {
+              "locale": "en",
+              "title": "drc-names-classifier",
+              "subtitle": "bernard-ng/drc-names-classifier",
+              "description": "Measuring Sex Predictability in Congolese Names: A Controlled Comparison of Native-Only and Full-Name Models"
+            }
+          ]
+        },
+        {
+          "key": "project-github-bernard-ng-drc-names-corpus",
+          "kind": "project",
+          "associatedWith": "GitHub · @bernard-ng",
+          "startDate": "2026-01-24",
+          "url": "https://github.com/bernard-ng/drc-names-corpus",
+          "skills": [
+            "Python",
+            "Dataset",
+            "Natural Language Processing"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "drc-names-corpus",
+              "subtitle": "bernard-ng/drc-names-corpus",
+              "description": "Corpus CongoNames : un jeu de données étiqueté à grande échelle de noms personnels congolais."
+            },
+            {
+              "locale": "en",
+              "title": "drc-names-corpus",
+              "subtitle": "bernard-ng/drc-names-corpus",
+              "description": "CongoNames Corpus: A Large-Scale Labeled Dataset of Congolese Personal Names"
+            }
+          ]
+        },
+        {
+          "key": "project-github-bernard-ng-basango-crawler",
+          "kind": "project",
+          "associatedWith": "GitHub · @bernard-ng",
+          "startDate": "2026-08-23",
+          "url": "https://github.com/bernard-ng/basango-crawler",
+          "skills": [
+            "Rust"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "basango-crawler",
+              "subtitle": "bernard-ng/basango-crawler",
+              "description": "Un crawler d’actualités Basango natif en Rust, doté d’adaptateurs HTML et WordPress."
+            },
+            {
+              "locale": "en",
+              "title": "basango-crawler",
+              "subtitle": "bernard-ng/basango-crawler",
+              "description": "A Rust-native Basango news crawler with HTML and WordPress adapters"
+            }
+          ]
+        },
+        {
+          "key": "project-github-bernard-ng-basango",
+          "kind": "project",
+          "associatedWith": "GitHub · @bernard-ng",
+          "startDate": "2025-10-05",
+          "url": "https://github.com/bernard-ng/basango",
+          "skills": [
+            "TypeScript"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "basango",
+              "subtitle": "bernard-ng/basango",
+              "description": "Basango : vers un système évolutif et intelligent de curation de l’actualité congolaise."
+            },
+            {
+              "locale": "en",
+              "title": "basango",
+              "subtitle": "bernard-ng/basango",
+              "description": "Basango : Towards a scalable and intelligent system for Congolese News curation"
+            }
+          ]
+        },
+        {
+          "key": "project-github-bernard-ng-bernard-ng",
+          "kind": "project",
+          "associatedWith": "GitHub · @bernard-ng",
+          "startDate": "2020-08-01",
+          "url": "https://github.com/bernard-ng/bernard-ng",
+          "skills": [
+            "Profile",
+            "Resume"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "bernard-ng",
+              "subtitle": "bernard-ng/bernard-ng",
+              "description": "Profil GitHub."
+            },
+            {
+              "locale": "en",
+              "title": "bernard-ng",
+              "subtitle": "bernard-ng/bernard-ng",
+              "description": "Github Profile"
+            }
+          ]
+        },
+        {
+          "key": "project-github-bernard-ng-esis-schedule-bot",
+          "kind": "project",
+          "associatedWith": "GitHub · @bernard-ng",
+          "startDate": "2021-03-26",
+          "url": "https://github.com/bernard-ng/esis-schedule-bot",
+          "skills": [
+            "PHP",
+            "Automation",
+            "Bot",
+            "Cron",
+            "Environnement",
+            "Horaire",
+            "Telegram Bot"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "esis-schedule-bot",
+              "subtitle": "bernard-ng/esis-schedule-bot",
+              "description": "Ce bot Telegram permet de consulter rapidement l’horaire des cours sur le site d’ESIS Salama : après saisie de la promotion, il envoie l’horaire au format PDF."
+            },
+            {
+              "locale": "en",
+              "title": "esis-schedule-bot",
+              "subtitle": "bernard-ng/esis-schedule-bot",
+              "description": "This Telegram bot allows you to retrieve the class schedule on the Esis Salama website quickly and simply by entering the promotion, the bot sends the schedule in PDF format"
+            }
+          ],
+          "endDate": "2021-08-03"
+        },
+        {
+          "key": "project-github-bernard-ng-nia",
+          "kind": "project",
+          "associatedWith": "GitHub · @bernard-ng",
+          "startDate": "2026-08-15",
+          "url": "https://github.com/bernard-ng/nia",
+          "skills": [
+            "TypeScript"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "nia",
+              "subtitle": "bernard-ng/nia",
+              "description": "Vos candidatures, organisées en fonction de votre destination professionnelle."
+            },
+            {
+              "locale": "en",
+              "title": "nia",
+              "subtitle": "bernard-ng/nia",
+              "description": "Your applications, organized around where you're going"
+            }
+          ]
+        },
+        {
+          "key": "project-github-bernard-ng-drc-admin-hierarchy",
+          "kind": "project",
+          "associatedWith": "GitHub · @bernard-ng",
+          "startDate": "2025-12-07",
+          "url": "https://github.com/bernard-ng/drc-admin-hierarchy",
+          "skills": [
+            "Shell"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "drc-admin-hierarchy",
+              "subtitle": "bernard-ng/drc-admin-hierarchy",
+              "description": "Pipeline de construction de la hiérarchie administrative et du réseau routier de la RDC à partir d’un fichier OSM .osm.pbf, avec stockage dans PostgreSQL/PostGIS et réplication dans Neo4j."
+            },
+            {
+              "locale": "en",
+              "title": "drc-admin-hierarchy",
+              "subtitle": "bernard-ng/drc-admin-hierarchy",
+              "description": "Pipeline to build DR Congo’s administrative hierarchy (and roads) from an OSM .osm.pbf, store it in Postgres/PostGIS, and mirror it into Neo4j."
+            }
+          ]
+        },
+        {
+          "key": "project-github-bernard-ng-drc-election-2023",
+          "kind": "project",
+          "associatedWith": "GitHub · @bernard-ng",
+          "startDate": "2024-01-10",
+          "url": "https://github.com/bernard-ng/drc-election-2023",
+          "skills": [
+            "Jupyter Notebook",
+            "Dataset",
+            "Elections",
+            "Research Project"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "drc-election-2023",
+              "subtitle": "bernard-ng/drc-election-2023",
+              "description": "Reconstruction et vérification des résultats de l’élection présidentielle de 2023 en RDC : une analyse fondée sur les données."
+            },
+            {
+              "locale": "en",
+              "title": "drc-election-2023",
+              "subtitle": "bernard-ng/drc-election-2023",
+              "description": "Reconstructing and verifying the 2023 presidential election results in the Democratic Republic of Congo: A data-driven analysis"
+            }
+          ]
+        },
+        {
+          "key": "project-github-bernard-ng-drc-native-tokenizer",
+          "kind": "project",
+          "associatedWith": "GitHub · @bernard-ng",
+          "startDate": "2025-08-18",
+          "url": "https://github.com/bernard-ng/drc-native-tokenizer",
+          "skills": [
+            "Python",
+            "Large Language Models",
+            "Natural Language Processing",
+            "Tokenizer"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "drc-native-tokenizer",
+              "subtitle": "bernard-ng/drc-native-tokenizer",
+              "description": "Tokenisation des langues congolaises à faibles ressources : efficacité, couverture et effets sur les tâches en aval."
+            },
+            {
+              "locale": "en",
+              "title": "drc-native-tokenizer",
+              "subtitle": "bernard-ng/drc-native-tokenizer",
+              "description": "Tokenization for Low-Resource Congolese Languages: Efficiency, Coverage, and Downstream Impact"
+            }
+          ]
+        },
+        {
+          "key": "project-github-bernard-ng-php-packages-graph",
+          "kind": "project",
+          "associatedWith": "GitHub · @bernard-ng",
+          "startDate": "2025-03-19",
+          "url": "https://github.com/bernard-ng/php-packages-graph",
+          "skills": [
+            "Jupyter Notebook"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "php-packages-graph",
+              "subtitle": "bernard-ng/php-packages-graph",
+              "description": "Exploration de l’écosystème PHP à travers les paquets publiés sur Packagist.org."
+            },
+            {
+              "locale": "en",
+              "title": "php-packages-graph",
+              "subtitle": "bernard-ng/php-packages-graph",
+              "description": "Exploring the php ecosystem through packages published on packagist.org"
+            }
+          ]
+        },
+        {
+          "key": "project-github-bernard-ng-points-of-interest",
+          "kind": "project",
+          "associatedWith": "GitHub · @bernard-ng",
+          "startDate": "2025-10-09",
+          "url": "https://github.com/bernard-ng/points-of-interest",
+          "skills": [
+            "TypeScript",
+            "Crowdsourcing",
+            "Maps"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "points-of-interest",
+              "subtitle": "bernard-ng/points-of-interest",
+              "description": "Points of Interest : cartographie collaborative de lieux d’intérêt par crowdsourcing anonyme."
+            },
+            {
+              "locale": "en",
+              "title": "points-of-interest",
+              "subtitle": "bernard-ng/points-of-interest",
+              "description": "Points of Interest: collaborative hotspot mapping through anonymous crowdsourcing"
+            }
+          ]
+        },
+        {
+          "key": "project-github-bernard-ng-drc-juro-rag",
+          "kind": "project",
+          "associatedWith": "GitHub · @bernard-ng",
+          "startDate": "2025-10-12",
+          "url": "https://github.com/bernard-ng/drc-juro-rag",
+          "skills": [
+            "Jupyter Notebook",
+            "Large Language Models",
+            "RAG Architecture",
+            "RAG Chatbot"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "drc-juro-rag",
+              "subtitle": "bernard-ng/drc-juro-rag",
+              "description": "Juro : un chatbot d’IA basé sur la génération augmentée par récupération pour améliorer l’accès à l’information juridique dans les contextes à ressources limitées."
+            },
+            {
+              "locale": "en",
+              "title": "drc-juro-rag",
+              "subtitle": "bernard-ng/drc-juro-rag",
+              "description": "Juro: A Retrieval-Augmented Generation AI Chatbot for Enhancing Legal Information Access in Resource-Constrained Settings"
+            }
+          ]
+        },
+        {
+          "key": "project-github-bernard-ng-shadcn-symfony",
+          "kind": "project",
+          "associatedWith": "GitHub · @bernard-ng",
+          "startDate": "2025-10-16",
+          "url": "https://github.com/bernard-ng/shadcn-symfony",
+          "skills": [
+            "Twig"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "shadcn-symfony",
+              "subtitle": "bernard-ng/shadcn-symfony",
+              "description": "Preuve de concept : portage de shadcn vers Symfony avec des composants UX Twig et des contrôleurs Stimulus."
+            },
+            {
+              "locale": "en",
+              "title": "shadcn-symfony",
+              "subtitle": "bernard-ng/shadcn-symfony",
+              "description": "Poc : Porting shadcn to symfony with ux twig components and stimulus controllers"
+            }
+          ]
+        },
+        {
+          "key": "project-github-bernard-ng-drc-name-index",
+          "kind": "project",
+          "associatedWith": "GitHub · @bernard-ng",
+          "startDate": "2026-01-04",
+          "url": "https://github.com/bernard-ng/drc-name-index",
+          "skills": [
+            "PHP"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "drc-name-index",
+              "subtitle": "bernard-ng/drc-name-index",
+              "description": "drc-name-index est un index de référence structuré des noms personnels utilisés en RDC, conçu pour la recherche, la normalisation et l’analyse dans différents contextes administratifs, linguistiques et culturels."
+            },
+            {
+              "locale": "en",
+              "title": "drc-name-index",
+              "subtitle": "bernard-ng/drc-name-index",
+              "description": "drc-name-index is a structured reference index of personal names used in the Democratic Republic of Congo, designed for lookup, normalization, and analysis across administrative, linguistic, and cultural contexts."
+            }
+          ]
+        },
+        {
+          "key": "project-github-bernard-ng-drc-legal-ner",
+          "kind": "project",
+          "associatedWith": "GitHub · @bernard-ng",
+          "startDate": "2025-02-11",
+          "url": "https://github.com/bernard-ng/drc-legal-ner",
+          "skills": [
+            "Python",
+            "Information Retrieval",
+            "Legal Intelligence",
+            "Named Entity Recognition",
+            "Natural Language Processing"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "drc-legal-ner",
+              "subtitle": "bernard-ng/drc-legal-ner",
+              "description": "Détection automatisée des citations dans les textes juridiques congolais : utilisation de la reconnaissance d’entités nommées basée sur les grands modèles de langage pour construire un graphe de connaissances."
+            },
+            {
+              "locale": "en",
+              "title": "drc-legal-ner",
+              "subtitle": "bernard-ng/drc-legal-ner",
+              "description": "Automated Citation Detection in Congolese Legal Texts: Leveraging LLM-Based NER for Knowledge Graph Construction"
+            }
+          ]
+        },
+        {
+          "key": "project-github-bernard-ng-drc-names-tagging",
+          "kind": "project",
+          "associatedWith": "GitHub · @bernard-ng",
+          "startDate": "2026-02-04",
+          "url": "https://github.com/bernard-ng/drc-names-tagging",
+          "skills": [
+            "Python"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "drc-names-tagging",
+              "subtitle": "bernard-ng/drc-names-tagging",
+              "description": "Étiquetage séquentiel probabiliste des composantes des noms personnels congolais à l’aide de transitions de Markov."
+            },
+            {
+              "locale": "en",
+              "title": "drc-names-tagging",
+              "subtitle": "bernard-ng/drc-names-tagging",
+              "description": "Probabilistic Sequence Tagging of Congolese Personal Name Components via Markov Transitions"
+            }
+          ]
+        },
+        {
+          "key": "project-github-bernard-ng-undergraduate-thesis",
+          "kind": "project",
+          "associatedWith": "GitHub · @bernard-ng",
+          "startDate": "2024-03-27",
+          "url": "https://github.com/bernard-ng/undergraduate-thesis",
+          "skills": [
+            "TeX",
+            "Research",
+            "Thesis",
+            "University Project"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "undergraduate-thesis",
+              "subtitle": "bernard-ng/undergraduate-thesis",
+              "description": "Conception et développement d’un chatbot basé sur un grand modèle de langage comme outil de vulgarisation du système juridique congolais."
+            },
+            {
+              "locale": "en",
+              "title": "undergraduate-thesis",
+              "subtitle": "bernard-ng/undergraduate-thesis",
+              "description": "Design and development of an LLM-based chatbot as a tool for outreach to the Congolese legal system"
+            }
+          ]
+        },
+        {
+          "key": "project-github-bernard-ng-ngpictures",
+          "kind": "project",
+          "associatedWith": "GitHub · @bernard-ng",
+          "startDate": "2019-01-23",
+          "url": "https://github.com/bernard-ng/ngpictures",
+          "skills": [
+            "PHP"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "ngpictures",
+              "subtitle": "bernard-ng/ngpictures",
+              "description": ""
+            },
+            {
+              "locale": "en",
+              "title": "ngpictures",
+              "subtitle": "bernard-ng/ngpictures",
+              "description": ""
+            }
+          ],
+          "endDate": "2020-10-08"
+        },
+        {
+          "key": "project-github-ngandu-dev-indabax-drc-com",
+          "kind": "project",
+          "associatedWith": "GitHub · @ngandu-dev",
+          "startDate": "2023-09-27",
+          "url": "https://github.com/ngandu-dev/indabax-drc.com",
+          "skills": [
+            "TypeScript"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "indabax-drc.com",
+              "subtitle": "ngandu-dev/indabax-drc.com",
+              "description": "L'objectif de la conférence est de fournir une introduction pratique à l'apprentissage automatique pour les débutants, d'échanger des connaissances scientifiques entre chercheurs et de présenter des applications de pointe de partenaires industriels."
+            },
+            {
+              "locale": "en",
+              "title": "indabax-drc.com",
+              "subtitle": "ngandu-dev/indabax-drc.com",
+              "description": "The conference aims to provide beginners with a practical introduction to machine learning, facilitate scientific knowledge exchange among researchers, and showcase cutting-edge applications from industry partners."
+            }
+          ],
+          "endDate": "2024-05-13"
+        },
+        {
+          "key": "project-github-ngandu-dev-database",
+          "kind": "project",
+          "associatedWith": "GitHub · @ngandu-dev",
+          "startDate": "2026-08-19",
+          "url": "https://github.com/ngandu-dev/database",
+          "skills": [
+            "TypeScript"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "database",
+              "subtitle": "ngandu-dev/database",
+              "description": "Utilitaires typés pour bases de données legacy."
+            },
+            {
+              "locale": "en",
+              "title": "database",
+              "subtitle": "ngandu-dev/database",
+              "description": "Typesafe Legacy Database Utils"
+            }
+          ]
+        },
+        {
+          "key": "project-github-ngandu-dev-flexpay-php",
+          "kind": "project",
+          "associatedWith": "GitHub · @ngandu-dev",
+          "startDate": "2024-05-05",
+          "url": "https://github.com/ngandu-dev/flexpay-php",
+          "skills": [
+            "PHP",
+            "API",
+            "Mobile Money",
+            "Ngandu",
+            "Payment Gateway"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "flexpay-php",
+              "subtitle": "ngandu-dev/flexpay-php",
+              "description": "Flexpay facilite le traitement des paiements via Airtel Money, Orange Money, Afrimoney et M-Pesa, des plateformes de mobile money utilisées en République démocratique du Congo."
+            },
+            {
+              "locale": "en",
+              "title": "flexpay-php",
+              "subtitle": "ngandu-dev/flexpay-php",
+              "description": "Flexpay provides a convenient way to handle payments using various mobile money platforms such as Airtel Money, Orange Money, Afrimoney, and M-Pesa. It works with , A mobile money payment aggregator in the Republic Democratic of Congo."
+            }
+          ]
+        },
+        {
+          "key": "project-github-ngandu-dev-lugha",
+          "kind": "project",
+          "associatedWith": "GitHub · @ngandu-dev",
+          "startDate": "2024-06-02",
+          "url": "https://github.com/ngandu-dev/lugha",
+          "skills": [
+            "PHP",
+            "Artificial Intelligence",
+            "Framework",
+            "Generative Ai",
+            "Symfony"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "lugha",
+              "subtitle": "ngandu-dev/lugha",
+              "description": "Lugha est un framework PHP d’IA générative pour créer des chatbots, des systèmes RAG et des applications propulsées par l’IA."
+            },
+            {
+              "locale": "en",
+              "title": "lugha",
+              "subtitle": "ngandu-dev/lugha",
+              "description": "Lugha is a PHP Generative AI Framework to build chatbot, RAG systems and AI-powered applications"
+            }
+          ]
+        },
+        {
+          "key": "project-github-ngandu-dev-pexels",
+          "kind": "project",
+          "associatedWith": "GitHub · @ngandu-dev",
+          "startDate": "2022-03-06",
+          "url": "https://github.com/ngandu-dev/pexels",
+          "skills": [
+            "PHP",
+            "API Client",
+            "Ngandu",
+            "Pexels Api",
+            "Photostock"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "pexels",
+              "subtitle": "ngandu-dev/pexels",
+              "description": "L’API Pexels permet d’accéder par programmation à l’ensemble de la bibliothèque Pexels, notamment aux photos et vidéos. Tout le contenu est disponible gratuitement et peut être utilisé librement dans le respect des directives de Pexels."
+            },
+            {
+              "locale": "en",
+              "title": "pexels",
+              "subtitle": "ngandu-dev/pexels",
+              "description": "The Pexels API enables programmatic access to the full Pexels content library, including photos, videos. All content is available free of charge, and you are welcome to use Pexels content for anything you'd like, as long as it is within our Guidelines."
+            }
+          ]
+        },
+        {
+          "key": "project-github-ngandu-dev-maxicash-php",
+          "kind": "project",
+          "associatedWith": "GitHub · @ngandu-dev",
+          "startDate": "2023-10-13",
+          "url": "https://github.com/ngandu-dev/maxicash-php",
+          "skills": [
+            "PHP",
+            "API",
+            "Fintech",
+            "Mobile Money",
+            "Ngandu"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "maxicash-php",
+              "subtitle": "ngandu-dev/maxicash-php",
+              "description": "La plateforme d’intégration MaxiCash permet aux commerçants de recevoir des paiements via leurs applications mobiles ou leurs sites web. L’API utilise JSON et fonctionne avec .NET ainsi qu’avec des plateformes open source telles que PHP."
+            },
+            {
+              "locale": "en",
+              "title": "maxicash-php",
+              "subtitle": "ngandu-dev/maxicash-php",
+              "description": "The MaxiCash integration platform enables merchants to integrate with the MaxiCash platform to receive payments via their mobile applications or websites. The API uses JSON to interact with .Net or open source platforms such as PHP."
+            }
+          ]
+        },
+        {
+          "key": "project-github-ngandu-dev-tinify-php",
+          "kind": "project",
+          "associatedWith": "GitHub · @ngandu-dev",
+          "startDate": "2021-10-30",
+          "url": "https://github.com/ngandu-dev/tinify-php",
+          "skills": [
+            "PHP",
+            "API",
+            "Compression",
+            "Image",
+            "Ngandu"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "tinify-php",
+              "subtitle": "ngandu-dev/tinify-php",
+              "description": "L’API Tinify permet de compresser et d’optimiser les images WebP, JPEG et PNG. Conçue comme un service REST, elle est accessible directement par HTTP ou via des bibliothèques clientes qui simplifient son intégration."
+            },
+            {
+              "locale": "en",
+              "title": "tinify-php",
+              "subtitle": "ngandu-dev/tinify-php",
+              "description": "The Tinify API allows you to compress and optimize WebP, JPEG and PNG images. It is designed as a REST service. This page describes the raw HTTP API. We also maintain client libraries in various languages that make it very easy to interact with the Tinify API."
+            }
+          ]
+        },
+        {
+          "key": "project-github-ngandu-dev-flexpay",
+          "kind": "project",
+          "associatedWith": "GitHub · @ngandu-dev",
+          "startDate": "2025-08-30",
+          "url": "https://github.com/ngandu-dev/flexpay",
+          "skills": [
+            "TypeScript",
+            "Mobile Money",
+            "Ngandu",
+            "Payment Gateway"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "flexpay",
+              "subtitle": "ngandu-dev/flexpay",
+              "description": "Flexpay facilite le traitement des paiements via Airtel Money, Orange Money, Afrimoney et M-Pesa, des plateformes de mobile money utilisées en République démocratique du Congo."
+            },
+            {
+              "locale": "en",
+              "title": "flexpay",
+              "subtitle": "ngandu-dev/flexpay",
+              "description": "Flexpay provides a convenient way to handle payments using various mobile money platforms such as Airtel Money, Orange Money, Afrimoney, and M-Pesa. It works with , A mobile money payment aggregator in the Republic Democratic of Congo."
+            }
+          ]
+        },
+        {
+          "key": "project-github-ngandu-dev-config",
+          "kind": "project",
+          "associatedWith": "GitHub · @ngandu-dev",
+          "startDate": "2025-11-03",
+          "url": "https://github.com/ngandu-dev/config",
+          "skills": [
+            "TypeScript",
+            "Configuration Management",
+            "Environment Variables",
+            "Ngandu"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "config",
+              "subtitle": "ngandu-dev/config",
+              "description": "Fournit un chargeur de configuration complet pour les projets Node.js."
+            },
+            {
+              "locale": "en",
+              "title": "config",
+              "subtitle": "ngandu-dev/config",
+              "description": " Provides a batteries-included configuration loader for Node.js projects"
+            }
+          ]
+        },
+        {
+          "key": "project-github-ngandu-dev-zod-openapi",
+          "kind": "project",
+          "associatedWith": "GitHub · @ngandu-dev",
+          "startDate": "2026-03-11",
+          "url": "https://github.com/ngandu-dev/zod-openapi",
+          "skills": [
+            "TypeScript"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "zod-openapi",
+              "subtitle": "ngandu-dev/zod-openapi",
+              "description": "Génération d’OpenAPI axée sur les décorateurs pour les contrôleurs TypeScript utilisant des schémas Zod v4."
+            },
+            {
+              "locale": "en",
+              "title": "zod-openapi",
+              "subtitle": "ngandu-dev/zod-openapi",
+              "description": "Decorator-first OpenAPI generation for TypeScript controllers using Zod v4 schemas."
+            }
+          ]
+        },
+        {
+          "key": "project-github-ngandu-dev-validable",
+          "kind": "project",
+          "associatedWith": "GitHub · @ngandu-dev",
+          "startDate": "2021-11-30",
+          "url": "https://github.com/ngandu-dev/validable",
+          "skills": [
+            "Kotlin",
+            "Android",
+            "Compose Multiplatform",
+            "Jetpack Compose",
+            "Kotlin Multiplatform",
+            "Kotlin Library"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "validable",
+              "subtitle": "ngandu-dev/validable",
+              "description": "Un validateur de champs texte simple d’utilisation, compatible avec Compose Multiplatform."
+            },
+            {
+              "locale": "en",
+              "title": "validable",
+              "subtitle": "ngandu-dev/validable",
+              "description": "An easy-to-use text field validator supporting Compose. Multiplatform"
+            }
+          ],
+          "endDate": "2025-03-16"
+        },
+        {
+          "key": "project-github-ngandu-dev-cd-data",
+          "kind": "project",
+          "associatedWith": "GitHub · @ngandu-dev",
+          "startDate": "2020-01-01",
+          "url": "https://github.com/ngandu-dev/cd-data",
+          "skills": [
+            "Congo",
+            "Congo Kinshasa",
+            "Data",
+            "Data Science",
+            "JSON",
+            "Rdata",
+            "DRC",
+            "Rdc Data"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "cd-data",
+              "subtitle": "ngandu-dev/cd-data",
+              "description": "Données contextuelles essentielles à la création de solutions pour la RDC."
+            },
+            {
+              "locale": "en",
+              "title": "cd-data",
+              "subtitle": "ngandu-dev/cd-data",
+              "description": "important background data for the creation of a solution for the DRC"
+            }
+          ],
+          "endDate": "2021-03-23"
+        },
+        {
+          "key": "project-github-ngandu-dev-covid19-client",
+          "kind": "project",
+          "associatedWith": "GitHub · @ngandu-dev",
+          "startDate": "2020-03-19",
+          "url": "https://github.com/ngandu-dev/covid19-client",
+          "skills": [
+            "TypeScript",
+            "Angular",
+            "Coronavirus",
+            "COVID-19"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "covid19-client",
+              "subtitle": "ngandu-dev/covid19-client",
+              "description": "Application cliente du projet COVID-19 pour la RDC, lancé et soutenu par la communauté des développeurs congolais du monde entier afin de contribuer à la lutte contre le coronavirus."
+            },
+            {
+              "locale": "en",
+              "title": "covid19-client",
+              "subtitle": "ngandu-dev/covid19-client",
+              "description": "This is the Client application of the Covid-19 Project for DR Congo, a project initiated and supported by Congolese developers community around the world to help with the fight against coronavirus."
+            }
+          ],
+          "endDate": "2021-05-27"
+        },
+        {
+          "key": "project-github-ngandu-dev-covid19-backend",
+          "kind": "project",
+          "associatedWith": "GitHub · @ngandu-dev",
+          "startDate": "2020-03-19",
+          "url": "https://github.com/ngandu-dev/covid19-backend",
+          "skills": [
+            "PHP",
+            "REST API",
+            "Backend",
+            "Coronavirus",
+            "COVID-19",
+            "DR Congo",
+            "Easyadmin",
+            "Symfony"
+          ],
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "covid19-backend",
+              "subtitle": "ngandu-dev/covid19-backend",
+              "description": "Application backend du projet COVID-19 pour la RDC, lancé et soutenu par la communauté des développeurs congolais du monde entier afin de contribuer à la lutte contre le coronavirus."
+            },
+            {
+              "locale": "en",
+              "title": "covid19-backend",
+              "subtitle": "ngandu-dev/covid19-backend",
+              "description": "This is the Backend application of the Covid-19 Project for DR Congo, a project initiated and supported by Congolese developers community around the world to help with the fight against coronavirus."
+            }
+          ],
+          "endDate": "2021-05-28"
+        },
+        {
+          "key": "language-french",
+          "kind": "language",
+          "proficiency": "Native or bilingual proficiency",
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "Français"
+            },
+            {
+              "locale": "en",
+              "title": "French"
+            }
+          ]
+        },
+        {
+          "key": "language-english",
+          "kind": "language",
+          "proficiency": "Professional working proficiency",
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "Anglais"
+            },
+            {
+              "locale": "en",
+              "title": "English"
+            }
+          ]
+        },
+        {
+          "key": "service-web-development",
+          "kind": "service",
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "Développement web"
+            },
+            {
+              "locale": "en",
+              "title": "Web Development"
+            }
+          ]
+        },
+        {
+          "key": "service-it-consulting",
+          "kind": "service",
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "Conseil informatique"
+            },
+            {
+              "locale": "en",
+              "title": "IT Consulting"
+            }
+          ]
+        },
+        {
+          "key": "skill-typescript",
+          "kind": "skill",
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "TypeScript"
+            },
+            {
+              "locale": "en",
+              "title": "TypeScript"
+            }
+          ]
+        },
+        {
+          "key": "skill-javascript",
+          "kind": "skill",
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "JavaScript"
+            },
+            {
+              "locale": "en",
+              "title": "JavaScript"
+            }
+          ]
+        },
+        {
+          "key": "skill-nodejs",
+          "kind": "skill",
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "Node.js"
+            },
+            {
+              "locale": "en",
+              "title": "Node.js"
+            }
+          ]
+        },
+        {
+          "key": "skill-react",
+          "kind": "skill",
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "React.js"
+            },
+            {
+              "locale": "en",
+              "title": "React.js"
+            }
+          ]
+        },
+        {
+          "key": "skill-php",
+          "kind": "skill",
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "PHP"
+            },
+            {
+              "locale": "en",
+              "title": "PHP"
+            }
+          ]
+        },
+        {
+          "key": "skill-symfony",
+          "kind": "skill",
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "Symfony"
+            },
+            {
+              "locale": "en",
+              "title": "Symfony"
+            }
+          ]
+        },
+        {
+          "key": "skill-mysql",
+          "kind": "skill",
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "MySQL"
+            },
+            {
+              "locale": "en",
+              "title": "MySQL"
+            }
+          ]
+        },
+        {
+          "key": "skill-ai",
+          "kind": "skill",
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "Intelligence artificielle"
+            },
+            {
+              "locale": "en",
+              "title": "Artificial Intelligence"
+            }
+          ]
+        },
+        {
+          "key": "skill-software-architecture",
+          "kind": "skill",
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "Architecture logicielle"
+            },
+            {
+              "locale": "en",
+              "title": "Software Architecture"
+            }
+          ]
+        },
+        {
+          "key": "skill-open-source",
+          "kind": "skill",
+          "contents": [
+            {
+              "locale": "fr",
+              "title": "Open source"
+            },
+            {
+              "locale": "en",
+              "title": "Open Source"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
