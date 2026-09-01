@@ -2,9 +2,9 @@ import { createHash, randomBytes } from "node:crypto";
 
 import { and, desc, eq } from "drizzle-orm";
 
-import { requireAuthenticatedUser } from "~/core/auth/auth.functions";
 import { getDatabase } from "~/core/lib/db/client.server";
 import { mcpAccessTokens } from "~/core/lib/db/schema";
+import { requireAuthenticatedUser } from "~/features/auth/server/auth.functions";
 
 export const MCP_READ_SCOPE = "workspace:read";
 export const MCP_WRITE_SCOPE = "workspace:write";

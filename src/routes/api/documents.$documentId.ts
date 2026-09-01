@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { readDocumentFile } from "~/features/workspace/server/workspace.repository.server";
+import { createAppWorkspaceApi } from "~/features/workspace/server/application/workspace-api.server";
 
 export const Route = createFileRoute("/api/documents/$documentId")({
   server: {
@@ -10,7 +10,8 @@ export const Route = createFileRoute("/api/documents/$documentId")({
         if (category !== "Evidence" && category !== "Artifact")
           return new Response("Invalid document category", { status: 400 });
 
-        const file = await readDocumentFile({ category, id: params.documentId });
+        const api = await createAppWorkspaceApi();
+        const file = await api.documents.getFile({ category, id: params.documentId });
         const bytes = Uint8Array.from(Buffer.from(file.base64, "base64"));
         return new Response(bytes.buffer, {
           headers: {

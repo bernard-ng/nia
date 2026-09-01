@@ -2,7 +2,7 @@ import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/
 import { createFileRoute } from "@tanstack/react-router";
 
 import { authenticateMcpRequest } from "~/features/mcp/server/mcp-auth.server";
-import { createMcpWorkspaceReader } from "~/features/mcp/server/mcp-workspace-reader.server";
+import { createMcpWorkspaceApi } from "~/features/mcp/server/mcp-workspace-api.server";
 import { createNiaMcpServer } from "~/features/mcp/server/nia-mcp-server";
 
 function jsonRpcError(status: number, message: string, authenticate = false) {
@@ -25,7 +25,13 @@ async function handleMcpRequest(request: Request) {
   const actor = await authenticateMcpRequest(request);
   if (!actor) return jsonRpcError(401, "Unauthorized", true);
 
-  const server = createNiaMcpServer(createMcpWorkspaceReader(actor.userId, actor.scopes));
+  const server = createNiaMcpServer(
+    createMcpWorkspaceApi({
+      scopes: actor.scopes,
+      tokenId: actor.tokenId,
+      userId: actor.userId,
+    }),
+  );
   const transport = new WebStandardStreamableHTTPServerTransport({
     enableJsonResponse: true,
     sessionIdGenerator: undefined,

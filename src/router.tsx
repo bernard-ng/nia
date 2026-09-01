@@ -1,7 +1,8 @@
 import { createRouter } from "@tanstack/react-router";
 
-import { DefaultCatchBoundary } from "./components/DefaultCatchBoundary";
-import { NotFound } from "./components/NotFound";
+import { DefaultCatchBoundary } from "~/core/components/DefaultCatchBoundary";
+import { NotFound } from "~/core/components/NotFound";
+
 import { routeTree } from "./routeTree.gen";
 
 export function getRouter() {

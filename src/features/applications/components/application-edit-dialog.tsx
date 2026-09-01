@@ -5,7 +5,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { Circle, Languages, Pencil, Trash2, UserRound } from "lucide-react";
 import { useState } from "react";
 
-import { Button } from "~/components/ui/button";
+import { Button } from "~/core/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -13,8 +13,8 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "~/components/ui/dialog";
-import { PropertySelector } from "~/components/ui/property-selector";
+} from "~/core/components/ui/dialog";
+import { PropertySelector } from "~/core/components/ui/property-selector";
 import { workspaceQueryKeys } from "~/core/integrations/tanstack-query/provider";
 import type {
   ApplicationPriority,
@@ -25,7 +25,7 @@ import type {
 import {
   deleteApplication,
   updateApplication,
-} from "~/features/workspace/server/workspace.functions";
+} from "~/features/workspace/server/controllers/application.functions";
 
 import { ApplicationPriorityIcon } from "./application-priority-icon";
 

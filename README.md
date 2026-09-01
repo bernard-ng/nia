@@ -104,7 +104,7 @@ shadcn/ui is configured for TanStack Start, Tailwind CSS v4, Radix primitives, a
 bun run ui:add card
 ```
 
-Use `bun run ui:info` to inspect the configuration or `bun run ui:diff button` before replacing a customized Circle component. Generated components are placed in `src/components/ui` and use the existing `~/core` aliases.
+Use `bun run ui:info` to inspect the configuration or `bun run ui:diff button` before replacing a customized Circle component. Generated components are placed in `src/core/components/ui` and use the existing `~/core` aliases.
 
 ## Self-host with Docker
 

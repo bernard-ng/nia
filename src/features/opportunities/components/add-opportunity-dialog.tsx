@@ -5,7 +5,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { Building2, CalendarDays, CheckIcon, Languages, MapPin, Plus, Tag } from "lucide-react";
 import { type ReactNode, useState } from "react";
 
-import { Button } from "~/components/ui/button";
+import { Button } from "~/core/components/ui/button";
 import {
   Command,
   CommandEmpty,
@@ -13,7 +13,7 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from "~/components/ui/command";
+} from "~/core/components/ui/command";
 import {
   Dialog,
   DialogContent,
@@ -21,11 +21,11 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "~/components/ui/dialog";
-import { Input } from "~/components/ui/input";
-import { Label } from "~/components/ui/label";
-import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/popover";
-import { Switch } from "~/components/ui/switch";
+} from "~/core/components/ui/dialog";
+import { Input } from "~/core/components/ui/input";
+import { Label } from "~/core/components/ui/label";
+import { Popover, PopoverContent, PopoverTrigger } from "~/core/components/ui/popover";
+import { Switch } from "~/core/components/ui/switch";
 import { workspaceQueryKeys } from "~/core/integrations/tanstack-query/provider";
 import { OpportunityStatusIcon } from "~/features/opportunities/components/opportunity-status-icon";
 import type {
@@ -36,7 +36,7 @@ import type {
 import {
   createOpportunity,
   updateOpportunity,
-} from "~/features/workspace/server/workspace.functions";
+} from "~/features/workspace/server/controllers/opportunity.functions";
 
 const TYPES: Array<{ value: OpportunityType; label: string }> = [
   { label: "Job", value: "job" },

@@ -6,17 +6,17 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 
-import { Button } from "~/components/ui/button";
-import { Label } from "~/components/ui/label";
-import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/popover";
+import { Button } from "~/core/components/ui/button";
+import { Label } from "~/core/components/ui/label";
+import { Popover, PopoverContent, PopoverTrigger } from "~/core/components/ui/popover";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "~/components/ui/select";
-import { Switch } from "~/components/ui/switch";
+} from "~/core/components/ui/select";
+import { Switch } from "~/core/components/ui/switch";
 import { cn } from "~/core/lib/utils";
 import { useApplicationStore } from "~/core/store/application-store";
 import type {

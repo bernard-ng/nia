@@ -3,11 +3,11 @@ import { HeadContent, Outlet, Scripts, createRootRoute, redirect } from "@tansta
 import type { ReactNode } from "react";
 
 import appCss from "~/app.css?url";
-import { DefaultCatchBoundary } from "~/components/DefaultCatchBoundary";
-import { AppShell } from "~/components/layout/app-shell";
-import { NotFound } from "~/components/NotFound";
-import { getOnboardingStatus, getSession } from "~/core/auth/auth.functions";
+import { DefaultCatchBoundary } from "~/core/components/DefaultCatchBoundary";
+import { AppShell } from "~/core/components/layout/app-shell";
+import { NotFound } from "~/core/components/NotFound";
 import { TanStackQueryProvider } from "~/core/integrations/tanstack-query/provider";
+import { getOnboardingStatus, getSession } from "~/features/auth/server/auth.functions";
 import { seo } from "~/seo";
 
 export const Route = createRootRoute({

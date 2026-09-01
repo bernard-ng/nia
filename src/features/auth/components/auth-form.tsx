@@ -3,10 +3,10 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, LoaderCircle, LockKeyhole } from "lucide-react";
 import { useState } from "react";
 
-import { Button } from "~/components/ui/button";
-import { Input } from "~/components/ui/input";
-import { Label } from "~/components/ui/label";
-import { authClient } from "~/core/auth/auth-client";
+import { Button } from "~/core/components/ui/button";
+import { Input } from "~/core/components/ui/input";
+import { Label } from "~/core/components/ui/label";
+import { authClient } from "~/features/auth/client/auth-client";
 
 type AuthMode = "login" | "signup";
 

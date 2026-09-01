@@ -5,8 +5,8 @@ import { useServerFn } from "@tanstack/react-start";
 import { Pencil, Plus } from "lucide-react";
 import { type ReactNode, useState } from "react";
 
-import { Button } from "~/components/ui/button";
-import { Checkbox } from "~/components/ui/checkbox";
+import { Button } from "~/core/components/ui/button";
+import { Checkbox } from "~/core/components/ui/checkbox";
 import {
   Dialog,
   DialogContent,
@@ -14,23 +14,23 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "~/components/ui/dialog";
-import { Input } from "~/components/ui/input";
+} from "~/core/components/ui/dialog";
+import { Input } from "~/core/components/ui/input";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "~/components/ui/select";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs";
+} from "~/core/components/ui/select";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/core/components/ui/tabs";
 import { workspaceQueryKeys } from "~/core/integrations/tanstack-query/provider";
 import type { ContentLocale } from "~/features/workspace/domain/types";
+import { getAccountLinks } from "~/features/workspace/server/controllers/account.functions";
 import {
   createProfile,
-  getAccountLinks,
   updateProfile,
-} from "~/features/workspace/server/workspace.functions";
+} from "~/features/workspace/server/controllers/profile.functions";
 
 type ProfileDraft = {
   id?: string;

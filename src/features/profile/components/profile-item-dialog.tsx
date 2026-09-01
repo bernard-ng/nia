@@ -4,7 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { ArrowLeft, LibraryBig, Plus } from "lucide-react";
 import { useState } from "react";
 
-import { Button } from "~/components/ui/button";
+import { Button } from "~/core/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -12,14 +12,14 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "~/components/ui/dialog";
+} from "~/core/components/ui/dialog";
 import { workspaceQueryKeys } from "~/core/integrations/tanstack-query/provider";
 import {
   PROFILE_SECTION_CONFIG,
   PROFILE_SECTION_ORDER,
 } from "~/features/profile/model/profile-sections";
 import type { ContentLocale, ProfileItemKind } from "~/features/workspace/domain/types";
-import { reuseProfileItem } from "~/features/workspace/server/workspace.functions";
+import { reuseProfileItem } from "~/features/workspace/server/controllers/profile.functions";
 
 type AvailableItem = {
   enTitle: string;

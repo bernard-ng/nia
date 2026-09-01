@@ -25,8 +25,8 @@ import {
   useState,
 } from "react";
 
-import { Button } from "~/components/ui/button";
-import { Checkbox } from "~/components/ui/checkbox";
+import { Button } from "~/core/components/ui/button";
+import { Checkbox } from "~/core/components/ui/checkbox";
 import {
   Command,
   CommandEmpty,
@@ -35,10 +35,10 @@ import {
   CommandItem,
   CommandList,
   CommandSeparator,
-} from "~/components/ui/command";
-import { Input } from "~/components/ui/input";
-import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/popover";
-import { Separator } from "~/components/ui/separator";
+} from "~/core/components/ui/command";
+import { Input } from "~/core/components/ui/input";
+import { Popover, PopoverContent, PopoverTrigger } from "~/core/components/ui/popover";
+import { Separator } from "~/core/components/ui/separator";
 import { cn } from "~/core/lib/utils";
 import { ApplicationPriorityIcon } from "~/features/applications/components/application-priority-icon";
 import type {

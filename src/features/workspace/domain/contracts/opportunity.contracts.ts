@@ -1,0 +1,48 @@
+import { z } from "zod";
+
+import {
+  contentLocaleSchema,
+  entityIdSchema,
+  opportunityStatusSchema,
+  opportunityTypeSchema,
+  paginationInputSchema,
+} from "./shared.contracts";
+
+export const opportunitySchema = z.object({
+  deadline: z.string(),
+  description: z.string(),
+  id: entityIdSchema,
+  location: z.string(),
+  organization: z.string(),
+  sourceLocale: contentLocaleSchema,
+  status: opportunityStatusSchema,
+  title: z.string(),
+  type: opportunityTypeSchema,
+});
+
+export const createOpportunitySchema = z.object({
+  deadline: z.iso.date(),
+  description: z.string().trim().min(2).max(10_000),
+  location: z.string().trim().min(2).max(120),
+  organization: z.string().trim().min(2).max(120),
+  sourceLocale: contentLocaleSchema,
+  title: z.string().trim().min(2).max(120),
+  type: opportunityTypeSchema,
+});
+
+export const updateOpportunitySchema = createOpportunitySchema.extend({
+  id: entityIdSchema,
+  status: opportunityStatusSchema,
+});
+
+export const updateOpportunityDetailsSchema = updateOpportunitySchema.omit({ status: true });
+
+export const setOpportunityStatusSchema = z.object({
+  id: entityIdSchema,
+  status: opportunityStatusSchema,
+});
+
+export const listOpportunitiesSchema = paginationInputSchema.extend({
+  query: z.string().trim().max(120).default(""),
+  status: opportunityStatusSchema.optional(),
+});

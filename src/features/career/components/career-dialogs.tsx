@@ -4,8 +4,8 @@ import { useServerFn } from "@tanstack/react-start";
 import { ArrowLeft, Pencil, Plus } from "lucide-react";
 import { type ReactNode, useState } from "react";
 
-import { Button } from "~/components/ui/button";
-import { Checkbox } from "~/components/ui/checkbox";
+import { Button } from "~/core/components/ui/button";
+import { Checkbox } from "~/core/components/ui/checkbox";
 import {
   Dialog,
   DialogContent,
@@ -13,10 +13,10 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "~/components/ui/dialog";
-import { Input } from "~/components/ui/input";
-import { Switch } from "~/components/ui/switch";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs";
+} from "~/core/components/ui/dialog";
+import { Input } from "~/core/components/ui/input";
+import { Switch } from "~/core/components/ui/switch";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/core/components/ui/tabs";
 import { workspaceQueryKeys } from "~/core/integrations/tanstack-query/provider";
 import {
   PROFILE_SECTION_CONFIG,
@@ -29,7 +29,7 @@ import {
   type getCareerLibrary,
   updateCareerExperience,
   updateCareerItem,
-} from "~/features/workspace/server/workspace.functions";
+} from "~/features/workspace/server/controllers/career.functions";
 
 type CareerLibraryData = Awaited<ReturnType<typeof getCareerLibrary>>;
 type CareerExperience = CareerLibraryData["experiences"][number];

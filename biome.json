@@ -39,7 +39,7 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["src/**", "e2e/**", "!src/routeTree.gen.ts"]
+    "includes": ["src/**", "tests/**", "e2e/**", "!src/routeTree.gen.ts"]
   },
   "formatter": {
     "enabled": true,
@@ -130,7 +130,7 @@
           }
         }
       },
-      "includes": ["src/**/__tests__/**", "e2e/**"]
+      "includes": ["tests/**", "e2e/**"]
     }
   ],
   "vcs": {

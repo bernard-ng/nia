@@ -1,12 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { z } from "zod";
+import { createFileRoute, lazyRouteComponent } from "@tanstack/react-router";
 
-import { AuthForm } from "~/features/auth/components/auth-form";
+import { authSearchSchema } from "~/features/auth/model/auth-route.contracts";
 
-const searchSchema = z.object({ redirect: z.string().optional() });
+const LoginPage = lazyRouteComponent(() => import("~/features/auth/pages/auth.page"), "LoginPage");
 
 export const Route = createFileRoute("/login")({
-  validateSearch: searchSchema,
+  validateSearch: authSearchSchema,
   head: () => ({ meta: [{ title: "Sign in · Nia" }] }),
-  component: () => <AuthForm mode="login" redirectTo={Route.useSearch().redirect} />,
+  component: LoginPage,
 });

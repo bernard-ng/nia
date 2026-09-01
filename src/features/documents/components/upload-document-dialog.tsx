@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import { Button } from "~/components/ui/button";
+import { Button } from "~/core/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -24,8 +24,8 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "~/components/ui/dialog";
-import { PropertySelector } from "~/components/ui/property-selector";
+} from "~/core/components/ui/dialog";
+import { PropertySelector } from "~/core/components/ui/property-selector";
 import { workspaceQueryKeys } from "~/core/integrations/tanstack-query/provider";
 import { cn } from "~/core/lib/utils";
 import type {
@@ -34,7 +34,7 @@ import type {
   DocumentRendition,
   DocumentSummary,
 } from "~/features/workspace/domain/types";
-import { uploadDocument } from "~/features/workspace/server/workspace.functions";
+import { uploadDocument } from "~/features/workspace/server/controllers/document.functions";
 
 const ACCEPTED_TYPES = [
   "application/pdf",

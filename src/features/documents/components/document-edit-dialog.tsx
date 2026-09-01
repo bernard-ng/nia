@@ -5,7 +5,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { BadgeCheck, FileText, Languages, Pencil, Trash2 } from "lucide-react";
 import { useState } from "react";
 
-import { Button } from "~/components/ui/button";
+import { Button } from "~/core/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -13,11 +13,14 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "~/components/ui/dialog";
-import { PropertySelector } from "~/components/ui/property-selector";
+} from "~/core/components/ui/dialog";
+import { PropertySelector } from "~/core/components/ui/property-selector";
 import { workspaceQueryKeys } from "~/core/integrations/tanstack-query/provider";
 import type { DocumentRendition, DocumentSummary } from "~/features/workspace/domain/types";
-import { deleteDocument, updateDocument } from "~/features/workspace/server/workspace.functions";
+import {
+  deleteDocument,
+  updateDocument,
+} from "~/features/workspace/server/controllers/document.functions";
 
 export function DocumentEditDialog({ document }: { document: DocumentSummary }) {
   const [open, setOpen] = useState(false);

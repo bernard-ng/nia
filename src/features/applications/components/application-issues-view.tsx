@@ -6,9 +6,9 @@ import { useEffect, useRef } from "react";
 import { DndProvider, type DragSourceMonitor, useDrag, useDragLayer, useDrop } from "react-dnd";
 import { HTML5Backend, getEmptyImage } from "react-dnd-html5-backend";
 
-import { Badge } from "~/components/ui/badge";
-import { Button } from "~/components/ui/button";
-import { EmptyState } from "~/components/ui/data-state";
+import { Badge } from "~/core/components/ui/badge";
+import { Button } from "~/core/components/ui/button";
+import { EmptyState } from "~/core/components/ui/data-state";
 import { ApplicationPriorityIcon } from "~/features/applications/components/application-priority-icon";
 import type {
   ApplicationDisplayProperty,
