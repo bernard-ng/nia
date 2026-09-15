@@ -30,6 +30,7 @@ import {
   DialogTrigger,
 } from "~/core/components/ui/dialog";
 import { SidebarTrigger } from "~/core/components/ui/sidebar";
+import { Tabs, TabsList, TabsTrigger } from "~/core/components/ui/tabs";
 import { queryKeys } from "~/core/integrations/tanstack-query-provider";
 import { cn } from "~/core/lib/utils";
 import {
@@ -105,7 +106,7 @@ function ApplicationHeader({
 }) {
   return (
     <>
-      <div className="flex h-10 w-full shrink-0 items-center justify-between border-b px-6 py-1.5">
+      <div className="flex h-14 w-full shrink-0 items-center justify-between border-b px-4">
         <div className="flex min-w-0 items-center gap-2">
           <SidebarTrigger />
           <div className="flex min-w-0 items-center gap-1.5 text-sm">
@@ -130,7 +131,7 @@ function ApplicationHeader({
           <ApplicationEditDialog application={application} profiles={profiles} />
           <Button
             aria-label="Copy application link"
-            className="size-7 text-muted-foreground"
+            className="text-muted-foreground"
             onClick={() => navigator.clipboard.writeText(window.location.href)}
             size="icon"
             variant="ghost"
@@ -139,34 +140,22 @@ function ApplicationHeader({
           </Button>
         </div>
       </div>
-      <div className="flex h-10 w-full shrink-0 items-center justify-between border-b px-6 py-1.5">
-        <div className="flex items-center gap-1">
-          {(
-            [
-              ["overview", "Overview"],
-              ["activity", "Activity"],
-              ["requirements", "Requirements"],
-            ] as const
-          ).map(([value, label]) => (
-            <button
-              className={cn(
-                "inline-flex h-7 items-center rounded-full border px-2.5 text-xs font-medium transition-colors",
-                tab === value
-                  ? "border-border bg-accent text-foreground"
-                  : "border-transparent text-muted-foreground hover:bg-accent/50 hover:text-foreground",
-              )}
-              key={value}
-              onClick={() => onTabChange(value)}
-              type="button"
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+      <div className="flex h-14 w-full shrink-0 items-center justify-between border-b px-4">
+        <Tabs
+          className="gap-0"
+          onValueChange={(value) => onTabChange(value as typeof tab)}
+          value={tab}
+        >
+          <TabsList>
+            <TabsTrigger value="overview">Overview</TabsTrigger>
+            <TabsTrigger value="activity">Activity</TabsTrigger>
+            <TabsTrigger value="requirements">Requirements</TabsTrigger>
+          </TabsList>
+        </Tabs>
         <Button
           aria-label="Toggle application properties"
           onClick={onPanelToggle}
-          size="xs"
+          size="icon"
           variant={panelOpen ? "secondary" : "ghost"}
         >
           <PanelRight className="size-4" />

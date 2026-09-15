@@ -12,6 +12,7 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
@@ -105,7 +106,7 @@ export function ProfileFormDialog({
       <DialogTrigger
         render={
           trigger ?? (
-            <Button size="xs">
+            <Button>
               {profile?.id ? <Pencil /> : <Plus />}
               {profile?.id ? "Edit profile" : "Add profile"}
             </Button>
@@ -292,18 +293,18 @@ export function ProfileFormDialog({
             </form.Field>
             {error && <p className="text-xs text-destructive">{error}</p>}
           </div>
-          <div className="flex shrink-0 justify-end gap-2 border-t bg-background px-6 py-3">
-            <Button onClick={() => setOpen(false)} size="sm" type="button" variant="ghost">
+          <DialogFooter className="m-0 shrink-0 rounded-none px-6 py-4">
+            <Button onClick={() => setOpen(false)} type="button" variant="outline">
               Cancel
             </Button>
             <form.Subscribe selector={(state) => [state.canSubmit, state.isSubmitting] as const}>
               {([canSubmit, submitting]) => (
-                <Button disabled={!canSubmit || submitting} size="sm" type="submit">
+                <Button disabled={!canSubmit || submitting} type="submit">
                   {submitting ? "Saving…" : profile?.id ? "Save changes" : "Create profile"}
                 </Button>
               )}
             </form.Subscribe>
-          </div>
+          </DialogFooter>
         </form>
       </DialogContent>
     </Dialog>

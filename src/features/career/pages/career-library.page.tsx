@@ -38,7 +38,7 @@ export function CareerLibraryPage() {
 
   return (
     <div className="flex h-full w-full flex-col overflow-hidden">
-      <header className="flex shrink-0 items-center justify-end gap-2 border-b px-6 py-2">
+      <header className="flex h-14 shrink-0 items-center justify-end gap-2 border-b px-4">
         <div className="flex shrink-0 items-center gap-2">
           <CareerEntryDialog />
           <CareerExperienceDialog />
@@ -214,9 +214,6 @@ function CareerRow({
 
   return (
     <div className="flex min-h-16 items-center gap-4 px-4 py-3">
-      <div className="flex size-9 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground">
-        <BriefcaseBusiness className="size-4" />
-      </div>
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-medium">{title}</p>
         {subtitle && <p className="truncate text-xs text-muted-foreground">{subtitle}</p>}

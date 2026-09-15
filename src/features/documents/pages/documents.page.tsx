@@ -36,6 +36,7 @@ import {
   SelectValue,
 } from "~/core/components/ui/select";
 import { Switch } from "~/core/components/ui/switch";
+import { Tabs, TabsList, TabsTrigger } from "~/core/components/ui/tabs";
 import { queryKeys } from "~/core/integrations/tanstack-query-provider";
 import { cn } from "~/core/lib/utils";
 import {
@@ -115,26 +116,27 @@ export function DocumentsPage() {
   return (
     <div className="flex h-full w-full overflow-hidden">
       <div className="h-full min-w-0 flex-1 overflow-y-auto">
-        <div className="sticky top-0 z-10 flex items-center justify-between bg-background px-6 pb-2 pt-3">
-          <div className="flex items-center gap-1">
-            {TAB_ITEMS.map((item) => (
-              <button
-                className={cn(
-                  "inline-flex items-center rounded-md border px-2.5 py-1 text-xs font-medium transition-colors",
-                  search.tab === item.value
-                    ? "border-transparent bg-accent text-foreground"
-                    : "border-transparent text-muted-foreground hover:bg-accent/50 hover:text-foreground",
-                )}
-                key={item.value}
-                onClick={() =>
-                  navigate({ search: (previous) => ({ ...previous, tab: item.value }) })
-                }
-                type="button"
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
+        <div className="sticky top-0 z-10 flex h-14 items-center justify-between border-b bg-background px-4">
+          <Tabs
+            className="gap-0"
+            onValueChange={(value) =>
+              navigate({
+                search: (previous) => ({
+                  ...previous,
+                  tab: value as DocumentSearch["tab"],
+                }),
+              })
+            }
+            value={search.tab}
+          >
+            <TabsList>
+              {TAB_ITEMS.map((item) => (
+                <TabsTrigger key={item.value} value={item.value}>
+                  {item.label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
           <div className="flex items-center gap-1">
             <DocumentsFilter documents={documents} search={search} />
             <DocumentsDisplayOptions search={search} />
@@ -238,7 +240,7 @@ function DocumentsFilter({
       }}
       open={open}
     >
-      <PopoverTrigger render={<Button className="relative" size="xs" variant="ghost" />}>
+      <PopoverTrigger render={<Button className="relative" variant="outline" />}>
         <ListFilter className="size-4" />
         <span className="ml-1 hidden sm:inline">Filter</span>
         {count > 0 && (
@@ -393,7 +395,7 @@ function DocumentsDisplayOptions({ search }: { search: DocumentSearch }) {
   return (
     <Popover>
       <PopoverTrigger
-        render={<Button aria-label="Document display options" size="xs" variant="ghost" />}
+        render={<Button aria-label="Document display options" size="icon" variant="ghost" />}
       >
         <SlidersHorizontal className="size-4" />
       </PopoverTrigger>

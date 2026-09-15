@@ -99,7 +99,7 @@ export function CareerExperienceDialog({ experience }: { experience?: CareerExpe
           <Pencil />
         </DialogTrigger>
       ) : (
-        <DialogTrigger render={<Button size="sm" />}>
+        <DialogTrigger render={<Button />}>
           <Plus />
           Add experience
         </DialogTrigger>
@@ -305,7 +305,7 @@ export function CareerEntryDialog({ item }: { item?: CareerItem }) {
           <Pencil />
         </DialogTrigger>
       ) : (
-        <DialogTrigger render={<Button size="sm" variant="outline" />}>
+        <DialogTrigger render={<Button variant="outline" />}>
           <Plus />
           Add career entry
         </DialogTrigger>

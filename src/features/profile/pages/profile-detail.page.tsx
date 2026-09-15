@@ -108,7 +108,7 @@ export function ProfileDetailPage() {
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <header className="flex h-10 shrink-0 items-center justify-between border-b px-6">
+      <header className="flex h-14 shrink-0 items-center justify-between border-b px-4">
         <div className="flex min-w-0 items-center gap-2">
           <SidebarTrigger />
           <Link className="text-sm text-muted-foreground" to="/profile">
@@ -134,7 +134,8 @@ export function ProfileDetailPage() {
             }}
           />
           <Button
-            className="size-7 text-muted-foreground hover:text-destructive"
+            aria-label="Delete profile"
+            className="text-muted-foreground hover:text-destructive"
             onClick={destroy}
             size="icon"
             variant="ghost"
@@ -338,7 +339,7 @@ function ResumeExportDialog({
       }}
       open={open}
     >
-      <DialogTrigger render={<Button disabled={pending} size="xs" variant="ghost" />}>
+      <DialogTrigger render={<Button disabled={pending} variant="outline" />}>
         <Download />
         {pending ? "Rendering…" : "Resume PDF"}
       </DialogTrigger>

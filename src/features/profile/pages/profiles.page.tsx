@@ -15,8 +15,8 @@ import { useMemo } from "react";
 import { CapacityRing } from "~/core/components/ui/capacity-ring";
 import { EmptyState } from "~/core/components/ui/data-state";
 import { Input } from "~/core/components/ui/input";
+import { Tabs, TabsList, TabsTrigger } from "~/core/components/ui/tabs";
 import { queryKeys } from "~/core/integrations/tanstack-query-provider";
-import { cn } from "~/core/lib/utils";
 import { getProfiles } from "~/features/profile/profile.functions";
 
 const routeApi = getRouteApi("/profile");
@@ -55,33 +55,30 @@ export function ProfilesPage() {
 
   return (
     <div className="flex h-full w-full flex-col overflow-hidden">
-      <div className="flex h-10 w-full shrink-0 items-center justify-between border-b px-6 py-1.5">
-        <div className="flex items-center gap-1">
-          {tabs.map((item) => (
-            <button
-              className={cn(
-                "inline-flex h-7 items-center rounded-full border px-2.5 text-xs font-medium transition-colors",
-                search.tab === item.value
-                  ? "border-border bg-accent text-foreground"
-                  : "border-transparent text-muted-foreground hover:bg-accent/50 hover:text-foreground",
-              )}
-              key={item.value}
-              onClick={() =>
-                navigate({
-                  replace: true,
-                  search: (previous) => ({ ...previous, tab: item.value }),
-                })
-              }
-              type="button"
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
-        <label className="flex h-7 w-56 items-center gap-2 rounded-md border bg-background px-2 text-muted-foreground">
-          <Search className="size-3.5" />
+      <div className="flex h-14 w-full shrink-0 items-center justify-between gap-4 border-b px-4">
+        <Tabs
+          className="gap-0"
+          onValueChange={(value) =>
+            navigate({
+              replace: true,
+              search: (previous) => ({ ...previous, tab: value as (typeof tabs)[number]["value"] }),
+            })
+          }
+          value={search.tab}
+        >
+          <TabsList>
+            {tabs.map((item) => (
+              <TabsTrigger key={item.value} value={item.value}>
+                {item.label}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
+        <div className="relative w-64">
+          <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
-            className="h-auto border-0 bg-transparent p-0 text-xs shadow-none focus-visible:ring-0"
+            aria-label="Search profiles"
+            className="pl-8"
             onChange={(event) =>
               navigate({
                 replace: true,
@@ -91,7 +88,7 @@ export function ProfilesPage() {
             placeholder="Search profiles"
             value={search.q}
           />
-        </label>
+        </div>
       </div>
       <div className="flex h-8 shrink-0 items-center gap-3 border-b px-6 text-[11px] text-muted-foreground">
         <span className="min-w-0 flex-1">Name</span>
