@@ -599,11 +599,11 @@ export function ApplicationsFilterTrigger(props: ApplicationFilterControlProps) 
       }}
       open={open}
     >
-      <PopoverTrigger asChild>
-        <Button className={cn("h-7", props.filters.length > 0 && "w-fit !px-2")} variant="outline">
-          <FilterIcon className="size-4" />
-          {props.filters.length === 0 && <span>Filter</span>}
-        </Button>
+      <PopoverTrigger
+        render={<Button className={cn(props.filters.length > 0 && "w-fit")} variant="outline" />}
+      >
+        <FilterIcon className="size-4" />
+        {props.filters.length === 0 && <span>Filter</span>}
       </PopoverTrigger>
       <PopoverContent
         align="start"
@@ -707,13 +707,15 @@ function ActiveFilter({
       </span>
       <Separator orientation="vertical" />
       <Popover>
-        <PopoverTrigger asChild>
-          <Button
-            className="m-0 h-full w-fit whitespace-nowrap rounded-none p-0 px-2 text-xs text-muted-foreground"
-            variant="ghost"
-          >
-            {filter.operator}
-          </Button>
+        <PopoverTrigger
+          render={
+            <Button
+              className="m-0 h-full w-fit whitespace-nowrap rounded-none p-0 px-2 text-xs text-muted-foreground"
+              variant="ghost"
+            />
+          }
+        >
+          {filter.operator}
         </PopoverTrigger>
         <PopoverContent align="start" className="w-fit p-0">
           <Command loop>
@@ -742,13 +744,15 @@ function ActiveFilter({
       </Popover>
       <Separator orientation="vertical" />
       <Popover>
-        <PopoverTrigger asChild>
-          <Button
-            className="m-0 h-full w-fit max-w-48 whitespace-nowrap rounded-none p-0 px-2 text-xs"
-            variant="ghost"
-          >
-            <FilterValueDisplay column={column} filter={filter} />
-          </Button>
+        <PopoverTrigger
+          render={
+            <Button
+              className="m-0 h-full w-fit max-w-48 whitespace-nowrap rounded-none p-0 px-2 text-xs"
+              variant="ghost"
+            />
+          }
+        >
+          <FilterValueDisplay column={column} filter={filter} />
         </PopoverTrigger>
         <PopoverContent align="start" className="w-fit p-0" side="bottom">
           <ValueEditor actions={actions} column={column} filter={filter} />

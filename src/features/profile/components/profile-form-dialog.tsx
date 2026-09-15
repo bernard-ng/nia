@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { Pencil, Plus } from "lucide-react";
-import { type ReactNode, useState } from "react";
+import { type ReactElement, useState } from "react";
 
 import type { ContentLocale } from "~/core/api/contracts";
 import { Button } from "~/core/components/ui/button";
@@ -41,7 +41,7 @@ export function ProfileFormDialog({
   trigger,
 }: {
   profile?: ProfileDraft;
-  trigger?: ReactNode;
+  trigger?: ReactElement;
 }) {
   const [open, setOpen] = useState(false);
   const [error, setError] = useState("");
@@ -102,14 +102,16 @@ export function ProfileFormDialog({
       }}
       open={open}
     >
-      <DialogTrigger asChild>
-        {trigger ?? (
-          <Button size="xs">
-            {profile?.id ? <Pencil /> : <Plus />}
-            {profile?.id ? "Edit profile" : "Add profile"}
-          </Button>
-        )}
-      </DialogTrigger>
+      <DialogTrigger
+        render={
+          trigger ?? (
+            <Button size="xs">
+              {profile?.id ? <Pencil /> : <Plus />}
+              {profile?.id ? "Edit profile" : "Add profile"}
+            </Button>
+          )
+        }
+      />
       <DialogContent className="flex max-h-[calc(100vh-2rem)] w-full flex-col gap-0 overflow-hidden p-0 shadow-xl sm:max-w-[750px]">
         <DialogHeader className="shrink-0 border-b px-6 py-4 text-left">
           <DialogTitle>{profile?.id ? "Edit profile" : "Add profile"}</DialogTitle>

@@ -599,7 +599,7 @@ function Choice({
   value: string;
 }) {
   return (
-    <Select onValueChange={onChange} value={value}>
+    <Select onValueChange={(nextValue) => nextValue && onChange(nextValue)} value={value}>
       <SelectTrigger>
         <SelectValue />
       </SelectTrigger>

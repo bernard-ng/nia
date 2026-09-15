@@ -1,14 +1,22 @@
 import { getRouteApi } from "@tanstack/react-router";
 
-import { AuthForm } from "~/features/auth/components/auth-form";
+import {
+  ForgotPasswordForm,
+  LoginForm,
+  ResetPasswordForm,
+} from "~/features/auth/components/auth-form";
 
 const loginRouteApi = getRouteApi("/login");
-const signupRouteApi = getRouteApi("/signup");
+const resetPasswordRouteApi = getRouteApi("/reset-password");
 
 export function LoginPage() {
-  return <AuthForm mode="login" redirectTo={loginRouteApi.useSearch().redirect} />;
+  return <LoginForm redirectTo={loginRouteApi.useSearch().redirect} />;
 }
 
-export function SignupPage() {
-  return <AuthForm mode="signup" redirectTo={signupRouteApi.useSearch().redirect} />;
+export function ForgotPasswordPage() {
+  return <ForgotPasswordForm />;
+}
+
+export function ResetPasswordPage() {
+  return <ResetPasswordForm token={resetPasswordRouteApi.useSearch().token} />;
 }

@@ -26,11 +26,11 @@ export function ThemeToggle() {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button className="h-8 w-8 shrink-0" size="icon" variant="ghost">
-          <CurrentIcon className="h-4 w-4" />
-          <span className="sr-only">Toggle theme</span>
-        </Button>
+      <DropdownMenuTrigger
+        render={<Button className="h-8 w-8 shrink-0" size="icon" variant="ghost" />}
+      >
+        <CurrentIcon className="h-4 w-4" />
+        <span className="sr-only">Toggle theme</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-40">
         <DropdownMenuSub>

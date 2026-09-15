@@ -1,8 +1,18 @@
 import { Await, Link, getRouteApi } from "@tanstack/react-router";
-import { ArrowRight, Calendar, Check, CircleDashed, Clock3 } from "lucide-react";
+import {
+  ArrowRight,
+  BriefcaseBusiness,
+  Calendar,
+  CalendarClock,
+  Check,
+  CircleAlert,
+  CircleDashed,
+  Clock3,
+} from "lucide-react";
 import { Suspense } from "react";
 
 import { CapacityRing } from "~/core/components/ui/capacity-ring";
+import { MetricCard } from "~/core/components/ui/metric-card";
 import { ApplicationPriorityIcon } from "~/features/applications/components/application-priority-icon";
 import { AddOpportunityDialog } from "~/features/opportunities/components/add-opportunity-dialog";
 
@@ -24,14 +34,38 @@ export function DashboardPage() {
   const displayName = dashboard.user.name.trim().split(/\s+/)[0] || "there";
   const today = new Intl.DateTimeFormat("en", { dateStyle: "full" }).format(new Date());
   const metrics = [
-    ["Active applications", dashboard.metrics.active, "Across your pipeline", "#5e6ad2"],
-    ["Needs action", dashboard.metrics.needsAction, "Missing application items", "#f2c94c"],
-    ["Waiting", dashboard.metrics.waiting, "Submitted or in review", "#26b5ce"],
-    ["Upcoming deadlines", dashboard.metrics.upcoming, "Within 14 days", "#e5484d"],
+    {
+      detail: "Across your pipeline",
+      icon: BriefcaseBusiness,
+      label: "Active applications",
+      tone: "neutral",
+      value: dashboard.metrics.active,
+    },
+    {
+      detail: "Missing application items",
+      icon: CircleAlert,
+      label: "Needs action",
+      tone: "warning",
+      value: dashboard.metrics.needsAction,
+    },
+    {
+      detail: "Submitted or in review",
+      icon: Clock3,
+      label: "Waiting",
+      tone: "healthy",
+      value: dashboard.metrics.waiting,
+    },
+    {
+      detail: "Within 14 days",
+      icon: CalendarClock,
+      label: "Upcoming deadlines",
+      tone: "danger",
+      value: dashboard.metrics.upcoming,
+    },
   ] as const;
 
   return (
-    <div className="mx-auto flex min-h-full w-full max-w-6xl flex-col px-8 py-10">
+    <div className="flex min-h-full w-full flex-col p-6 lg:p-8">
       <header className="flex items-start justify-between gap-6">
         <div>
           <p className="text-xs text-muted-foreground">{today}</p>
@@ -44,19 +78,12 @@ export function DashboardPage() {
         </div>
         <AddOpportunityDialog />
       </header>
-      <div className="mt-9 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {metrics.map(([label, value, detail, color]) => (
-          <div className="rounded-lg bg-muted/20 px-4 py-3" key={label}>
-            <div className="flex items-center gap-2 text-xs text-muted-foreground">
-              <span className="size-2 rounded-full" style={{ backgroundColor: color }} />
-              {label}
-            </div>
-            <div className="mt-2 text-2xl font-semibold tracking-tight">{value}</div>
-            <p className="mt-0.5 text-xs text-muted-foreground">{detail}</p>
-          </div>
+      <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {metrics.map((metric) => (
+          <MetricCard key={metric.label} {...metric} />
         ))}
       </div>
-      <main className="mt-12 min-w-0 space-y-12">
+      <main className="mt-10 min-w-0 space-y-10">
         <section>
           <SectionHeader
             detail="Applications due within the next 14 days"

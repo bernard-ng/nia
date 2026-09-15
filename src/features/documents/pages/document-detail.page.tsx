@@ -80,18 +80,33 @@ function DocumentFilePreview({ document }: { document: DocumentSummary }) {
           <LockKeyhole className="size-3" />
           Private
         </span>
-        <Button asChild className="h-7 gap-1.5 px-2 text-xs" size="xs" variant="ghost">
-          <a href={fileUrl} rel="noreferrer" target="_blank">
-            <ExternalLink className="size-3.5" />
-            Open
-          </a>
-        </Button>
-        <Button asChild className="h-7 gap-1.5 px-2 text-xs" size="xs" variant="ghost">
-          <a href={`${fileUrl}&download=1`}>
-            <Download className="size-3.5" />
-            Download
-          </a>
-        </Button>
+        <Button
+          className="h-7 gap-1.5 px-2 text-xs"
+          render={
+            <a
+              aria-label={`Open ${document.fileName}`}
+              href={fileUrl}
+              rel="noreferrer"
+              target="_blank"
+            >
+              <ExternalLink className="size-3.5" />
+              Open
+            </a>
+          }
+          size="xs"
+          variant="ghost"
+        />
+        <Button
+          className="h-7 gap-1.5 px-2 text-xs"
+          render={
+            <a aria-label={`Download ${document.fileName}`} href={`${fileUrl}&download=1`}>
+              <Download className="size-3.5" />
+              Download
+            </a>
+          }
+          size="xs"
+          variant="ghost"
+        />
       </div>
       <PersistedDocumentPreview
         contentType={document.contentType}

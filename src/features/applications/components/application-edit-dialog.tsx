@@ -113,11 +113,9 @@ export function ApplicationEditDialog({
 
   return (
     <Dialog onOpenChange={setOpen} open={open}>
-      <DialogTrigger asChild>
-        <Button size="xs" variant="ghost">
-          <Pencil />
-          Edit
-        </Button>
+      <DialogTrigger render={<Button size="xs" variant="ghost" />}>
+        <Pencil />
+        Edit
       </DialogTrigger>
       <DialogContent className="top-[30%] gap-0 p-0 sm:max-w-[750px]">
         <DialogHeader>

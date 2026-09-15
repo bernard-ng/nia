@@ -151,16 +151,17 @@ export function UploadDocumentDialog({ iconOnly = false }: { iconOnly?: boolean 
       }}
       open={open}
     >
-      <DialogTrigger asChild>
-        <Button
-          aria-label={iconOnly ? "Upload documents" : undefined}
-          className={iconOnly ? "px-2" : undefined}
-          size="xs"
-          variant={iconOnly ? "ghost" : "default"}
-        >
-          <Plus />
-          {!iconOnly && "Upload documents"}
-        </Button>
+      <DialogTrigger
+        render={
+          <Button
+            aria-label={iconOnly ? "Upload documents" : undefined}
+            size={iconOnly ? "icon" : "default"}
+            variant={iconOnly ? "ghost" : "default"}
+          />
+        }
+      >
+        <Plus />
+        {!iconOnly && "Upload documents"}
       </DialogTrigger>
       <DialogContent
         className={cn(
@@ -290,16 +291,21 @@ export function UploadDocumentDialog({ iconOnly = false }: { iconOnly?: boolean 
                         </span>
                         {previewUrl && (
                           <Button
-                            asChild
                             className="h-7 gap-1.5 px-2 text-xs"
+                            render={
+                              <a
+                                aria-label={`Open ${previewFile.name}`}
+                                href={previewUrl}
+                                rel="noreferrer"
+                                target="_blank"
+                              >
+                                <ExternalLink className="size-3.5" />
+                                Open
+                              </a>
+                            }
                             size="xs"
                             variant="ghost"
-                          >
-                            <a href={previewUrl} rel="noreferrer" target="_blank">
-                              <ExternalLink className="size-3.5" />
-                              Open
-                            </a>
-                          </Button>
+                          />
                         )}
                         <Button
                           aria-label="Close preview"

@@ -90,18 +90,20 @@ export function CareerExperienceDialog({ experience }: { experience?: CareerExpe
       }}
       open={open}
     >
-      <DialogTrigger asChild>
-        {experience ? (
-          <Button aria-label="Edit experience" className="size-8" size="icon" variant="ghost">
-            <Pencil />
-          </Button>
-        ) : (
-          <Button size="sm">
-            <Plus />
-            Add experience
-          </Button>
-        )}
-      </DialogTrigger>
+      {experience ? (
+        <DialogTrigger
+          render={
+            <Button aria-label="Edit experience" className="size-8" size="icon" variant="ghost" />
+          }
+        >
+          <Pencil />
+        </DialogTrigger>
+      ) : (
+        <DialogTrigger render={<Button size="sm" />}>
+          <Plus />
+          Add experience
+        </DialogTrigger>
+      )}
       <DialogContent className="flex max-h-[calc(100vh-2rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-[750px]">
         <DialogHeader className="shrink-0 border-b px-6 py-4 text-left">
           <DialogTitle>{experience ? "Edit experience" : "Add experience"}</DialogTitle>
@@ -294,18 +296,20 @@ export function CareerEntryDialog({ item }: { item?: CareerItem }) {
       }}
       open={open}
     >
-      <DialogTrigger asChild>
-        {item ? (
-          <Button aria-label="Edit career entry" className="size-8" size="icon" variant="ghost">
-            <Pencil />
-          </Button>
-        ) : (
-          <Button size="sm" variant="outline">
-            <Plus />
-            Add career entry
-          </Button>
-        )}
-      </DialogTrigger>
+      {item ? (
+        <DialogTrigger
+          render={
+            <Button aria-label="Edit career entry" className="size-8" size="icon" variant="ghost" />
+          }
+        >
+          <Pencil />
+        </DialogTrigger>
+      ) : (
+        <DialogTrigger render={<Button size="sm" variant="outline" />}>
+          <Plus />
+          Add career entry
+        </DialogTrigger>
+      )}
       <DialogContent className="flex max-h-[calc(100vh-2rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-[700px]">
         <DialogHeader className="shrink-0 border-b px-6 py-4 text-left">
           <div className="flex items-center gap-2">

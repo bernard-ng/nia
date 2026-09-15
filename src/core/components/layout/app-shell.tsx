@@ -3,7 +3,7 @@ import { Bell, Search, X } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { AppSidebar } from "~/core/components/layout/sidebar/app-sidebar";
-import { ThemeApplier } from "~/core/components/layout/sidebar/theme-toggle";
+import { ThemeApplier, ThemeToggle } from "~/core/components/layout/sidebar/theme-toggle";
 import { Button } from "~/core/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "~/core/components/ui/popover";
 import { SidebarProvider, SidebarTrigger } from "~/core/components/ui/sidebar";
@@ -57,10 +57,10 @@ export function AppShell({ children }: { children: ReactNode }) {
     <SidebarProvider>
       <ThemeApplier />
       <AppSidebar />
-      <div className="h-svh overflow-hidden lg:p-2 w-full">
-        <div className="lg:border lg:rounded-md overflow-hidden flex flex-col items-center justify-start bg-container h-full w-full">
+      <div className="flex h-svh min-w-0 flex-1 flex-col overflow-hidden bg-background">
+        <div className="flex h-full w-full flex-col overflow-hidden bg-container">
           {!hasRouteHeader && (
-            <header className="w-full flex justify-between items-center border-b py-1.5 px-6 h-10 shrink-0">
+            <header className="flex h-14 w-full shrink-0 items-center justify-between gap-2 border-b px-4">
               <div className="flex items-center gap-2">
                 <SidebarTrigger />
                 <span className="text-sm font-medium">{current?.title ?? "Nia"}</span>
@@ -73,7 +73,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 ) : isProfilesIndex ? (
                   <ProfileFormDialog
                     trigger={
-                      <Button size="xs">
+                      <Button size="icon">
                         <span className="text-base leading-none">+</span>
                         <span className="sr-only">Add profile</span>
                       </Button>
@@ -111,7 +111,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                     onClick={() => {
                       if (isApplicationsIndex) setApplicationSearchOpen(true);
                     }}
-                    size="xs"
+                    size="icon"
                     variant="ghost"
                   >
                     <Search />
@@ -119,20 +119,22 @@ export function AppShell({ children }: { children: ReactNode }) {
                 )}
                 {!isOpportunitiesIndex && !isDocumentsIndex && !isProfilesIndex && (
                   <Popover>
-                    <PopoverTrigger asChild>
-                      <Button
-                        aria-label="Notifications"
-                        className="relative"
-                        size="xs"
-                        variant="ghost"
-                      >
-                        <Bell />
-                        {applications.some((application) =>
-                          ["preparing", "submitted", "under_review"].includes(application.status),
-                        ) && (
-                          <span className="absolute right-1 top-1 size-1.5 rounded-full bg-orange-500" />
-                        )}
-                      </Button>
+                    <PopoverTrigger
+                      render={
+                        <Button
+                          aria-label="Notifications"
+                          className="relative"
+                          size="icon"
+                          variant="ghost"
+                        />
+                      }
+                    >
+                      <Bell />
+                      {applications.some((application) =>
+                        ["preparing", "submitted", "under_review"].includes(application.status),
+                      ) && (
+                        <span className="absolute right-1 top-1 size-1.5 rounded-full bg-orange-500" />
+                      )}
                     </PopoverTrigger>
                     <PopoverContent align="end" className="w-80 p-0">
                       <div className="border-b px-3 py-2.5">
@@ -179,10 +181,11 @@ export function AppShell({ children }: { children: ReactNode }) {
                     </PopoverContent>
                   </Popover>
                 )}
+                <ThemeToggle />
               </div>
             </header>
           )}
-          <div className="overflow-auto w-full flex-1 min-h-0">{children}</div>
+          <div className="@container/main min-h-0 w-full flex-1 overflow-auto">{children}</div>
         </div>
       </div>
     </SidebarProvider>

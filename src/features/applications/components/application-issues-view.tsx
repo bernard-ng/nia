@@ -63,7 +63,7 @@ export function ApplicationsIssuesView({
       {view === "board" ? (
         <div className="flex h-full flex-col">
           <div className="min-h-0 flex-1 overflow-x-auto">
-            <div className="flex h-full min-w-max gap-3 px-2 py-2">
+            <div className="grid h-full min-w-full grid-flow-col auto-cols-[minmax(20rem,1fr)] gap-4 p-4">
               {groups.map((group) => (
                 <ApplicationGroupView
                   displayProperties={displayProperties}
@@ -158,7 +158,7 @@ function ApplicationGroupView({
     <div
       className={
         view === "board"
-          ? "bg-container overflow-hidden rounded-md h-full flex-shrink-0 w-[348px] flex flex-col"
+          ? "flex h-full min-w-80 flex-col overflow-hidden rounded-lg bg-container ring-1 ring-foreground/10"
           : "bg-container"
       }
     >
@@ -176,7 +176,6 @@ function ApplicationGroupView({
           </div>
           <Button
             aria-label={`Add ${group.name} application`}
-            className="size-6"
             onClick={onCreate}
             size="icon"
             variant="ghost"

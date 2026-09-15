@@ -238,16 +238,14 @@ function DocumentsFilter({
       }}
       open={open}
     >
-      <PopoverTrigger asChild>
-        <Button className="relative" size="xs" variant="ghost">
-          <ListFilter className="size-4" />
-          <span className="ml-1 hidden sm:inline">Filter</span>
-          {count > 0 && (
-            <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-primary text-[10px] text-primary-foreground">
-              {count}
-            </span>
-          )}
-        </Button>
+      <PopoverTrigger render={<Button className="relative" size="xs" variant="ghost" />}>
+        <ListFilter className="size-4" />
+        <span className="ml-1 hidden sm:inline">Filter</span>
+        {count > 0 && (
+          <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-primary text-[10px] text-primary-foreground">
+            {count}
+          </span>
+        )}
       </PopoverTrigger>
       <PopoverContent align="start" className="w-64 p-0">
         {active === null ? (
@@ -394,10 +392,10 @@ function DocumentsDisplayOptions({ search }: { search: DocumentSearch }) {
   } = useDocumentStore();
   return (
     <Popover>
-      <PopoverTrigger asChild>
-        <Button aria-label="Document display options" size="xs" variant="ghost">
-          <SlidersHorizontal className="size-4" />
-        </Button>
+      <PopoverTrigger
+        render={<Button aria-label="Document display options" size="xs" variant="ghost" />}
+      >
+        <SlidersHorizontal className="size-4" />
       </PopoverTrigger>
       <PopoverContent align="end" className="flex w-[380px] flex-col gap-3 p-3">
         <OptionRow label="Grouping">

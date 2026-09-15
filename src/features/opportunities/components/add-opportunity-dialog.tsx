@@ -124,16 +124,17 @@ export function AddOpportunityDialog({
       }}
       open={open}
     >
-      <DialogTrigger asChild>
-        <Button
-          aria-label={iconOnly ? "Add opportunity" : undefined}
-          className={iconOnly ? "px-2" : undefined}
-          size="xs"
-          variant={opportunity || iconOnly ? "ghost" : "default"}
-        >
-          {!opportunity && <Plus />}
-          {opportunity ? "Edit" : !iconOnly && "Add opportunity"}
-        </Button>
+      <DialogTrigger
+        render={
+          <Button
+            aria-label={iconOnly ? "Add opportunity" : undefined}
+            size={iconOnly ? "icon" : "default"}
+            variant={opportunity || iconOnly ? "ghost" : "default"}
+          />
+        }
+      >
+        {!opportunity && <Plus />}
+        {opportunity ? "Edit" : !iconOnly && "Add opportunity"}
       </DialogTrigger>
       <DialogContent className="top-[30%] w-full gap-0 p-0 shadow-xl sm:max-w-[750px]">
         <DialogHeader>
@@ -278,11 +279,19 @@ function OptionChip({
   const [open, setOpen] = useState(false);
   return (
     <Popover onOpenChange={setOpen} open={open}>
-      <PopoverTrigger asChild>
-        <Button aria-expanded={open} role="combobox" size="xs" type="button" variant="secondary">
-          {icon}
-          {label}
-        </Button>
+      <PopoverTrigger
+        render={
+          <Button
+            aria-expanded={open}
+            role="combobox"
+            size="xs"
+            type="button"
+            variant="secondary"
+          />
+        }
+      >
+        {icon}
+        {label}
       </PopoverTrigger>
       <PopoverContent align="start" className="w-52 p-0">
         <Command>
@@ -334,11 +343,11 @@ function TextChip({
       }}
       open={open}
     >
-      <PopoverTrigger asChild>
-        <Button className="max-w-52" size="xs" type="button" variant="secondary">
-          {icon}
-          <span className="truncate">{label}</span>
-        </Button>
+      <PopoverTrigger
+        render={<Button className="max-w-52" size="xs" type="button" variant="secondary" />}
+      >
+        {icon}
+        <span className="truncate">{label}</span>
       </PopoverTrigger>
       <PopoverContent align="start" className="w-64 p-2">
         <form
@@ -376,14 +385,12 @@ function DateChip({ value, onChange }: { value: string; onChange: (value: string
       }}
       open={open}
     >
-      <PopoverTrigger asChild>
-        <Button size="xs" type="button" variant="secondary">
-          <CalendarDays className="size-4 text-muted-foreground" />
-          {new Date(`${value}T12:00:00`).toLocaleDateString("en", {
-            day: "numeric",
-            month: "short",
-          })}
-        </Button>
+      <PopoverTrigger render={<Button size="xs" type="button" variant="secondary" />}>
+        <CalendarDays className="size-4 text-muted-foreground" />
+        {new Date(`${value}T12:00:00`).toLocaleDateString("en", {
+          day: "numeric",
+          month: "short",
+        })}
       </PopoverTrigger>
       <PopoverContent align="start" className="w-56 p-2">
         <form

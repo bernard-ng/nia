@@ -45,27 +45,26 @@ export function PropertySelector<T extends string>({
 
   return (
     <Popover onOpenChange={setOpen} open={open}>
-      <PopoverTrigger asChild>
-        <Button
-          aria-expanded={open}
-          className={cn("h-9 w-full min-w-0 justify-start gap-2 px-3 font-normal", className)}
-          disabled={disabled}
-          role="combobox"
-          size="sm"
-          type="button"
-          variant="secondary"
+      <PopoverTrigger
+        render={
+          <Button
+            aria-expanded={open}
+            className={cn("h-9 w-full min-w-0 justify-start gap-2 px-3 font-normal", className)}
+            disabled={disabled}
+            role="combobox"
+            size="sm"
+            type="button"
+            variant="secondary"
+          />
+        }
+      >
+        {selected?.icon}
+        <span
+          className={cn("min-w-0 flex-1 truncate text-left", !selected && "text-muted-foreground")}
         >
-          {selected?.icon}
-          <span
-            className={cn(
-              "min-w-0 flex-1 truncate text-left",
-              !selected && "text-muted-foreground",
-            )}
-          >
-            {selected?.label ?? placeholder}
-          </span>
-          <ChevronsUpDown className="ml-auto size-3.5 shrink-0 text-muted-foreground" />
-        </Button>
+          {selected?.label ?? placeholder}
+        </span>
+        <ChevronsUpDown className="ml-auto size-3.5 shrink-0 text-muted-foreground" />
       </PopoverTrigger>
       <PopoverContent align="start" className="min-w-[var(--radix-popper-anchor-width)] p-0">
         <Command>

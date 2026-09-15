@@ -72,10 +72,13 @@ seeded records into the account and does not delete data created through the int
 
 ## MCP server
 
-Nia exposes an authenticated Streamable HTTP MCP endpoint at `http://localhost:3000/mcp`. The
-server can read profiles, opportunities, and applications, and can create opportunities and
-applications, update application status, and mark requirements complete. Documents and document
-metadata are entirely outside the MCP server's scope.
+Nia exposes an authenticated Streamable HTTP MCP endpoint at `http://localhost:3000/mcp`. Its
+tools cover dashboard summaries, account contact and links, reusable career facts, profiles,
+opportunities, applications, and requirements. Documents and document metadata are entirely
+outside the MCP server's scope. The app and MCP tools share one actor-aware internal API so domain
+logic and persistence are implemented only once. See the
+[MCP integration architecture and reusable guide](docs/mcp-integration-guide.md) for the complete
+design, security decisions, and an implementation checklist for other applications.
 
 After applying migrations and starting Nia:
 

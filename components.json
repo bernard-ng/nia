@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema.json",
-  "style": "new-york",
+  "style": "base-nova",
   "rsc": false,
   "tsx": true,
   "tailwind": {
@@ -11,10 +11,13 @@
     "prefix": ""
   },
   "iconLibrary": "lucide",
+  "menuAccent": "subtle",
+  "menuColor": "default",
+  "rtl": false,
   "aliases": {
-    "components": "~/components",
+    "components": "~/core/components",
     "utils": "~/core/lib/utils",
-    "ui": "~/components/ui",
+    "ui": "~/core/components/ui",
     "lib": "~/core/lib",
     "hooks": "~/core/hooks"
   },

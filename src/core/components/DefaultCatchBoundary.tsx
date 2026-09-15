@@ -25,8 +25,8 @@ export function DefaultCatchBoundary({ error }: ErrorComponentProps) {
           Try again
         </Button>
         {isRoot ? (
-          <Button asChild size="sm" variant="outline">
-            <Link to="/">Overview</Link>
+          <Button render={<Link to="/" />} size="sm" variant="outline">
+            Overview
           </Button>
         ) : (
           <Button onClick={() => window.history.back()} size="sm" variant="outline">

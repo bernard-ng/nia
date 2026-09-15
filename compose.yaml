@@ -54,40 +54,15 @@ services:
         condition: service_healthy
     restart: "no"
 
-  migrate:
-    build:
-      context: .
-      target: build
-    environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER:-nia}:${POSTGRES_PASSWORD:-nia}@postgres:5432/${POSTGRES_DB:-nia}
-    command: ["sh", "-c", "bun run db:migrate"]
-    depends_on:
-      postgres:
-        condition: service_healthy
-    restart: "no"
-
-  app:
-    build:
-      context: .
+  mailpit:
+    image: axllent/mailpit:latest
     restart: unless-stopped
     environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER:-nia}:${POSTGRES_PASSWORD:-nia}@postgres:5432/${POSTGRES_DB:-nia}
-      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:3000}
-      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-local-development-only-change-me}
-      S3_ENDPOINT: http://minio:9000
-      S3_REGION: ${S3_REGION:-us-east-1}
-      S3_BUCKET: ${S3_BUCKET:-application-workspace}
-      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-nia-minio}
-      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-nia-minio-local-secret}
-      HOST: 0.0.0.0
-      PORT: 3000
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
     ports:
-      - "${APP_PORT:-3000}:3000"
-    depends_on:
-      migrate:
-        condition: service_completed_successfully
-      minio-init:
-        condition: service_completed_successfully
+      - "${MAILPIT_SMTP_PORT:-1025}:1025"
+      - "${MAILPIT_WEB_PORT:-8025}:8025"
 
   adminer:
     image: adminer:latest

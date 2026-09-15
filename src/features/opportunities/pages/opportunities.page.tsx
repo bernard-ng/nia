@@ -248,15 +248,22 @@ function OpportunitiesFilter({
       }}
       open={open}
     >
-      <PopoverTrigger asChild>
-        <Button aria-label="Filter opportunities" className="relative" size="xs" variant="ghost">
-          <ListFilter className="size-4" />
-          {count > 0 && (
-            <span className="absolute -right-1 -top-1 inline-flex size-4 items-center justify-center rounded-full bg-primary text-[9px] text-primary-foreground">
-              {count}
-            </span>
-          )}
-        </Button>
+      <PopoverTrigger
+        render={
+          <Button
+            aria-label="Filter opportunities"
+            className="relative"
+            size="xs"
+            variant="ghost"
+          />
+        }
+      >
+        <ListFilter className="size-4" />
+        {count > 0 && (
+          <span className="absolute -right-1 -top-1 inline-flex size-4 items-center justify-center rounded-full bg-primary text-[9px] text-primary-foreground">
+            {count}
+          </span>
+        )}
       </PopoverTrigger>
       <PopoverContent align="end" className="w-60 p-0">
         <Command>
@@ -322,10 +329,10 @@ function OpportunitiesDisplayOptions() {
     useOpportunityStore();
   return (
     <Popover>
-      <PopoverTrigger asChild>
-        <Button aria-label="Opportunity display options" size="xs" variant="ghost">
-          <SlidersHorizontal className="size-4" />
-        </Button>
+      <PopoverTrigger
+        render={<Button aria-label="Opportunity display options" size="xs" variant="ghost" />}
+      >
+        <SlidersHorizontal className="size-4" />
       </PopoverTrigger>
       <PopoverContent align="end" className="flex w-80 flex-col gap-3 p-3">
         <div className="flex items-center justify-between">

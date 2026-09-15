@@ -5,6 +5,7 @@ import { BarChart3, PanelRight } from "lucide-react";
 import { type SetStateAction, useCallback, useEffect, useMemo } from "react";
 
 import { Button } from "~/core/components/ui/button";
+import { Tabs, TabsList, TabsTrigger } from "~/core/components/ui/tabs";
 import { queryKeys } from "~/core/integrations/tanstack-query-provider";
 import type { ApplicationStatus } from "~/features/applications/application.contracts";
 import { listApplications } from "~/features/applications/application.functions";
@@ -161,19 +162,29 @@ export function ApplicationsPage() {
 
   return (
     <div className="flex h-full w-full flex-col overflow-hidden">
-      <div className="flex h-10 w-full shrink-0 items-center justify-between border-b px-6 py-1.5">
-        <div className="flex min-w-0 items-center gap-1">
-          {tabs.map((tab) => (
-            <button
-              className={`inline-flex h-7 items-center rounded-full border px-2.5 text-xs font-medium transition-colors ${search.tab === tab.value ? "border-border bg-accent text-foreground" : "border-transparent text-muted-foreground hover:bg-accent/50 hover:text-foreground"}`}
-              key={tab.value}
-              onClick={() => navigate({ search: (previous) => ({ ...previous, tab: tab.value }) })}
-              type="button"
-            >
-              {tab.label}
-            </button>
-          ))}
-          <span className="ml-2 hidden whitespace-nowrap text-sm text-muted-foreground sm:inline">
+      <div className="flex h-14 w-full shrink-0 items-center justify-between gap-4 border-b px-4">
+        <div className="flex min-w-0 items-center gap-3">
+          <Tabs
+            className="min-w-0 gap-0"
+            onValueChange={(value) =>
+              navigate({
+                search: (previous) => ({
+                  ...previous,
+                  tab: value as (typeof tabs)[number]["value"],
+                }),
+              })
+            }
+            value={search.tab}
+          >
+            <TabsList>
+              {tabs.map((tab) => (
+                <TabsTrigger key={tab.value} value={tab.value}>
+                  {tab.label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
+          <span className="hidden whitespace-nowrap text-sm text-muted-foreground sm:inline">
             {tabApplications.length} applications
           </span>
         </div>
@@ -182,7 +193,7 @@ export function ApplicationsPage() {
           <Button
             aria-label="Application insights"
             onClick={() => togglePanel("insights")}
-            size="xs"
+            size="icon"
             variant={openPanel === "insights" ? "secondary" : "ghost"}
           >
             <BarChart3 className="size-4" />
@@ -190,7 +201,7 @@ export function ApplicationsPage() {
           <Button
             aria-label="Application breakdown"
             onClick={() => togglePanel("breakdown")}
-            size="xs"
+            size="icon"
             variant={openPanel === "breakdown" ? "secondary" : "ghost"}
           >
             <PanelRight className="size-4" />

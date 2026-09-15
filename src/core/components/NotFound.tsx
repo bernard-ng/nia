@@ -18,8 +18,8 @@ export function NotFound({ children }: { children?: ReactNode }) {
             <ArrowLeft />
             Go back
           </Button>
-          <Button asChild size="sm">
-            <Link to="/">Overview</Link>
+          <Button render={<Link to="/" />} size="sm">
+            Overview
           </Button>
         </div>
       </div>

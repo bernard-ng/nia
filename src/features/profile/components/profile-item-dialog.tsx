@@ -49,11 +49,9 @@ export function ProfileItemDialog({
       }}
       open={open}
     >
-      <DialogTrigger asChild>
-        <Button size="xs" variant="ghost">
-          <Plus />
-          Choose entries
-        </Button>
+      <DialogTrigger render={<Button size="xs" variant="ghost" />}>
+        <Plus />
+        Choose entries
       </DialogTrigger>
       <DialogContent className="flex max-h-[calc(100vh-2rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-[700px]">
         <DialogHeader className="shrink-0 border-b px-6 py-4 text-left">
@@ -203,11 +201,9 @@ function ItemPicker({
 
 function CareerLibraryLink() {
   return (
-    <Button asChild className="mt-4" size="sm" variant="outline">
-      <Link to="/career">
-        <LibraryBig />
-        Manage Career library
-      </Link>
+    <Button className="mt-4" render={<Link to="/career" />} size="sm" variant="outline">
+      <LibraryBig />
+      Manage Career library
     </Button>
   );
 }

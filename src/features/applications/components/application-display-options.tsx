@@ -17,7 +17,8 @@ import {
   SelectValue,
 } from "~/core/components/ui/select";
 import { Switch } from "~/core/components/ui/switch";
-import { cn } from "~/core/lib/utils";
+import { Tabs, TabsList, TabsTrigger } from "~/core/components/ui/tabs";
+import { Toggle } from "~/core/components/ui/toggle";
 import { useApplicationStore } from "~/features/applications/application.store";
 import type {
   ApplicationDisplayProperty,
@@ -72,41 +73,31 @@ export function ApplicationDisplayOptions({ view, onViewChange }: ApplicationDis
 
   return (
     <Popover>
-      <PopoverTrigger asChild>
-        <Button className="relative" size="xs" variant="secondary">
-          <SlidersHorizontal className="mr-1 size-4" />
-          Display
-          {(!isDefault || view === "board") && (
-            <span className="absolute right-0 top-0 size-2 rounded-full bg-orange-500" />
-          )}
-        </Button>
+      <PopoverTrigger render={<Button className="relative" variant="secondary" />}>
+        <SlidersHorizontal className="size-4" />
+        Display
+        {(!isDefault || view === "board") && (
+          <span className="absolute right-0 top-0 size-2 rounded-full bg-orange-500" />
+        )}
       </PopoverTrigger>
       <PopoverContent align="end" className="w-80 p-0">
         <div className="p-3">
-          <div className="grid grid-cols-2 gap-1 rounded-md bg-accent/50 p-1">
-            <button
-              className={cn(
-                "flex h-8 items-center justify-center gap-1.5 rounded text-xs font-medium transition-colors",
-                view === "list" ? "bg-background shadow-sm" : "text-muted-foreground",
-              )}
-              onClick={() => onViewChange("list")}
-              type="button"
-            >
-              <LayoutList className="size-3.5" />
-              List
-            </button>
-            <button
-              className={cn(
-                "flex h-8 items-center justify-center gap-1.5 rounded text-xs font-medium transition-colors",
-                view === "board" ? "bg-background shadow-sm" : "text-muted-foreground",
-              )}
-              onClick={() => onViewChange("board")}
-              type="button"
-            >
-              <LayoutGrid className="size-3.5" />
-              Board
-            </button>
-          </div>
+          <Tabs
+            className="gap-0"
+            onValueChange={(value) => onViewChange(value as ApplicationsView)}
+            value={view}
+          >
+            <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="list">
+                <LayoutList />
+                List
+              </TabsTrigger>
+              <TabsTrigger value="board">
+                <LayoutGrid />
+                Board
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
         </div>
 
         <div className="flex flex-col gap-2.5 px-3 pb-3">
@@ -119,12 +110,12 @@ export function ApplicationDisplayOptions({ view, onViewChange }: ApplicationDis
               onValueChange={(value) => setGrouping(value as ApplicationGrouping)}
               value={grouping}
             >
-              <SelectTrigger className="h-7 w-36 text-xs">
+              <SelectTrigger className="w-36">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
                 {GROUPINGS.map((option) => (
-                  <SelectItem className="text-xs" key={option.value} value={option.value}>
+                  <SelectItem key={option.value} value={option.value}>
                     {option.label}
                   </SelectItem>
                 ))}
@@ -141,12 +132,12 @@ export function ApplicationDisplayOptions({ view, onViewChange }: ApplicationDis
               onValueChange={(value) => setOrdering(value as ApplicationOrdering)}
               value={ordering}
             >
-              <SelectTrigger className="h-7 w-36 text-xs">
+              <SelectTrigger className="w-36">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
                 {ORDERINGS.map((option) => (
-                  <SelectItem className="text-xs" key={option.value} value={option.value}>
+                  <SelectItem key={option.value} value={option.value}>
                     {option.label}
                   </SelectItem>
                 ))}
@@ -162,16 +153,12 @@ export function ApplicationDisplayOptions({ view, onViewChange }: ApplicationDis
               onValueChange={(value) => setCompletedApplications(value as "all" | "none")}
               value={completedApplications}
             >
-              <SelectTrigger className="h-7 w-36 text-xs">
+              <SelectTrigger className="w-36">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem className="text-xs" value="all">
-                  All
-                </SelectItem>
-                <SelectItem className="text-xs" value="none">
-                  None
-                </SelectItem>
+                <SelectItem value="all">All</SelectItem>
+                <SelectItem value="none">None</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -197,32 +184,24 @@ export function ApplicationDisplayOptions({ view, onViewChange }: ApplicationDis
           <div className="flex flex-wrap gap-1.5">
             {APPLICATION_DISPLAY_PROPERTIES.map(
               (property: { key: ApplicationDisplayProperty; label: string }) => (
-                <button
-                  className={cn(
-                    "h-6 rounded-md border px-2 text-xs transition-colors",
-                    displayProperties[property.key]
-                      ? "border-border bg-accent text-foreground"
-                      : "border-transparent bg-accent/40 text-muted-foreground hover:text-foreground",
-                  )}
+                <Toggle
                   key={property.key}
-                  onClick={() => toggleDisplayProperty(property.key)}
-                  type="button"
+                  onPressedChange={() => toggleDisplayProperty(property.key)}
+                  pressed={displayProperties[property.key]}
+                  size="sm"
+                  variant="outline"
                 >
                   {property.label}
-                </button>
+                </Toggle>
               ),
             )}
           </div>
         </div>
 
         <div className="flex items-center border-t px-3 py-2.5">
-          <button
-            className="text-xs text-muted-foreground hover:text-foreground"
-            onClick={resetDisplaySettings}
-            type="button"
-          >
+          <Button onClick={resetDisplaySettings} size="sm" variant="ghost">
             Reset
-          </button>
+          </Button>
         </div>
       </PopoverContent>
     </Popover>

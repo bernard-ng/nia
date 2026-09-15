@@ -14,7 +14,9 @@ import { seo } from "~/seo";
 export const Route = createRootRoute({
   beforeLoad: async ({ location }) => {
     const session = await getSession();
-    const isAuthPage = location.pathname === "/login" || location.pathname === "/signup";
+    const isAuthPage = ["/forgot-password", "/login", "/reset-password"].includes(
+      location.pathname,
+    );
     const isAuthApi = location.pathname.startsWith("/api/auth/");
     const isOnboardingPage = location.pathname === "/onboarding";
 
@@ -35,7 +37,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "theme-color", content: "#f5f5f7" },
+      { name: "theme-color", content: "#ffffff" },
       ...seo({
         title: "Nia",
         description:

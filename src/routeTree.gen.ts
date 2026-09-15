@@ -13,13 +13,14 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApplicationsRouteImport } from './routes/applications'
 import { Route as CareerRouteImport } from './routes/career'
 import { Route as DocumentsRouteImport } from './routes/documents'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as OpportunitiesRouteImport } from './routes/opportunities'
 import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SettingsRouteImport } from './routes/settings'
-import { Route as SignupRouteImport } from './routes/signup'
 import { Route as ApplicationsIndexRouteImport } from './routes/applications.index'
 import { Route as ApplicationsApplicationIdRouteImport } from './routes/applications.$applicationId'
 import { Route as DocumentsIndexRouteImport } from './routes/documents.index'
@@ -49,6 +50,11 @@ const DocumentsRoute = DocumentsRouteImport.update({
   path: '/documents',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
@@ -74,14 +80,14 @@ const ProfileRoute = ProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SignupRoute = SignupRouteImport.update({
-  id: '/signup',
-  path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApplicationsIndexRoute = ApplicationsIndexRouteImport.update({
@@ -132,13 +138,14 @@ export interface FileRoutesByFullPath {
   '/applications': typeof ApplicationsRouteWithChildren
   '/career': typeof CareerRoute
   '/documents': typeof DocumentsRouteWithChildren
+  '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
   '/onboarding': typeof OnboardingRoute
   '/opportunities': typeof OpportunitiesRoute
   '/profile': typeof ProfileRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
-  '/signup': typeof SignupRoute
   '/applications/$applicationId': typeof ApplicationsApplicationIdRoute
   '/documents/$documentId': typeof DocumentsDocumentIdRoute
   '/opportunities/$opportunityId': typeof OpportunitiesOpportunityIdRoute
@@ -151,13 +158,14 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/career': typeof CareerRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
   '/onboarding': typeof OnboardingRoute
   '/opportunities': typeof OpportunitiesRoute
   '/profile': typeof ProfileRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
-  '/signup': typeof SignupRoute
   '/applications/$applicationId': typeof ApplicationsApplicationIdRoute
   '/documents/$documentId': typeof DocumentsDocumentIdRoute
   '/opportunities/$opportunityId': typeof OpportunitiesOpportunityIdRoute
@@ -173,13 +181,14 @@ export interface FileRoutesById {
   '/applications': typeof ApplicationsRouteWithChildren
   '/career': typeof CareerRoute
   '/documents': typeof DocumentsRouteWithChildren
+  '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
   '/onboarding': typeof OnboardingRoute
   '/opportunities': typeof OpportunitiesRoute
   '/profile': typeof ProfileRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
-  '/signup': typeof SignupRoute
   '/applications/$applicationId': typeof ApplicationsApplicationIdRoute
   '/documents/$documentId': typeof DocumentsDocumentIdRoute
   '/opportunities_/$opportunityId': typeof OpportunitiesOpportunityIdRoute
@@ -196,13 +205,14 @@ export interface FileRouteTypes {
     | '/applications'
     | '/career'
     | '/documents'
+    | '/forgot-password'
     | '/login'
     | '/mcp'
     | '/onboarding'
     | '/opportunities'
     | '/profile'
+    | '/reset-password'
     | '/settings'
-    | '/signup'
     | '/applications/$applicationId'
     | '/documents/$documentId'
     | '/opportunities/$opportunityId'
@@ -215,13 +225,14 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/career'
+    | '/forgot-password'
     | '/login'
     | '/mcp'
     | '/onboarding'
     | '/opportunities'
     | '/profile'
+    | '/reset-password'
     | '/settings'
-    | '/signup'
     | '/applications/$applicationId'
     | '/documents/$documentId'
     | '/opportunities/$opportunityId'
@@ -236,13 +247,14 @@ export interface FileRouteTypes {
     | '/applications'
     | '/career'
     | '/documents'
+    | '/forgot-password'
     | '/login'
     | '/mcp'
     | '/onboarding'
     | '/opportunities'
     | '/profile'
+    | '/reset-password'
     | '/settings'
-    | '/signup'
     | '/applications/$applicationId'
     | '/documents/$documentId'
     | '/opportunities_/$opportunityId'
@@ -258,13 +270,14 @@ export interface RootRouteChildren {
   ApplicationsRoute: typeof ApplicationsRouteWithChildren
   CareerRoute: typeof CareerRoute
   DocumentsRoute: typeof DocumentsRouteWithChildren
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
   LoginRoute: typeof LoginRoute
   McpRoute: typeof McpRoute
   OnboardingRoute: typeof OnboardingRoute
   OpportunitiesRoute: typeof OpportunitiesRoute
   ProfileRoute: typeof ProfileRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SettingsRoute: typeof SettingsRoute
-  SignupRoute: typeof SignupRoute
   OpportunitiesOpportunityIdRoute: typeof OpportunitiesOpportunityIdRoute
   ProfileProfileIdRoute: typeof ProfileProfileIdRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
@@ -299,6 +312,13 @@ declare module '@tanstack/react-router' {
       path: '/documents'
       fullPath: '/documents'
       preLoaderRoute: typeof DocumentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -336,18 +356,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/settings': {
       id: '/settings'
       path: '/settings'
       fullPath: '/settings'
       preLoaderRoute: typeof SettingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/signup': {
-      id: '/signup'
-      path: '/signup'
-      fullPath: '/signup'
-      preLoaderRoute: typeof SignupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/applications/': {
@@ -442,13 +462,14 @@ const rootRouteChildren: RootRouteChildren = {
   ApplicationsRoute: ApplicationsRouteWithChildren,
   CareerRoute: CareerRoute,
   DocumentsRoute: DocumentsRouteWithChildren,
+  ForgotPasswordRoute: ForgotPasswordRoute,
   LoginRoute: LoginRoute,
   McpRoute: McpRoute,
   OnboardingRoute: OnboardingRoute,
   OpportunitiesRoute: OpportunitiesRoute,
   ProfileRoute: ProfileRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SettingsRoute: SettingsRoute,
-  SignupRoute: SignupRoute,
   OpportunitiesOpportunityIdRoute: OpportunitiesOpportunityIdRoute,
   ProfileProfileIdRoute: ProfileProfileIdRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
