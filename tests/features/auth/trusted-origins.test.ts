@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 
-import { resolveTrustedOrigins } from "~/features/auth/server/trusted-origins";
+import { resolveBaseUrl, resolveTrustedOrigins } from "~/features/auth/server/trusted-origins";
 
 const baseUrl = "https://nia.test";
 
@@ -18,4 +18,9 @@ test("any port of this machine is trusted in development", () => {
   expect(
     resolveTrustedOrigins({ baseUrl, extraOrigins: undefined, isDevelopment: true }),
   ).toContain("http://localhost:*");
+});
+
+test("emailed links have a fixed address in production only", () => {
+  expect(resolveBaseUrl({ baseUrl, isDevelopment: false })).toBe(baseUrl);
+  expect(resolveBaseUrl({ baseUrl, isDevelopment: true })).toMatchObject({ fallback: baseUrl });
 });

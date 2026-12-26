@@ -18,6 +18,7 @@
 ### Fixed
 
 - Signing in works when the development server runs on another port than 3000.
+- The password reset link opens the development server that sent it, whatever its port.
 - The resume export works in the production build.
 - The overview lists the nearest deadline first.
 - Moving an application on the board is saved.

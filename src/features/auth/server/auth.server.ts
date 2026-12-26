@@ -6,12 +6,12 @@ import { getDatabase } from "~/core/lib/db/client.server";
 import * as schema from "~/core/lib/db/schema";
 
 import { sendPasswordResetEmail } from "./password-reset-email.server";
-import { resolveTrustedOrigins } from "./trusted-origins";
+import { resolveBaseUrl, resolveTrustedOrigins } from "./trusted-origins";
 
 const secret = process.env.BETTER_AUTH_SECRET;
-const baseURL = process.env.BETTER_AUTH_URL?.trim() || "http://localhost:3000";
+const baseUrl = process.env.BETTER_AUTH_URL?.trim() || "http://localhost:3000";
 const trustedOrigins = resolveTrustedOrigins({
-  baseUrl: baseURL,
+  baseUrl,
   extraOrigins: process.env.BETTER_AUTH_TRUSTED_ORIGINS,
   isDevelopment: import.meta.env.DEV,
 });
@@ -27,7 +27,7 @@ export const auth = betterAuth({
     },
   },
   appName: "Nia",
-  baseURL,
+  baseURL: resolveBaseUrl({ baseUrl, isDevelopment: import.meta.env.DEV }),
   database: drizzleAdapter(getDatabase(), {
     provider: "pg",
     schema,
