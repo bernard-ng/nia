@@ -18,17 +18,19 @@ services:
       timeout: 5s
       retries: 10
 
-  minio:
-    image: minio/minio:latest
+  # A maintained fork of MinIO, RELEASE.2026-10-26. It keeps the S3 API, the MINIO_ROOT_* variables and the data format.
+  silo:
+    image: docker.io/pgsty/silo@sha256:7bb2aff6b89efe1cb1303c10fc21d579447434ed06649ac9ec05a5e2dbf30ad7
     restart: unless-stopped
     command: ["server", "/data", "--console-address", ":9001"]
     environment:
       MINIO_ROOT_USER: ${S3_ACCESS_KEY_ID:-nia-minio}
       MINIO_ROOT_PASSWORD: ${S3_SECRET_ACCESS_KEY:-nia-minio-local-secret}
     ports:
-      - "${MINIO_API_PORT:-9000}:9000"
-      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+      - "${SILO_API_PORT:-9000}:9000"
+      - "${SILO_CONSOLE_PORT:-9001}:9001"
     volumes:
+      # The volume keeps its first name, so that the documents already stored stay.
       - nia_minio_data:/data
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
@@ -36,8 +38,8 @@ services:
       timeout: 5s
       retries: 10
 
-  minio-init:
-    image: minio/mc:latest
+  silo-init:
+    image: docker.io/pgsty/silo@sha256:7bb2aff6b89efe1cb1303c10fc21d579447434ed06649ac9ec05a5e2dbf30ad7
     environment:
       MINIO_ROOT_USER: ${S3_ACCESS_KEY_ID:-nia-minio}
       MINIO_ROOT_PASSWORD: ${S3_SECRET_ACCESS_KEY:-nia-minio-local-secret}
@@ -46,11 +48,11 @@ services:
       - /bin/sh
       - -c
       - |
-        /usr/bin/mc alias set local http://minio:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD"
-        /usr/bin/mc mb --ignore-existing "local/$$S3_BUCKET"
-        /usr/bin/mc anonymous set none "local/$$S3_BUCKET"
+        /usr/bin/mcli alias set local http://silo:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD"
+        /usr/bin/mcli mb --ignore-existing "local/$$S3_BUCKET"
+        /usr/bin/mcli anonymous set none "local/$$S3_BUCKET"
     depends_on:
-      minio:
+      silo:
         condition: service_healthy
     restart: "no"
 

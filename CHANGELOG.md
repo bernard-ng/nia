@@ -8,6 +8,7 @@
 - Lists of documents, opportunities and profiles are tables with saved sorting and columns. Their search and filters are in the URL.
 - Search (`Ctrl+K` or `Cmd+K`) finds pages, applications, opportunities, documents and profiles.
 - The shell moved from `src/core` to `src/app`, and the components to `src/core/ui`. The architecture tests check the layers.
+- Silo replaces MinIO, whose maintainers stopped publishing community images. The credentials and the `nia_minio_data` volume stay. The Compose services are now `silo` and `silo-init`, and the ports are set with `SILO_API_PORT` and `SILO_CONSOLE_PORT`. Run `docker compose up -d --remove-orphans` once to remove the old containers.
 
 ### Fixed
 

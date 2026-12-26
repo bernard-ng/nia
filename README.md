@@ -23,7 +23,7 @@ The rules are in the [architecture guide](docs/technical/architecture.md).
   - data-only SSR for the private document preview
 - PostgreSQL schema modeled with Drizzle ORM
 - Better Auth email/password sessions persisted in PostgreSQL
-- Private MinIO/S3 document storage through the official AWS SDK for JavaScript
+- Private S3 document storage through the official AWS SDK for JavaScript, with [Silo](https://silo.pgsty.com) as the local server
 - Nitro Node server output for self-hosting
 - Docker production image
 
@@ -33,12 +33,12 @@ All application reads and mutations cross typed TanStack server functions and fe
 
 ```sh
 bun install
-docker compose up -d postgres minio minio-init adminer
+docker compose up -d postgres silo silo-init adminer
 bun run db:migrate
 bun run dev
 ```
 
-The default local URL is `http://localhost:3000`. MinIO's S3 API is available at `http://localhost:9000`, and its console is at `http://localhost:9001`. The `minio-init` service creates the private `application-workspace` bucket automatically. Adminer is available at `http://localhost:8080`; use system `PostgreSQL`, server `postgres` when Adminer runs in Compose (or `localhost` outside Compose), username/password `nia`, and database `nia`.
+The default local URL is `http://localhost:3000`. Silo's S3 API is available at `http://localhost:9000`, and its console is at `http://localhost:9001`. The `silo-init` service creates the private `application-workspace` bucket automatically. Adminer is available at `http://localhost:8080`; use system `PostgreSQL`, server `postgres` when Adminer runs in Compose (or `localhost` outside Compose), username/password `nia`, and database `nia`.
 
 Document bytes are stored only in that private bucket. PostgreSQL keeps the document metadata and
 an `s3://bucket/key` URL.
@@ -49,7 +49,7 @@ To run the complete application stack, including automatic migrations:
 docker compose up --build
 ```
 
-PostgreSQL data is retained in the `nia_postgres_data` named volume, and MinIO objects are retained in `nia_minio_data`. Nia starts with an empty workspace. Registration is closed: `/signup` does not exist, and accounts are created outside the interface. Profiles, opportunities, applications, and documents are then created through the interface and belong only to that account.
+PostgreSQL data is retained in the `nia_postgres_data` named volume, and Silo objects are retained in `nia_minio_data`. Silo is a maintained fork of MinIO, so the volume keeps its first name and its documents. Nia starts with an empty workspace. Registration is closed: `/signup` does not exist, and accounts are created outside the interface. Profiles, opportunities, applications, and documents are then created through the interface and belong only to that account.
 
 ### Seed a profile from JSON
 
