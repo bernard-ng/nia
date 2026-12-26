@@ -35,6 +35,7 @@ All application reads and mutations cross typed TanStack server functions and fe
 bun install
 docker compose up -d postgres silo silo-init adminer
 bun run db:migrate
+bun run db:create-user
 bun run dev
 ```
 
@@ -49,7 +50,7 @@ To run the complete application stack, including automatic migrations:
 docker compose up --build
 ```
 
-PostgreSQL data is retained in the `nia_postgres_data` named volume, and Silo objects are retained in `nia_minio_data`. Silo is a maintained fork of MinIO, so the volume keeps its first name and its documents. Nia starts with an empty workspace. Registration is closed: `/signup` does not exist, and accounts are created outside the interface. Profiles, opportunities, applications, and documents are then created through the interface and belong only to that account.
+PostgreSQL data is retained in the `nia_postgres_data` named volume, and Silo objects are retained in `nia_minio_data`. Silo is a maintained fork of MinIO, so the volume keeps its first name and its documents. Nia starts with an empty workspace. Registration is closed: `/signup` does not exist, and `bun run db:create-user` creates an account. Profiles, opportunities, applications, and documents are then created through the interface and belong only to that account.
 
 ### Seed a profile from JSON
 

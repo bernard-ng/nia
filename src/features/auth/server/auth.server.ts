@@ -6,16 +6,15 @@ import { getDatabase } from "~/core/lib/db/client.server";
 import * as schema from "~/core/lib/db/schema";
 
 import { sendPasswordResetEmail } from "./password-reset-email.server";
+import { resolveTrustedOrigins } from "./trusted-origins";
 
 const secret = process.env.BETTER_AUTH_SECRET;
 const baseURL = process.env.BETTER_AUTH_URL?.trim() || "http://localhost:3000";
-const trustedOrigins = [
-  baseURL,
-  ...(process.env.BETTER_AUTH_TRUSTED_ORIGINS ?? "")
-    .split(",")
-    .map((origin) => origin.trim())
-    .filter(Boolean),
-].filter((origin, index, origins) => origins.indexOf(origin) === index);
+const trustedOrigins = resolveTrustedOrigins({
+  baseUrl: baseURL,
+  extraOrigins: process.env.BETTER_AUTH_TRUSTED_ORIGINS,
+  isDevelopment: import.meta.env.DEV,
+});
 
 if (!secret) {
   throw new Error("BETTER_AUTH_SECRET is required for authentication");
