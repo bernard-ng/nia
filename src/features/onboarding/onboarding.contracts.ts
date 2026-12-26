@@ -14,7 +14,7 @@ export const onboardingCareerSchema = z
         frDescription: z.string().trim().max(2_000),
         frField: z.string().trim().max(160),
         grade: z.string().trim().max(80),
-        school: z.string().trim().min(2).max(200),
+        school: z.string().trim().min(2, "Add the school.").max(200),
         startDate: optionalDateSchema,
       })
       .nullable(),
@@ -24,12 +24,12 @@ export const onboardingCareerSchema = z
         employmentType: z.string().trim().max(80),
         endDate: optionalDateSchema,
         enSummary: z.string().trim().max(2_000),
-        enTitle: z.string().trim().min(2).max(160),
+        enTitle: z.string().trim().min(2, "Add the role in English.").max(160),
         frSummary: z.string().trim().max(2_000),
         frTitle: z.string().trim().max(160),
         location: z.string().trim().max(200),
         locationType: z.string().trim().max(80),
-        organization: z.string().trim().min(2).max(200),
+        organization: z.string().trim().min(2, "Add the organization.").max(200),
         skills: z.string().trim().max(1_000),
         startDate: optionalDateSchema,
       })

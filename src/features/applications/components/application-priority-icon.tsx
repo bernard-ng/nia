@@ -1,18 +1,17 @@
 import type { SVGProps } from "react";
 
-import type { ApplicationPriority } from "~/features/applications/application.contracts";
+import type { ApplicationPriority } from "../application.contracts";
 
-export function ApplicationPriorityIcon({
-  priority,
-  ...props
-}: { priority: ApplicationPriority } & SVGProps<SVGSVGElement>) {
-  if (priority === "urgent")
+type ApplicationPriorityIconProps = SVGProps<SVGSVGElement> & { priority: ApplicationPriority };
+
+/** Always next to the name of the priority, so screen readers skip it. */
+export function ApplicationPriorityIcon({ priority, ...props }: ApplicationPriorityIconProps) {
+  if (priority === "urgent") {
     return (
       <svg
-        aria-label="Urgent priority"
+        aria-hidden="true"
         fill="currentColor"
         height="16"
-        role="img"
         viewBox="0 0 16 16"
         width="16"
         {...props}
@@ -20,13 +19,15 @@ export function ApplicationPriorityIcon({
         <path d="M3 1C1.91 1 1 1.91 1 3v10c0 1.09.91 2 2 2h10c1.09 0 2-.91 2-2V3c0-1.09-.91-2-2-2H3Zm4 3h2l-.246 4.998H7.25L7 4Zm2 7a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z" />
       </svg>
     );
+  }
+
   const activeBars = priority === "high" ? 3 : priority === "medium" ? 2 : 1;
+
   return (
     <svg
-      aria-label={`${priority} priority`}
+      aria-hidden="true"
       fill="currentColor"
       height="16"
-      role="img"
       viewBox="0 0 16 16"
       width="16"
       {...props}

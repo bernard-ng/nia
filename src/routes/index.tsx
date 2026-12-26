@@ -11,5 +11,6 @@ export const Route = createFileRoute("/")({
   ssr: true,
   loader: loadDashboardPage,
   head: () => ({ meta: [{ title: "Overview · Nia" }] }),
+  staticData: { breadcrumb: [{ label: "Overview" }] },
   component: DashboardPage,
 });

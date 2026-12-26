@@ -2,10 +2,7 @@ import PDFDocument from "pdfkit";
 
 import type { ContentLocale } from "~/core/api/contracts";
 import type { ProfileItemKind } from "~/features/career/career.contracts";
-import {
-  PROFILE_SECTION_CONFIG,
-  PROFILE_SECTION_ORDER,
-} from "~/features/profile/model/profile-sections";
+import { CAREER_SECTIONS, CAREER_SECTION_ORDER } from "~/features/career/model/career-sections";
 import type { ResumeSectionKey } from "~/features/profile/profile.contracts";
 
 type ResumeProfile = {
@@ -63,7 +60,7 @@ const PAGE_BOTTOM = 34;
 
 const PROFILE_SECTION_LABELS: Record<ContentLocale, Record<ProfileItemKind, string>> = {
   en: Object.fromEntries(
-    PROFILE_SECTION_ORDER.map((kind) => [kind, PROFILE_SECTION_CONFIG[kind].label]),
+    CAREER_SECTION_ORDER.map((kind) => [kind, CAREER_SECTIONS[kind].label]),
   ) as Record<ProfileItemKind, string>,
   fr: {
     career_break: "Interruptions de carrière",
@@ -164,7 +161,7 @@ export async function renderProfileResume(
     (item) =>
       selection.includedItemIds.includes(item.id) && selection.includedSections.includes(item.kind),
   );
-  for (const kind of PROFILE_SECTION_ORDER) {
+  for (const kind of CAREER_SECTION_ORDER) {
     const entries = selectedItems.filter((item) => item.kind === kind);
     if (!entries.length) continue;
     const title = PROFILE_SECTION_LABELS[locale][kind];

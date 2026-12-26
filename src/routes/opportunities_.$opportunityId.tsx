@@ -15,5 +15,8 @@ export const Route = createFileRoute("/opportunities_/$opportunityId")({
   head: ({ loaderData }) => ({
     meta: [{ title: `${loaderData?.opportunity.title ?? "Opportunity"} · Nia` }],
   }),
+  staticData: {
+    breadcrumb: [{ label: "Opportunities", to: "/opportunities" }, { label: "Opportunity" }],
+  },
   component: OpportunityDetailPage,
 });

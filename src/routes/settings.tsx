@@ -1,6 +1,5 @@
 import { createFileRoute, lazyRouteComponent } from "@tanstack/react-router";
 
-import { PageSkeleton, RouteErrorState } from "~/core/components/ui/data-state";
 import { loadSettingsPage } from "~/features/settings/loaders/settings.loader";
 
 const SettingsPage = lazyRouteComponent(
@@ -11,8 +10,7 @@ const SettingsPage = lazyRouteComponent(
 export const Route = createFileRoute("/settings")({
   ssr: true,
   loader: loadSettingsPage,
-  pendingComponent: () => <PageSkeleton />,
-  errorComponent: ({ error, reset }) => <RouteErrorState error={error} reset={reset} />,
-  head: () => ({ meta: [{ title: "Profile settings · Nia" }] }),
+  head: () => ({ meta: [{ title: "Settings · Nia" }] }),
+  staticData: { breadcrumb: [{ label: "Settings" }] },
   component: SettingsPage,
 });

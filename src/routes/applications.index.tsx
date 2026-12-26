@@ -1,6 +1,6 @@
 import { createFileRoute, lazyRouteComponent } from "@tanstack/react-router";
 
-import { applicationFiltersSchema } from "~/features/applications/application.contracts";
+import { applicationSearchSchema } from "~/features/applications/application.contracts";
 import { loadApplicationsPage } from "~/features/applications/loaders/application-pages.loader";
 
 const ApplicationsPage = lazyRouteComponent(
@@ -10,8 +10,9 @@ const ApplicationsPage = lazyRouteComponent(
 
 export const Route = createFileRoute("/applications/")({
   ssr: true,
-  validateSearch: applicationFiltersSchema,
+  validateSearch: applicationSearchSchema,
   loader: loadApplicationsPage,
   head: () => ({ meta: [{ title: "Applications · Nia" }] }),
+  staticData: { breadcrumb: [{ label: "Applications" }] },
   component: ApplicationsPage,
 });

@@ -82,7 +82,7 @@ export const listApplicationsSchema = paginationInputSchema.extend({
   status: applicationStatusSchema.optional(),
 });
 
-const applicationFilterSchema = z.discriminatedUnion("type", [
+export const applicationFilterSchema = z.discriminatedUnion("type", [
   z.object({
     columnId: z.enum(["status", "priority", "type", "organization", "locale"]),
     operator: z.enum(["is", "is not", "is any of", "is none of"]),
@@ -127,17 +127,21 @@ const applicationFilterSchema = z.discriminatedUnion("type", [
   }),
 ]);
 
-export const applicationFiltersSchema = z.object({
+export const applicationSearchSchema = z.object({
   filters: z.array(applicationFilterSchema).max(12).catch([]).default([]),
   q: z.string().trim().max(80).catch("").default(""),
   tab: z.enum(["all", "preparing", "submitted"]).catch("all").default("all"),
   view: z.enum(["list", "board"]).catch("list").default("list"),
 });
 
+export const applicationDetailSearchSchema = z.object({
+  tab: z.enum(["overview", "activity", "requirements"]).catch("overview").default("overview"),
+});
+
 export const createRequirementSchema = z.object({
   applicationId: entityIdSchema,
   description: z.string().trim().max(500),
-  title: z.string().trim().min(1).max(160),
+  title: z.string().trim().min(1, "Say what is required.").max(160),
 });
 
 export const setRequirementCompletedSchema = z.object({
@@ -154,3 +158,9 @@ export const deleteRequirementSchema = z.object({
 export type ApplicationPriority = z.infer<typeof applicationPrioritySchema>;
 export type ApplicationStatus = z.infer<typeof applicationStatusSchema>;
 export type ApplicationSummary = z.infer<typeof applicationSummarySchema>;
+
+export type ApplicationDetail = z.infer<typeof applicationDetailSchema>;
+
+export type ApplicationFilter = z.infer<typeof applicationFilterSchema>;
+
+export type ApplicationSearch = z.infer<typeof applicationSearchSchema>;

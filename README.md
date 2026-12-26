@@ -4,9 +4,11 @@
 
 A TanStack Start application for organizing reusable profile facts, English/French document variants, opportunities, applications, requirements, and application history.
 
-The interface directly reuses the MIT-licensed Circle layout and component language, mapped to Nia's application-tracking domain. It keeps Circle's compact navigation, grouped list views, board columns, detail panels, controls, tokens, and dark mode.
+The interface uses the same design system as Basango and the LegalterLaw platform: one panel beside a sidebar, compact tables, detail pages with a properties panel, and light and dark themes. See the [documentation](docs/README.md) for the design system and the architecture.
 
 ## Application architecture
+
+The rules are in the [architecture guide](docs/technical/architecture.md).
 
 - TanStack Start with full-document SSR and streamed loader data
 - File-based TanStack Router routes
@@ -19,7 +21,6 @@ The interface directly reuses the MIT-licensed Circle layout and component langu
 - Route-specific rendering modes:
   - full SSR for overview, lists, application detail, and profile
   - data-only SSR for the private document preview
-  - client-only rendering for device-local settings
 - PostgreSQL schema modeled with Drizzle ORM
 - Better Auth email/password sessions persisted in PostgreSQL
 - Private MinIO/S3 document storage through the official AWS SDK for JavaScript
@@ -48,12 +49,12 @@ To run the complete application stack, including automatic migrations:
 docker compose up --build
 ```
 
-PostgreSQL data is retained in the `nia_postgres_data` named volume, and MinIO objects are retained in `nia_minio_data`. Nia starts with an empty workspace. Create an account at `/signup`; profiles, opportunities, applications, and documents are then created through the interface and belong only to that account.
+PostgreSQL data is retained in the `nia_postgres_data` named volume, and MinIO objects are retained in `nia_minio_data`. Nia starts with an empty workspace. Registration is closed: `/signup` does not exist, and accounts are created outside the interface. Profiles, opportunities, applications, and documents are then created through the interface and belong only to that account.
 
 ### Seed a profile from JSON
 
 The seed command imports account links, localized profiles, experience, education, skills, and
-other career entries from a validated JSON file. Create the account through `/signup` first, then
+other career entries from a validated JSON file. The account must exist first;
 identify it without storing its email address in the seed fixture:
 
 ```sh
@@ -109,13 +110,12 @@ The build produces a portable Node server at `.output/server/index.mjs` and publ
 
 ## UI components
 
-shadcn/ui is configured for TanStack Start, Tailwind CSS v4, Radix primitives, and the existing Zinc/New York theme. Add a component with Bun:
+The components are in `src/core/ui`, on Tailwind CSS v4 and Base UI. They are copied from the design systems of Basango and the platform, so change them there first. The [design system guide](docs/technical/design-system.md) says which component to use where. To compare or add a shadcn/ui component:
 
 ```sh
+bun run ui:diff button
 bun run ui:add card
 ```
-
-Use `bun run ui:info` to inspect the configuration or `bun run ui:diff button` before replacing a customized Circle component. Generated components are placed in `src/core/components/ui` and use the existing `~/core` aliases.
 
 ## Self-host with Docker
 
@@ -129,14 +129,16 @@ Copy `.env.example` to `.env` and replace the placeholder values. Keep `DATABASE
 ## Main routes
 
 - `/` — attention-focused overview with streamed recent activity
-- `/login` and `/signup` — session login and account registration
+- `/login`, `/forgot-password` and `/reset-password` — session login and password reset
+- `/onboarding` — identity and first career entries
+- `/career` — roles, education, skills and other facts that profiles share
 - `/applications` — validated search, schema-backed priority/status filters, list/board views
 - `/applications/:applicationId` — requirements, documents, timeline, and notes
 - `/opportunities` — Markdown descriptions, open/closed lifecycle, deadline expiry, and typed create workflow
 - `/documents` — evidence and artifact library
 - `/documents/:documentId` — private, data-only-rendered document preview
-- `/profile` — side-by-side English/French structured content
-- `/settings` — client-only device preferences
+- `/profile` — English and French profiles built from the career library, with PDF export
+- `/settings` — account, links and MCP access tokens
 
 ## Security and data model notes
 

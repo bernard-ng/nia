@@ -1,254 +1,167 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { getRouteApi } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
-import { BriefcaseBusiness, CalendarDays, LibraryBig, Link2, MapPin, Trash2 } from "lucide-react";
-import type { ReactNode } from "react";
+import { LibraryBigIcon } from "lucide-react";
+import { useState } from "react";
 
-import { Button } from "~/core/components/ui/button";
-import { EmptyState } from "~/core/components/ui/data-state";
-import { queryKeys } from "~/core/integrations/tanstack-query-provider";
-import {
-  deleteCareerExperience,
-  deleteCareerItem,
-  getCareerLibrary,
-} from "~/features/career/career.functions";
-import {
-  CareerEntryDialog,
-  CareerExperienceDialog,
-} from "~/features/career/components/career-dialogs";
-import {
-  PROFILE_SECTION_CONFIG,
-  PROFILE_SECTION_ORDER,
-} from "~/features/profile/model/profile-sections";
+import { Button } from "~/core/ui/components/button";
+import { CardList } from "~/core/ui/components/card-list";
+import { CollapsibleSection } from "~/core/ui/components/collapsible-section";
+import { ConfirmDialog } from "~/core/ui/components/confirm-dialog";
+import { EmptyState } from "~/core/ui/components/empty-state";
+import { ListPage } from "~/core/ui/components/list-page";
+import { PageColumn } from "~/core/ui/components/page-column";
+import { PageHeader } from "~/core/ui/components/page-header";
+import { PageToolbar, PageToolbarActions } from "~/core/ui/components/page-toolbar";
 
-type CareerLibrary = Awaited<ReturnType<typeof getCareerLibrary>>;
-type CareerExperience = CareerLibrary["experiences"][number];
-type CareerItem = CareerLibrary["items"][number];
+import type { ProfileItemKind } from "../career.contracts";
+import {
+  type CareerExperience,
+  type CareerItem,
+  careerLibraryQuery,
+  deleteCareerExperienceMutation,
+  deleteCareerItemMutation,
+} from "../career.queries";
+import { AddCareerMenu } from "../components/add-career-menu";
+import { CareerItemDialog } from "../components/career-item-dialog";
+import { CareerRow } from "../components/career-row";
+import { ExperienceDialog } from "../components/experience-dialog";
+import {
+  countProfiles,
+  entryTitle,
+  experienceCaption,
+  itemCaption,
+} from "../model/career-entry-text";
+import { groupByCareerSection } from "../model/career-sections";
 
 const routeApi = getRouteApi("/career");
 
+type CareerDialog =
+  | { experience: CareerExperience; type: "deleteExperience" }
+  | { experience?: CareerExperience; type: "experience" }
+  | { item: CareerItem; type: "deleteItem" }
+  | { item?: CareerItem; kind: ProfileItemKind; type: "item" };
+
 export function CareerLibraryPage() {
-  const initialData = routeApi.useLoaderData();
-  const loadCareerLibrary = useServerFn(getCareerLibrary);
-  const { data = initialData } = useQuery({
-    initialData,
-    queryFn: () => loadCareerLibrary(),
-    queryKey: queryKeys.career,
+  const { data: library } = useQuery({
+    ...careerLibraryQuery(),
+    initialData: routeApi.useLoaderData(),
   });
+  const [dialog, setDialog] = useState<CareerDialog>();
+  const deleteExperience = useMutation(deleteCareerExperienceMutation());
+  const deleteItem = useMutation(deleteCareerItemMutation());
+  const isEmpty = library.experiences.length === 0 && library.items.length === 0;
+  const deletedEntry =
+    dialog?.type === "deleteExperience"
+      ? dialog.experience
+      : dialog?.type === "deleteItem"
+        ? dialog.item
+        : undefined;
 
-  return (
-    <div className="flex h-full w-full flex-col overflow-hidden">
-      <header className="flex h-14 shrink-0 items-center justify-end gap-2 border-b px-4">
-        <div className="flex shrink-0 items-center gap-2">
-          <CareerEntryDialog />
-          <CareerExperienceDialog />
-        </div>
-      </header>
-      <main className="min-h-0 flex-1 overflow-y-auto px-6 py-6">
-        <div className="mx-auto max-w-5xl space-y-8">
-          <CareerSection
-            description="Roles are account-level records. Select them from any profile without duplicating the entry."
-            title="Experience"
-          >
-            {data.experiences.map((experience) => (
-              <ExperienceRow experience={experience} key={experience.id} />
-            ))}
-            {data.experiences.length === 0 && (
-              <SectionEmpty description="No experience has been added to your career library." />
-            )}
-          </CareerSection>
-
-          {PROFILE_SECTION_ORDER.map((kind) => {
-            const entries = data.items.filter((item) => item.kind === kind);
-            if (entries.length === 0) return null;
-            return (
-              <CareerSection
-                description={`Reusable ${PROFILE_SECTION_CONFIG[kind].label.toLowerCase()} available to every profile.`}
-                key={kind}
-                title={PROFILE_SECTION_CONFIG[kind].label}
-              >
-                {entries.map((item) => (
-                  <CareerItemRow item={item} key={item.id} />
-                ))}
-              </CareerSection>
-            );
-          })}
-
-          {data.experiences.length === 0 && data.items.length === 0 && (
-            <EmptyState
-              className="min-h-80 rounded-lg border bg-container"
-              description="Add your experience, education, skills, certifications, projects, and other career facts here. Profiles will only select from this library."
-              icon={<LibraryBig />}
-              title="Your career library is empty"
-            />
-          )}
-        </div>
-      </main>
-    </div>
-  );
-}
-
-function CareerSection({
-  children,
-  description,
-  title,
-}: {
-  children: ReactNode;
-  description: string;
-  title: string;
-}) {
-  return (
-    <section>
-      <div className="mb-3">
-        <h2 className="text-base font-semibold">{title}</h2>
-        <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>
-      </div>
-      <div className="overflow-hidden rounded-lg border bg-container divide-y divide-border/60">
-        {children}
-      </div>
-    </section>
-  );
-}
-
-function ExperienceRow({ experience }: { experience: CareerExperience }) {
-  const title = experience.en.title || experience.fr.title || "Untitled role";
-  const details = [experience.employmentType, experience.locationType].filter(Boolean).join(" · ");
-  return (
-    <CareerRow
-      deleteKind="experience"
-      editor={<CareerExperienceDialog experience={experience} />}
-      id={experience.id}
-      linkedProfileCount={experience.linkedProfileCount}
-      meta={
-        <>
-          {details && <span>{details}</span>}
-          {experience.location && (
-            <span className="inline-flex items-center gap-1">
-              <MapPin className="size-3" />
-              {experience.location}
-            </span>
-          )}
-          {experience.startDate && (
-            <span className="inline-flex items-center gap-1">
-              <CalendarDays className="size-3" />
-              {formatRange(experience.startDate, experience.endDate, experience.current)}
-            </span>
-          )}
-        </>
-      }
-      subtitle={experience.organization}
-      title={title}
-    />
-  );
-}
-
-function CareerItemRow({ item }: { item: CareerItem }) {
-  const title = item.en.title || item.fr.title || "Untitled entry";
-  const subtitle = [item.organization, item.en.subtitle || item.fr.subtitle]
-    .filter(Boolean)
-    .join(" · ");
-  return (
-    <CareerRow
-      deleteKind="item"
-      editor={<CareerEntryDialog item={item} />}
-      id={item.id}
-      linkedProfileCount={item.linkedProfileCount}
-      meta={
-        <>
-          {item.startDate && (
-            <span className="inline-flex items-center gap-1">
-              <CalendarDays className="size-3" />
-              {formatRange(item.startDate, item.endDate, item.current)}
-            </span>
-          )}
-          {item.skills && <span>{item.skills}</span>}
-        </>
-      }
-      subtitle={subtitle}
-      title={title}
-    />
-  );
-}
-
-function CareerRow({
-  deleteKind,
-  editor,
-  id,
-  linkedProfileCount,
-  meta,
-  subtitle,
-  title,
-}: {
-  deleteKind: "experience" | "item";
-  editor: ReactNode;
-  id: string;
-  linkedProfileCount: number;
-  meta: ReactNode;
-  subtitle: string;
-  title: string;
-}) {
-  const queryClient = useQueryClient();
-  const removeExperience = useServerFn(deleteCareerExperience);
-  const removeItem = useServerFn(deleteCareerItem);
-  const mutation = useMutation({
-    mutationFn: () =>
-      deleteKind === "experience"
-        ? removeExperience({ data: { id } })
-        : removeItem({ data: { id } }),
-    onSuccess: async () => {
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: queryKeys.career }),
-        queryClient.invalidateQueries({ queryKey: queryKeys.profile }),
-      ]);
-    },
-  });
-  const remove = () => {
-    const linkedWarning =
-      linkedProfileCount > 0
-        ? ` This will also remove it from ${linkedProfileCount} linked ${linkedProfileCount === 1 ? "profile" : "profiles"}.`
-        : "";
-    if (window.confirm(`Delete “${title}” from your career library?${linkedWarning}`)) {
-      mutation.mutate();
+  function closeDialog(open: boolean) {
+    if (!open) {
+      setDialog(undefined);
     }
-  };
+  }
 
   return (
-    <div className="flex min-h-16 items-center gap-4 px-4 py-3">
-      <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-medium">{title}</p>
-        {subtitle && <p className="truncate text-xs text-muted-foreground">{subtitle}</p>}
-        <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
-          {meta}
-        </div>
-      </div>
-      <span className="hidden shrink-0 items-center gap-1.5 text-xs text-muted-foreground sm:inline-flex">
-        <Link2 className="size-3.5" />
-        {linkedProfileCount === 0
-          ? "Not used"
-          : `${linkedProfileCount} ${linkedProfileCount === 1 ? "profile" : "profiles"}`}
-      </span>
-      {editor}
-      <Button
-        aria-label={`Delete ${title}`}
-        className="size-8"
-        disabled={mutation.isPending}
-        onClick={remove}
-        size="icon"
-        type="button"
-        variant="ghost"
-      >
-        <Trash2 />
-      </Button>
-    </div>
+    <ListPage>
+      <PageToolbar>
+        <PageToolbarActions>
+          <AddCareerMenu
+            onAddExperience={() => setDialog({ type: "experience" })}
+            onAddItem={(kind) => setDialog({ kind, type: "item" })}
+          />
+        </PageToolbarActions>
+      </PageToolbar>
+      <PageColumn>
+        <PageHeader
+          description="Write each fact once. Your profiles choose what they show from here."
+          title="Career library"
+        />
+        {isEmpty ? (
+          <EmptyState
+            description="Start with a role, a degree or a skill."
+            icon={<LibraryBigIcon />}
+            title="Your library is empty"
+          >
+            <Button onClick={() => setDialog({ type: "experience" })} size="sm" variant="secondary">
+              Add an experience
+            </Button>
+          </EmptyState>
+        ) : (
+          <div className="mt-4 flex flex-col gap-8">
+            {library.experiences.length > 0 ? (
+              <CollapsibleSection
+                count={library.experiences.length}
+                headingClassName="mb-2 h-7"
+                title="Experience"
+              >
+                <CardList>
+                  {library.experiences.map((experience) => (
+                    <CareerRow
+                      caption={experienceCaption(experience)}
+                      key={experience.id}
+                      linkedProfileCount={experience.linkedProfileCount}
+                      onDelete={() => setDialog({ experience, type: "deleteExperience" })}
+                      onEdit={() => setDialog({ experience, type: "experience" })}
+                      title={entryTitle(experience)}
+                    />
+                  ))}
+                </CardList>
+              </CollapsibleSection>
+            ) : null}
+            {groupByCareerSection(library.items).map((section) => (
+              <CollapsibleSection
+                count={section.items.length}
+                headingClassName="mb-2 h-7"
+                key={section.kind}
+                title={section.label}
+              >
+                <CardList>
+                  {section.items.map((item) => (
+                    <CareerRow
+                      caption={itemCaption(item)}
+                      key={item.id}
+                      linkedProfileCount={item.linkedProfileCount}
+                      onDelete={() => setDialog({ item, type: "deleteItem" })}
+                      onEdit={() => setDialog({ item, kind: item.kind, type: "item" })}
+                      title={entryTitle(item)}
+                    />
+                  ))}
+                </CardList>
+              </CollapsibleSection>
+            ))}
+          </div>
+        )}
+      </PageColumn>
+
+      {dialog?.type === "experience" ? (
+        <ExperienceDialog experience={dialog.experience} onOpenChange={closeDialog} open />
+      ) : null}
+      {dialog?.type === "item" ? (
+        <CareerItemDialog item={dialog.item} kind={dialog.kind} onOpenChange={closeDialog} open />
+      ) : null}
+      <ConfirmDialog
+        confirmLabel="Delete"
+        confirmVariant="destructive"
+        description={
+          deletedEntry?.linkedProfileCount
+            ? `It also disappears from ${countProfiles(deletedEntry.linkedProfileCount)}.`
+            : "This cannot be undone."
+        }
+        onConfirm={async () => {
+          if (dialog?.type === "deleteExperience") {
+            await deleteExperience.mutateAsync(dialog.experience.id);
+          }
+
+          if (dialog?.type === "deleteItem") {
+            await deleteItem.mutateAsync(dialog.item.id);
+          }
+        }}
+        onOpenChange={closeDialog}
+        open={deletedEntry !== undefined}
+        title={deletedEntry ? `Delete “${entryTitle(deletedEntry)}”?` : "Delete this entry?"}
+      />
+    </ListPage>
   );
-}
-
-function SectionEmpty({ description }: { description: string }) {
-  return <p className="px-4 py-6 text-center text-xs text-muted-foreground">{description}</p>;
-}
-
-function formatRange(start: string, end: string, current: boolean) {
-  const format = (value: string) =>
-    new Date(`${value}T00:00:00`).toLocaleDateString("en", { month: "short", year: "numeric" });
-  return `${format(start)} – ${current || !end ? "Present" : format(end)}`;
 }

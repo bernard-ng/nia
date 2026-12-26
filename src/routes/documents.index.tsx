@@ -13,5 +13,6 @@ export const Route = createFileRoute("/documents/")({
   validateSearch: documentsSearchSchema,
   loader: loadDocumentsPage,
   head: () => ({ meta: [{ title: "Documents · Nia" }] }),
+  staticData: { breadcrumb: [{ label: "Documents" }] },
   component: DocumentsPage,
 });

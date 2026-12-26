@@ -45,7 +45,7 @@ export const careerItemInputSchema = z
     score: z.string().trim().max(120),
     skills: z.string().trim().max(2_000),
     startDate: optionalDateSchema,
-    url: z.union([z.literal(""), z.url().max(500)]),
+    url: z.union([z.literal(""), z.url().max(500)], "Enter a full address, with https://."),
   })
   .superRefine((value, context) => {
     if (value.enTitle.length < 1 && value.frTitle.length < 1)
@@ -67,9 +67,9 @@ export const careerExperienceInputSchema = z
     frTitle: z.string().trim().max(160),
     location: z.string().trim().max(160),
     locationType: z.string().trim().max(80),
-    organization: z.string().trim().min(2).max(160),
+    organization: z.string().trim().min(2, "Add an organization.").max(160),
     skills: z.string().trim().max(2_000),
-    startDate: z.iso.date(),
+    startDate: z.iso.date("Choose a start date."),
   })
   .superRefine((value, context) => {
     if (!value.enTitle && !value.frTitle)

@@ -4,7 +4,6 @@ import { createAppApi } from "~/core/api/api.server";
 import { entityIdInputSchema } from "~/core/api/contracts";
 
 import {
-  applicationFiltersSchema,
   createApplicationSchema,
   createRequirementSchema,
   deleteRequirementSchema,
@@ -13,14 +12,10 @@ import {
   updateApplicationSchema,
 } from "./application.contracts";
 
-export { applicationFiltersSchema };
-
-export const listApplications = createServerFn({ method: "GET" })
-  .validator(applicationFiltersSchema)
-  .handler(async () => {
-    const api = await createAppApi();
-    return api.applications.list();
-  });
+export const listApplications = createServerFn({ method: "GET" }).handler(async () => {
+  const api = await createAppApi();
+  return api.applications.list();
+});
 
 export const getApplication = createServerFn({ method: "GET" })
   .validator(entityIdInputSchema)

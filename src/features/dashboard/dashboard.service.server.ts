@@ -1,6 +1,8 @@
 import { type Actor, READ_PERMISSION, runAction } from "~/core/api/actor.server";
+import { addDays, todayIsoDay } from "~/core/lib/dates";
 import { readUserById } from "~/features/account/account.repository.server";
 import { readApplicationsForUser } from "~/features/applications/application.repository.server";
+import { upcomingDeadlines } from "~/features/applications/model/upcoming-deadlines";
 import { readOpportunitiesForUser } from "~/features/opportunities/opportunity.repository.server";
 import { readProfilesForUser } from "~/features/profile/profile-read.repository.server";
 
@@ -21,18 +23,10 @@ export function createDashboardService(actor: Actor) {
         const active = applications.filter(
           (application) => !TERMINAL_APPLICATION_STATUSES.has(application.status),
         );
-        const today = new Date().toISOString().slice(0, 10);
-        const twoWeeks = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
-        const deadlines = active.filter(
-          (application) =>
-            application.deadline &&
-            application.deadline >= today &&
-            application.deadline <= twoWeeks,
-        );
-        const nextDeadline =
-          active
-            .filter((application) => application.deadline && application.deadline >= today)
-            .sort((a, b) => (a.deadline ?? "").localeCompare(b.deadline ?? ""))[0] ?? null;
+        const today = todayIsoDay();
+        const deadlines = upcomingDeadlines(active, today, addDays(today, 14));
+        const [nextDeadline = null] = upcomingDeadlines(active, today, "9999-12-31");
+
         return {
           applications: active.slice(0, 4),
           counts: {

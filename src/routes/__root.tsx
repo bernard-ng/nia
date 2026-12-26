@@ -1,13 +1,12 @@
 /// <reference types="vite/client" />
-import { HeadContent, Outlet, Scripts, createRootRoute, redirect } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { createRootRoute, redirect } from "@tanstack/react-router";
 
-import appCss from "~/app.css?url";
+import { RootComponent } from "~/app/routes/root-component";
+import { RootDocument } from "~/app/routes/root-document";
+import { RootNotFound } from "~/app/routes/root-not-found";
+import { RouteError } from "~/app/routes/route-error";
 import iconPrimaryUrl from "~/assets/icon-primary.svg";
-import { DefaultCatchBoundary } from "~/core/components/DefaultCatchBoundary";
-import { AppShell } from "~/core/components/layout/app-shell";
-import { NotFound } from "~/core/components/NotFound";
-import { TanStackQueryProvider } from "~/core/integrations/tanstack-query-provider";
+import appCss from "~/core/ui/styles/globals.css?url";
 import { getOnboardingStatus, getSession } from "~/features/auth/server/auth.functions";
 import { seo } from "~/seo";
 
@@ -37,7 +36,6 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "theme-color", content: "#ffffff" },
       ...seo({
         title: "Nia",
         description:
@@ -50,36 +48,7 @@ export const Route = createRootRoute({
     ],
   }),
   component: RootComponent,
-  errorComponent: DefaultCatchBoundary,
-  notFoundComponent: () => <NotFound />,
+  errorComponent: RouteError,
+  notFoundComponent: RootNotFound,
   shellComponent: RootDocument,
 });
-
-function RootComponent() {
-  const { isOnboardingPage, session } = Route.useRouteContext();
-  return (
-    <TanStackQueryProvider>
-      {session && !isOnboardingPage ? (
-        <AppShell>
-          <Outlet />
-        </AppShell>
-      ) : (
-        <Outlet />
-      )}
-    </TanStackQueryProvider>
-  );
-}
-
-function RootDocument({ children }: { children: ReactNode }) {
-  return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <HeadContent />
-      </head>
-      <body>
-        {children}
-        <Scripts />
-      </body>
-    </html>
-  );
-}

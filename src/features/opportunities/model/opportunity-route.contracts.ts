@@ -1,24 +1,18 @@
 import { z } from "zod";
 
-const OPPORTUNITY_TABS = ["open", "closed", "all"] as const;
-export const OPPORTUNITY_STATUSES = ["open", "closed"] as const;
-export const OPPORTUNITY_TYPES = [
-  "job",
-  "university",
-  "scholarship",
-  "fellowship",
-  "grant",
-  "conference",
-  "programme",
-] as const;
-const OPPORTUNITY_LOCALES = ["en", "fr"] as const;
+import { contentLocaleSchema } from "~/core/api/contracts";
+
+import { opportunityStatusSchema, opportunityTypeSchema } from "../opportunity.contracts";
 
 export const opportunitySearchSchema = z.object({
-  language: z.array(z.enum(OPPORTUNITY_LOCALES)).catch([]).default([]),
+  language: z.array(contentLocaleSchema).catch([]).default([]),
   organization: z.array(z.string().trim().min(1).max(120)).max(30).catch([]).default([]),
-  status: z.array(z.enum(OPPORTUNITY_STATUSES)).catch([]).default([]),
-  tab: z.enum(OPPORTUNITY_TABS).catch("open").default("open"),
-  type: z.array(z.enum(OPPORTUNITY_TYPES)).catch([]).default([]),
+  q: z.string().trim().max(80).catch("").default(""),
+  tab: z
+    .enum(["all", ...opportunityStatusSchema.options])
+    .catch("open")
+    .default("open"),
+  type: z.array(opportunityTypeSchema).catch([]).default([]),
 });
 
 export const opportunityDetailSearchSchema = z.object({

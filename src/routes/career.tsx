@@ -1,6 +1,5 @@
 import { createFileRoute, lazyRouteComponent } from "@tanstack/react-router";
 
-import { PageSkeleton, RouteErrorState } from "~/core/components/ui/data-state";
 import { loadCareerLibraryPage } from "~/features/career/loaders/career-library.loader";
 
 const CareerLibraryPage = lazyRouteComponent(
@@ -11,8 +10,7 @@ const CareerLibraryPage = lazyRouteComponent(
 export const Route = createFileRoute("/career")({
   ssr: true,
   loader: loadCareerLibraryPage,
-  pendingComponent: () => <PageSkeleton />,
-  errorComponent: ({ error, reset }) => <RouteErrorState error={error} reset={reset} />,
   head: () => ({ meta: [{ title: "Career library · Nia" }] }),
+  staticData: { breadcrumb: [{ label: "Career library" }] },
   component: CareerLibraryPage,
 });

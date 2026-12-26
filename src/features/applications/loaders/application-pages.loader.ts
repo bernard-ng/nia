@@ -1,10 +1,11 @@
 import { notFound } from "@tanstack/react-router";
 
 import { getApplication, listApplications } from "~/features/applications/application.functions";
-import { EMPTY_APPLICATION_SEARCH } from "~/features/applications/model/application-route.contracts";
 import { getProfiles } from "~/features/profile/profile.functions";
 
-export const loadApplicationsPage = () => listApplications({ data: EMPTY_APPLICATION_SEARCH });
+export function loadApplicationsPage() {
+  return listApplications();
+}
 
 export async function loadApplicationDetailPage({ params }: { params: { applicationId: string } }) {
   const [application, profiles] = await Promise.all([

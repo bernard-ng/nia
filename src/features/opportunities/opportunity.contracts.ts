@@ -29,12 +29,12 @@ export const opportunitySchema = z.object({
 });
 
 export const createOpportunitySchema = z.object({
-  deadline: z.iso.date(),
-  description: z.string().trim().min(2).max(10_000),
-  location: z.string().trim().min(2).max(120),
-  organization: z.string().trim().min(2).max(120),
+  deadline: z.iso.date("Choose a deadline."),
+  description: z.string().trim().min(2, "Add a description.").max(10_000),
+  location: z.string().trim().min(2, "Add a location.").max(120),
+  organization: z.string().trim().min(2, "Add an organization.").max(120),
   sourceLocale: contentLocaleSchema,
-  title: z.string().trim().min(2).max(120),
+  title: z.string().trim().min(2, "Add a title.").max(120),
   type: opportunityTypeSchema,
 });
 

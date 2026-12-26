@@ -12,6 +12,10 @@ function filesUnder(directory: string, suffix: string) {
     .map((entry) => join(entry.parentPath, entry.name));
 }
 
+function sourceFiles(directory: string) {
+  return [...filesUnder(directory, ".ts"), ...filesUnder(directory, ".tsx")];
+}
+
 function source(file: string) {
   return readFileSync(file, "utf8");
 }
@@ -117,6 +121,40 @@ describe("application architecture", () => {
     expect(repositories.length).toBeGreaterThanOrEqual(10);
     for (const repository of repositories)
       expect(source(repository).split("\n").length, repository).toBeLessThanOrEqual(550);
+  });
+
+  test("layers point down: app, features, core, design system", () => {
+    const uiFiles = sourceFiles(join(sourceRoot, "core/ui"));
+
+    expect(uiFiles.length).toBeGreaterThan(0);
+    for (const file of uiFiles) {
+      expect(source(file), file).not.toMatch(/["']~\/(?:app|features|routes)\//);
+      expect(source(file), file).not.toMatch(/["']~\/core\/(?!ui\/)/);
+    }
+
+    for (const directory of ["components", "lib", "query"]) {
+      for (const file of sourceFiles(join(sourceRoot, "core", directory))) {
+        expect(source(file), file).not.toMatch(/["']~\/(?:app|features|routes)\//);
+      }
+    }
+
+    for (const file of [...sourceFiles(featureRoot), ...sourceFiles(join(sourceRoot, "core"))]) {
+      expect(source(file), file).not.toMatch(/["']~\/(?:app|routes)\//);
+    }
+  });
+
+  test("the career library does not know the profiles that use it", () => {
+    for (const file of sourceFiles(join(featureRoot, "career"))) {
+      expect(source(file), file).not.toContain("~/features/profile/");
+    }
+  });
+
+  test("colors come from the design tokens", () => {
+    for (const file of [...sourceFiles(featureRoot), ...sourceFiles(join(sourceRoot, "app"))]) {
+      expect(source(file), file).not.toMatch(
+        /\b(?:bg|border|fill|ring|stroke|text)-(?:amber|blue|emerald|gray|green|indigo|neutral|red|rose|slate|violet|yellow|zinc)-\d/,
+      );
+    }
   });
 
   test("MCP is a core surface and its implementations are server-only", () => {

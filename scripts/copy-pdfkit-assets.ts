@@ -1,4 +1,4 @@
-import { cp, readdir, readFile } from "node:fs/promises";
+import { cp, readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 
 async function moduleFiles(directory: string): Promise<string[]> {
@@ -22,6 +22,17 @@ for (const file of files) {
   const source = await readFile(file, "utf8");
   if (source.includes('data/Helvetica.afm') || source.includes('data/sRGB_IEC61966_2_1.icc'))
     pdfKitModules.push(file);
+}
+
+// PDFKit finds its fonts through `__dirname`, which an ES module does not have.
+const directoryShim = "const __dirname = import.meta.dirname;\n";
+
+for (const file of pdfKitModules) {
+  const source = await readFile(file, "utf8");
+
+  if (!source.startsWith(directoryShim)) {
+    await writeFile(file, directoryShim + source);
+  }
 }
 
 const targetDirectories = [...new Set(pdfKitModules.map((file) => join(dirname(file), "data")))];

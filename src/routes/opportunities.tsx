@@ -13,5 +13,6 @@ export const Route = createFileRoute("/opportunities")({
   validateSearch: opportunitySearchSchema,
   loader: loadOpportunitiesPage,
   head: () => ({ meta: [{ title: "Opportunities · Nia" }] }),
+  staticData: { breadcrumb: [{ label: "Opportunities" }] },
   component: OpportunitiesPage,
 });
