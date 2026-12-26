@@ -8,6 +8,7 @@
 
 ### Changed
 
+- Nia has a new logo, in the style of Leganews Pro. The mark follows the light and dark themes, and the favicon uses it too.
 - The interface uses the design system of Basango and the LegalterLaw platform: sidebar and panel, tables, detail pages with properties, forms, sign-in and onboarding, in light and dark.
 - Lists of documents, opportunities and profiles are tables with saved sorting and columns. Their search and filters are in the URL.
 - Search (`Ctrl+K` or `Cmd+K`) finds pages, applications, opportunities, documents and profiles.

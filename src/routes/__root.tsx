@@ -5,7 +5,7 @@ import { RootComponent } from "~/app/routes/root-component";
 import { RootDocument } from "~/app/routes/root-document";
 import { RootNotFound } from "~/app/routes/root-not-found";
 import { RouteError } from "~/app/routes/route-error";
-import iconPrimaryUrl from "~/assets/icon-primary.svg";
+import iconUrl from "~/assets/brand/icon-navy.svg";
 import appCss from "~/core/ui/styles/globals.css?url";
 import { getOnboardingStatus, getSession } from "~/features/auth/server/auth.functions";
 import { seo } from "~/seo";
@@ -43,7 +43,7 @@ export const Route = createRootRoute({
       }),
     ],
     links: [
-      { rel: "icon", href: iconPrimaryUrl, type: "image/svg+xml" },
+      { rel: "icon", href: iconUrl, type: "image/svg+xml" },
       { rel: "stylesheet", href: appCss },
     ],
   }),
