@@ -1,0 +1,143 @@
+name: nia-production
+
+# The complete production stack. It needs no configuration:
+# docker compose --file compose.production.yaml up --detach
+#
+# Secrets are generated at the first start and kept in the `secrets` volume. Optional overrides, such as the SMTP server,
+# come from .env.prod and .env.local. The .env of a development machine is never used. For the same reason this file has
+# no ${VARIABLE}, which Compose would read from that .env.
+
+x-service: &service
+  init: true
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options:
+      max-file: "5"
+      max-size: 10m
+
+x-app-service: &app-service
+  <<: *service
+  image: nia:production
+  # Every start builds the checked-out code. Unchanged layers come from the cache.
+  pull_policy: build
+  build:
+    context: .
+    dockerfile: Dockerfile.prod
+  env_file:
+    - path: ./.env.prod
+      required: false
+    - path: ./.env.local
+      required: false
+  environment:
+    BETTER_AUTH_URL: https://nia.ngandu.dev
+    HOST: 0.0.0.0
+    NODE_ENV: production
+    PORT: "3000"
+    S3_ACCESS_KEY_ID: nia
+    S3_BUCKET: application-workspace
+    S3_ENDPOINT: http://silo:9000
+    S3_REGION: us-east-1
+  volumes:
+    - secrets:/var/lib/nia/secrets:ro
+
+# A maintained fork of MinIO, RELEASE.2026-10-26.
+x-silo-service: &silo-service
+  <<: *service
+  image: docker.io/pgsty/silo@sha256:7bb2aff6b89efe1cb1303c10fc21d579447434ed06649ac9ec05a5e2dbf30ad7
+  entrypoint: ["/bin/sh", "-ec"]
+
+services:
+  secrets:
+    <<: *app-service
+    restart: "no"
+    command: ["nia-secrets"]
+    network_mode: none
+    env_file: []
+    healthcheck:
+      disable: true
+    volumes:
+      - secrets:/var/lib/nia/secrets
+
+  migrate:
+    <<: *app-service
+    restart: "no"
+    command: ["bun", ".output/commands/migrate.js"]
+    healthcheck:
+      disable: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # Only the reverse proxy of the host reaches the published port: see deploy/nginx.
+  app:
+    <<: *app-service
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      silo-init:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:3002:3000"
+
+  postgres:
+    <<: *service
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    environment:
+      POSTGRES_DB: nia
+      POSTGRES_USER: nia
+      POSTGRES_PASSWORD_FILE: /var/lib/nia/secrets/POSTGRES_PASSWORD
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nia -d nia"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    depends_on:
+      secrets:
+        condition: service_completed_successfully
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - secrets:/var/lib/nia/secrets:ro
+
+  # Keeps the documents. The application is its only client, so it has no published port and no console.
+  silo:
+    <<: *silo-service
+    command:
+      - |
+        MINIO_ROOT_PASSWORD="$$(cat /var/lib/nia/secrets/S3_SECRET_ACCESS_KEY)"
+        export MINIO_ROOT_PASSWORD
+        exec /usr/bin/docker-entrypoint.sh server /data
+    environment:
+      MINIO_BROWSER: "off"
+      MINIO_ROOT_USER: nia
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    depends_on:
+      secrets:
+        condition: service_completed_successfully
+    volumes:
+      - silo_data:/data
+      - secrets:/var/lib/nia/secrets:ro
+
+  # Creates the private bucket at the first start.
+  silo-init:
+    <<: *silo-service
+    restart: "no"
+    command:
+      - |
+        /usr/bin/mcli alias set nia http://silo:9000 nia "$$(cat /var/lib/nia/secrets/S3_SECRET_ACCESS_KEY)"
+        /usr/bin/mcli mb --ignore-existing nia/application-workspace
+        /usr/bin/mcli anonymous set none nia/application-workspace
+    depends_on:
+      silo:
+        condition: service_healthy
+    volumes:
+      - secrets:/var/lib/nia/secrets:ro
+
+volumes:
+  postgres_data:
+  secrets:
+  silo_data:

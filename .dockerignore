@@ -1,5 +1,26 @@
-node_modules
-.output
 .git
+.github
+.idea
+.vscode
+.bun
+.cache
+.reference
+**/.DS_Store
+**/node_modules
+**/.output
+**/.tanstack
+**/*.log
+
+# Configuration comes from the container environment, never from the build context.
 .env
-*.log
+.env.*
+
+# Personal data: the seed command reads it from outside the image.
+data.json
+data
+
+compose*.yaml
+deploy
+docs
+tests
+Dockerfile*

@@ -1,0 +1,58 @@
+# syntax=docker/dockerfile:1@sha256:ecfaec9ed6d810b56388c508f4121597bfbba70d41a6dfeee4d8cad5f295fc32
+
+# The application, the database migrations and the account commands run from this image with different commands.
+
+FROM oven/bun:1.4.2-slim@sha256:cb3bbbb08e13a4a2ff400f24c7a2a1d5efa83f6ef8544d52d95a519631e2fc61 AS build
+
+RUN install -d -o bun -g bun /workspace
+
+USER bun
+WORKDIR /workspace
+
+COPY --chown=bun:bun package.json bun.lock ./
+
+RUN --mount=type=cache,id=nia-bun,target=/home/bun/.bun/install/cache,uid=1000,gid=1000,sharing=locked \
+    bun install --frozen-lockfile --ignore-scripts
+
+COPY --chown=bun:bun . .
+
+RUN bun run build \
+    && bun build scripts/migrate.ts scripts/create-user.ts scripts/seed.ts \
+        --target=bun --minify-syntax --entry-naming='[name].js' --outdir=.output/commands
+
+FROM oven/bun:1.4.2-slim@sha256:cb3bbbb08e13a4a2ff400f24c7a2a1d5efa83f6ef8544d52d95a519631e2fc61 AS runtime
+
+ARG BUILD_DATE=
+ARG SOURCE_COMMIT=
+ARG SOURCE_REPOSITORY=https://github.com/bernard-ng/nia
+
+LABEL org.opencontainers.image.created=$BUILD_DATE
+LABEL org.opencontainers.image.revision=$SOURCE_COMMIT
+LABEL org.opencontainers.image.source=$SOURCE_REPOSITORY
+LABEL org.opencontainers.image.title="Nia"
+
+ENV HOST=0.0.0.0
+ENV NODE_ENV=production
+ENV PORT=3000
+
+WORKDIR /app
+
+COPY --from=build /workspace/.output ./.output
+COPY drizzle ./drizzle
+COPY --chmod=0555 docker/entrypoint.sh /usr/local/bin/nia-entrypoint
+COPY --chmod=0555 docker/secrets.sh /usr/local/bin/nia-secrets
+
+# A new volume takes the owner of the folder it is mounted on.
+RUN install -d -o bun -g bun -m 0755 /var/lib/nia/secrets
+
+USER bun
+
+STOPSIGNAL SIGTERM
+
+EXPOSE 3000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+    CMD ["bun", "-e", "fetch('http://127.0.0.1:3000/health/ready').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"]
+
+ENTRYPOINT ["nia-entrypoint"]
+CMD ["bun", ".output/server/index.mjs"]

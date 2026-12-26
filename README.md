@@ -44,12 +44,6 @@ The default local URL is `http://localhost:3000`. Silo's S3 API is available at 
 Document bytes are stored only in that private bucket. PostgreSQL keeps the document metadata and
 an `s3://bucket/key` URL.
 
-To run the complete application stack, including automatic migrations:
-
-```sh
-docker compose up --build
-```
-
 PostgreSQL data is retained in the `nia_postgres_data` named volume, and Silo objects are retained in `nia_minio_data`. Silo is a maintained fork of MinIO, so the volume keeps its first name and its documents. Nia starts with an empty workspace. Registration is closed: `/signup` does not exist, and `bun run db:create-user` creates an account. Profiles, opportunities, applications, and documents are then created through the interface and belong only to that account.
 
 ### Seed a profile from JSON
@@ -123,11 +117,10 @@ bun run ui:add card
 ## Self-host with Docker
 
 ```sh
-docker build -t nia .
-docker run --env-file .env -p 3000:3000 nia
+docker compose --file compose.production.yaml up --detach
 ```
 
-Copy `.env.example` to `.env` and replace the placeholder values. Keep `DATABASE_URL`, S3 credentials, and `BETTER_AUTH_SECRET` server-only. Set `BETTER_AUTH_URL` to the public origin of your self-hosted instance.
+This builds Nia, generates its secrets, applies the migrations and starts it on `127.0.0.1:3002`, behind the Nginx configuration of `deploy/nginx`. See the [production stack](docs/technical/infra/docker.md) and the [deployment guide](docs/technical/infra/deployment.md). For another domain, change `BETTER_AUTH_URL` in `compose.production.yaml` and `server_name` in the Nginx file.
 
 ## Main routes
 

@@ -56,3 +56,16 @@ jobs:
           path: .output/
           if-no-files-found: error
           include-hidden-files: true
+
+  image:
+    name: Production image
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Build the image
+        run: docker build --file Dockerfile.prod .

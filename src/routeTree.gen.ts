@@ -25,6 +25,8 @@ import { Route as ApplicationsIndexRouteImport } from './routes/applications.ind
 import { Route as ApplicationsApplicationIdRouteImport } from './routes/applications.$applicationId'
 import { Route as DocumentsIndexRouteImport } from './routes/documents.index'
 import { Route as DocumentsDocumentIdRouteImport } from './routes/documents.$documentId'
+import { Route as HealthLiveRouteImport } from './routes/health/live'
+import { Route as HealthReadyRouteImport } from './routes/health/ready'
 import { Route as OpportunitiesOpportunityIdRouteImport } from './routes/opportunities_.$opportunityId'
 import { Route as ProfileProfileIdRouteImport } from './routes/profile_.$profileId'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
@@ -111,6 +113,16 @@ const DocumentsDocumentIdRoute = DocumentsDocumentIdRouteImport.update({
   path: '/$documentId',
   getParentRoute: () => DocumentsRoute,
 } as any)
+const HealthLiveRoute = HealthLiveRouteImport.update({
+  id: '/health/live',
+  path: '/health/live',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HealthReadyRoute = HealthReadyRouteImport.update({
+  id: '/health/ready',
+  path: '/health/ready',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OpportunitiesOpportunityIdRoute =
   OpportunitiesOpportunityIdRouteImport.update({
     id: '/opportunities_/$opportunityId',
@@ -148,6 +160,8 @@ export interface FileRoutesByFullPath {
   '/settings': typeof SettingsRoute
   '/applications/$applicationId': typeof ApplicationsApplicationIdRoute
   '/documents/$documentId': typeof DocumentsDocumentIdRoute
+  '/health/live': typeof HealthLiveRoute
+  '/health/ready': typeof HealthReadyRoute
   '/opportunities/$opportunityId': typeof OpportunitiesOpportunityIdRoute
   '/profile/$profileId': typeof ProfileProfileIdRoute
   '/applications/': typeof ApplicationsIndexRoute
@@ -168,6 +182,8 @@ export interface FileRoutesByTo {
   '/settings': typeof SettingsRoute
   '/applications/$applicationId': typeof ApplicationsApplicationIdRoute
   '/documents/$documentId': typeof DocumentsDocumentIdRoute
+  '/health/live': typeof HealthLiveRoute
+  '/health/ready': typeof HealthReadyRoute
   '/opportunities/$opportunityId': typeof OpportunitiesOpportunityIdRoute
   '/profile/$profileId': typeof ProfileProfileIdRoute
   '/applications': typeof ApplicationsIndexRoute
@@ -191,6 +207,8 @@ export interface FileRoutesById {
   '/settings': typeof SettingsRoute
   '/applications/$applicationId': typeof ApplicationsApplicationIdRoute
   '/documents/$documentId': typeof DocumentsDocumentIdRoute
+  '/health/live': typeof HealthLiveRoute
+  '/health/ready': typeof HealthReadyRoute
   '/opportunities_/$opportunityId': typeof OpportunitiesOpportunityIdRoute
   '/profile_/$profileId': typeof ProfileProfileIdRoute
   '/applications/': typeof ApplicationsIndexRoute
@@ -215,6 +233,8 @@ export interface FileRouteTypes {
     | '/settings'
     | '/applications/$applicationId'
     | '/documents/$documentId'
+    | '/health/live'
+    | '/health/ready'
     | '/opportunities/$opportunityId'
     | '/profile/$profileId'
     | '/applications/'
@@ -235,6 +255,8 @@ export interface FileRouteTypes {
     | '/settings'
     | '/applications/$applicationId'
     | '/documents/$documentId'
+    | '/health/live'
+    | '/health/ready'
     | '/opportunities/$opportunityId'
     | '/profile/$profileId'
     | '/applications'
@@ -257,6 +279,8 @@ export interface FileRouteTypes {
     | '/settings'
     | '/applications/$applicationId'
     | '/documents/$documentId'
+    | '/health/live'
+    | '/health/ready'
     | '/opportunities_/$opportunityId'
     | '/profile_/$profileId'
     | '/applications/'
@@ -278,6 +302,8 @@ export interface RootRouteChildren {
   ProfileRoute: typeof ProfileRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SettingsRoute: typeof SettingsRoute
+  HealthLiveRoute: typeof HealthLiveRoute
+  HealthReadyRoute: typeof HealthReadyRoute
   OpportunitiesOpportunityIdRoute: typeof OpportunitiesOpportunityIdRoute
   ProfileProfileIdRoute: typeof ProfileProfileIdRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
@@ -398,6 +424,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocumentsDocumentIdRouteImport
       parentRoute: typeof DocumentsRoute
     }
+    '/health/live': {
+      id: '/health/live'
+      path: '/health/live'
+      fullPath: '/health/live'
+      preLoaderRoute: typeof HealthLiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/health/ready': {
+      id: '/health/ready'
+      path: '/health/ready'
+      fullPath: '/health/ready'
+      preLoaderRoute: typeof HealthReadyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/opportunities_/$opportunityId': {
       id: '/opportunities_/$opportunityId'
       path: '/opportunities/$opportunityId'
@@ -470,6 +510,8 @@ const rootRouteChildren: RootRouteChildren = {
   ProfileRoute: ProfileRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SettingsRoute: SettingsRoute,
+  HealthLiveRoute: HealthLiveRoute,
+  HealthReadyRoute: HealthReadyRoute,
   OpportunitiesOpportunityIdRoute: OpportunitiesOpportunityIdRoute,
   ProfileProfileIdRoute: ProfileProfileIdRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,

@@ -6,7 +6,7 @@ import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import { z } from "zod";
 
-import { accounts, users } from "./schema";
+import { accounts, users } from "~/core/lib/db/schema";
 
 const newUserSchema = z.object({
   email: z.email("Enter a valid email address.").toLowerCase(),
