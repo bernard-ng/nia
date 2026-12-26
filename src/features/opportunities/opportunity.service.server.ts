@@ -6,12 +6,15 @@ import { readApplicationsForUser } from "~/features/applications/application.rep
 
 import {
   createOpportunitySchema,
+  importOpportunitiesSchema,
   setOpportunityStatusSchema,
   updateOpportunityDetailsSchema,
   updateOpportunitySchema,
 } from "./opportunity.contracts";
 import {
+  appendOpportunitiesForUser,
   appendOpportunity,
+  closeExpiredOpportunitiesForUser,
   deleteOpportunityRecord,
   readOpenOpportunities,
   readOpportunitiesForUser,
@@ -40,6 +43,13 @@ export function createOpportunityService(actor: Actor) {
           application: applications.find((item) => item.opportunityId === opportunity.id) ?? null,
           opportunity,
         };
+      }),
+    import: (input: z.input<typeof importOpportunitiesSchema>) =>
+      runAction(actor, WRITE_PERMISSION, async () => {
+        const { opportunities } = importOpportunitiesSchema.parse(input);
+        const result = await appendOpportunitiesForUser(actor.userId, opportunities);
+        await closeExpiredOpportunitiesForUser(actor.userId);
+        return result;
       }),
     list: () => runAction(actor, READ_PERMISSION, () => readOpportunitiesForUser(actor.userId)),
     listEligibleForApplication: () =>

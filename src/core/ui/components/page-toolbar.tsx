@@ -43,8 +43,9 @@ export function PageToolbar({ children }: PageToolbarProps) {
 }
 
 /**
- * The actions of the page, on the right of the bar. It also holds the places that a component deep in the page fills with
- * `PageViews`, `PageActions`, `PageTableSearch` and `PageTableControls`: without it, they show nothing.
+ * The actions of the page, on the right of the bar: what adds a record comes first, then import and export, then what
+ * changes the view. It also holds the places that a component deep in the page fills with `PageViews`, `PageActions`,
+ * `PageTableSearch` and `PageTableControls`: without it, they show nothing.
  */
 export function PageToolbarActions({ children, panel }: PageToolbarActionsProps) {
   const hasTable = useHasTableBar();
@@ -58,9 +59,9 @@ export function PageToolbarActions({ children, panel }: PageToolbarActionsProps)
         </div>
       ) : null}
       <div className="ml-auto flex items-center gap-2">
-        {hasTable ? <PageToolbarSlot name="controls" /> : null}
         <PageToolbarSlot name="actions" />
         {children}
+        {hasTable ? <PageToolbarSlot name="controls" /> : null}
         {panel}
       </div>
     </>

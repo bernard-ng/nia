@@ -5,6 +5,7 @@ import { entityIdInputSchema } from "~/core/api/contracts";
 
 import {
   createOpportunitySchema,
+  importOpportunitiesSchema,
   setOpportunityStatusSchema,
   updateOpportunitySchema,
 } from "./opportunity.contracts";
@@ -31,6 +32,13 @@ export const createOpportunity = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const api = await createAppApi();
     return api.opportunities.create(data);
+  });
+
+export const importOpportunities = createServerFn({ method: "POST" })
+  .validator(importOpportunitiesSchema)
+  .handler(async ({ data }) => {
+    const api = await createAppApi();
+    return api.opportunities.import(data);
   });
 
 export const updateOpportunity = createServerFn({ method: "POST" })

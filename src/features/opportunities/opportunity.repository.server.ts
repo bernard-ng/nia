@@ -6,7 +6,12 @@ import { currentUser, findUser, toDateOnly } from "~/core/api/repository.server"
 import { getDatabase } from "~/core/lib/db/client.server";
 import { activities, applications, opportunities } from "~/core/lib/db/schema";
 
-import type { OpportunityStatus, OpportunitySummary } from "./opportunity.contracts";
+import { opportunityIdentity } from "./model/opportunity-identity";
+import type {
+  ImportedOpportunity,
+  OpportunityStatus,
+  OpportunitySummary,
+} from "./opportunity.contracts";
 
 export async function closeExpiredOpportunitiesForUser(
   userId: string,
@@ -108,6 +113,43 @@ export const appendOpportunity = createServerOnlyFn(
     return appendOpportunityForUser(user.id, input);
   },
 );
+
+/** Adds the opportunities that the account does not have yet, so a file can be imported again after a correction. */
+export async function appendOpportunitiesForUser(
+  userId: string,
+  imported: readonly ImportedOpportunity[],
+) {
+  const db = getDatabase();
+  const existing = await readOpportunitiesForUser(userId);
+  const identities = new Set(existing.map(opportunityIdentity));
+  const added = imported.filter((opportunity) => {
+    const identity = opportunityIdentity(opportunity);
+    const isNew = !identities.has(identity);
+    identities.add(identity);
+
+    return isNew;
+  });
+
+  if (added.length > 0) {
+    await db.transaction(async (transaction) => {
+      await transaction.insert(opportunities).values(
+        added.map((opportunity) => ({
+          ...opportunity,
+          deadline: new Date(`${opportunity.deadline}T12:00:00.000Z`),
+          userId,
+        })),
+      );
+      await transaction.insert(activities).values({
+        detail: `${added.length} from a file`,
+        title: "Opportunities imported",
+        tone: "blue",
+        userId,
+      });
+    });
+  }
+
+  return { added: added.length, skipped: imported.length - added.length };
+}
 
 export const updateOpportunityStatus = createServerOnlyFn(
   async (input: { id: string; status: OpportunityStatus }) => {

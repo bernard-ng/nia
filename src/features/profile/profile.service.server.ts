@@ -17,6 +17,15 @@ import {
   updateProfileRecord,
 } from "./profile.repository.server";
 import {
+  type ProfileArchive,
+  exportProfileArchiveSchema,
+  profileArchiveSchema,
+} from "./profile-archive.contracts";
+import {
+  importProfileArchiveForUser,
+  readProfileArchiveForUser,
+} from "./profile-archive.repository.server";
+import {
   deleteProfileExperience,
   deleteProfileItemRecord,
   linkProfileExperience,
@@ -48,6 +57,10 @@ export function createProfileService(actor: Actor) {
       runAction(actor, WRITE_PERMISSION, () =>
         deleteProfileItemRecord(profileItemLinkSchema.parse(input)),
       ),
+    exportArchive: (input: z.input<typeof exportProfileArchiveSchema>) =>
+      runAction(actor, READ_PERMISSION, () =>
+        readProfileArchiveForUser(actor.userId, exportProfileArchiveSchema.parse(input).profileId),
+      ),
     exportResume: (input: z.input<typeof exportProfileResumeSchema>) =>
       runAction(actor, WRITE_PERMISSION, async () => {
         const value = exportProfileResumeSchema.parse(input);
@@ -59,6 +72,13 @@ export function createProfileService(actor: Actor) {
       runAction(actor, READ_PERMISSION, () =>
         readProfileForUser(actor.userId, entityIdSchema.parse(id)),
       ),
+    importArchive: (input: z.input<typeof profileArchiveSchema>) =>
+      runAction(actor, WRITE_PERMISSION, async () => {
+        const archive: ProfileArchive = profileArchiveSchema.parse(input);
+        // Somebody who imports from the application is past the onboarding.
+        const user = { ...archive.user, onboardingCompleted: undefined };
+        await importProfileArchiveForUser(actor.userId, { ...archive, user });
+      }),
     list: () => runAction(actor, READ_PERMISSION, () => readProfilesForUser(actor.userId)),
     update: (input: z.input<typeof updateProfileSchema>) =>
       runAction(actor, WRITE_PERMISSION, () =>

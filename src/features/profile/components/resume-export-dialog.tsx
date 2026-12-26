@@ -3,7 +3,7 @@ import { DownloadIcon } from "lucide-react";
 import { useState } from "react";
 
 import type { ContentLocale } from "~/core/api/contracts";
-import { downloadBase64File } from "~/core/lib/download-file";
+import { downloadBase64File } from "~/core/lib/files/download-file";
 import { localeOptions } from "~/core/lib/locales";
 import { CardList, CardListRow } from "~/core/ui/components/card-list";
 import {

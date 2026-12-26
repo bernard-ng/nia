@@ -1,6 +1,11 @@
 import { z } from "zod";
 
-import { contentLocaleSchema, entityIdSchema, paginationInputSchema } from "~/core/api/contracts";
+import {
+  CONTENT_LOCALES,
+  contentLocaleSchema,
+  entityIdSchema,
+  paginationInputSchema,
+} from "~/core/api/contracts";
 
 export const OPPORTUNITY_STATUSES = ["open", "closed"] as const;
 export const OPPORTUNITY_TYPES = [
@@ -38,6 +43,19 @@ export const createOpportunitySchema = z.object({
   type: opportunityTypeSchema,
 });
 
+export const MAX_IMPORTED_OPPORTUNITIES = 500;
+
+export const importedOpportunitySchema = createOpportunitySchema.extend({
+  deadline: z.iso.date("Write a day as 2027-01-31."),
+  sourceLocale: z.enum(CONTENT_LOCALES, "Use English or French."),
+  status: z.enum(OPPORTUNITY_STATUSES, "Use Open or Closed."),
+  type: z.enum(OPPORTUNITY_TYPES, `Use one of: ${OPPORTUNITY_TYPES.join(", ")}.`),
+});
+
+export const importOpportunitiesSchema = z.object({
+  opportunities: z.array(importedOpportunitySchema).min(1).max(MAX_IMPORTED_OPPORTUNITIES),
+});
+
 export const updateOpportunitySchema = createOpportunitySchema.extend({
   id: entityIdSchema,
   status: opportunityStatusSchema,
@@ -57,4 +75,5 @@ export const listOpportunitiesSchema = paginationInputSchema.extend({
 
 export type OpportunityStatus = z.infer<typeof opportunityStatusSchema>;
 export type OpportunityType = z.infer<typeof opportunityTypeSchema>;
+export type ImportedOpportunity = z.infer<typeof importedOpportunitySchema>;
 export type OpportunitySummary = z.infer<typeof opportunitySchema>;

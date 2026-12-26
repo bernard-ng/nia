@@ -4,12 +4,16 @@
 
 ### Added
 
+- Opportunities can be imported from a CSV or Excel file. The rows with an error are listed before the import, and the opportunities already in the account are left out.
+- Applications, opportunities and profiles can be exported as JSON or Excel. The JSON file of the profiles has the format of `data.json`.
+- A file in the format of `data.json` can be imported from the profiles page.
 - `bun run db:create-user` creates an account, because registration is closed.
 
 ### Changed
 
 - Nia has a new logo, in the style of Leganews Pro. The mark follows the light and dark themes, and the favicon uses it too.
 - The interface uses the design system of Basango and the LegalterLaw platform: sidebar and panel, tables, detail pages with properties, forms, sign-in and onboarding, in light and dark.
+- The bar of a page starts with the button that adds a record, then import and export, then filters and display.
 - Lists of documents, opportunities and profiles are tables with saved sorting and columns. Their search and filters are in the URL.
 - Search (`Ctrl+K` or `Cmd+K`) finds pages, applications, opportunities, documents and profiles.
 - The shell moved from `src/core` to `src/app`, and the components to `src/core/ui`. The architecture tests check the layers.

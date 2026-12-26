@@ -1,10 +1,11 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { getRouteApi } from "@tanstack/react-router";
-import { Building2Icon, LanguagesIcon, PlusIcon, TagIcon } from "lucide-react";
+import { Building2Icon, FileInputIcon, LanguagesIcon, PlusIcon, TagIcon } from "lucide-react";
 import { useState } from "react";
 
 import { localeOptions } from "~/core/lib/locales";
 import { ClientDataTable } from "~/core/ui/components/client-table/client-data-table";
+import { ExportMenu } from "~/core/ui/components/export-menu";
 import {
   PageToolbar,
   PageToolbarActions,
@@ -21,13 +22,14 @@ import {
 import type { TableFacet, TableViews } from "~/core/ui/components/table-toolbar/table-filters";
 import { TableToolbar } from "~/core/ui/components/table-toolbar/table-toolbar";
 
+import { ImportOpportunitiesDialog } from "../components/import-opportunities-dialog";
 import { OpportunitiesBreakdown } from "../components/opportunities-breakdown";
 import { opportunityColumns } from "../components/opportunity-columns";
 import { OpportunityDialog } from "../components/opportunity-dialog";
 import { fromColumnFilters, toColumnFilters } from "../model/opportunity-filters";
 import { OPPORTUNITY_TYPE_LABELS } from "../model/opportunity-labels";
 import { OPPORTUNITY_TYPES } from "../opportunity.contracts";
-import { opportunitiesQuery } from "../opportunity.queries";
+import { exportOpportunitiesMutation, opportunitiesQuery } from "../opportunity.queries";
 
 const routeApi = getRouteApi("/opportunities");
 
@@ -48,6 +50,8 @@ export function OpportunitiesPage() {
   const search = routeApi.useSearch();
   const navigate = routeApi.useNavigate();
   const [isAddOpen, setIsAddOpen] = useState(false);
+  const [isImportOpen, setIsImportOpen] = useState(false);
+  const exportOpportunities = useMutation(exportOpportunitiesMutation());
   const organizations = [...new Set(opportunities.map(({ organization }) => organization))].sort();
   const facets: TableFacet[] = [
     {
@@ -82,6 +86,18 @@ export function OpportunitiesPage() {
             >
               <PlusIcon />
             </ToolbarIconButton>
+            <ToolbarIconButton
+              label="Import opportunities"
+              onClick={() => setIsImportOpen(true)}
+              type="button"
+            >
+              <FileInputIcon />
+            </ToolbarIconButton>
+            <ExportMenu
+              isExporting={exportOpportunities.isPending}
+              label="Export the opportunities"
+              onExport={exportOpportunities.mutate}
+            />
           </PageToolbarActions>
         </PageToolbar>
         <h1 className="sr-only">Opportunities</h1>
@@ -125,6 +141,7 @@ export function OpportunitiesPage() {
         </PanelPageBody>
 
         <OpportunityDialog onOpenChange={setIsAddOpen} open={isAddOpen} />
+        <ImportOpportunitiesDialog onOpenChange={setIsImportOpen} open={isImportOpen} />
       </PanelPage>
     </TableBarContext>
   );

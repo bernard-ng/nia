@@ -1,10 +1,11 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { getRouteApi } from "@tanstack/react-router";
 import { InboxIcon, ListFilterIcon, PlusIcon, SearchIcon } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "~/core/ui/components/button";
 import { EmptyState } from "~/core/ui/components/empty-state";
+import { ExportMenu } from "~/core/ui/components/export-menu";
 import { PageSearch } from "~/core/ui/components/page-search";
 import {
   PageToolbar,
@@ -21,7 +22,7 @@ import {
 import { PillGroup } from "~/core/ui/components/pill-group";
 
 import type { ApplicationSearch } from "../application.contracts";
-import { applicationsQuery } from "../application.queries";
+import { applicationsQuery, exportApplicationsMutation } from "../application.queries";
 import { useApplicationDisplay } from "../application.store";
 import { ApplicationDisplayOptions } from "../components/application-display-options";
 import { ApplicationFilterChips } from "../components/application-filter-chips";
@@ -51,6 +52,7 @@ export function ApplicationsPage() {
   const display = useApplicationDisplay();
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const exportApplications = useMutation(exportApplicationsMutation());
   const { groups, hiddenCount, scope, visible } = createApplicationsView(
     applications,
     search,
@@ -79,12 +81,26 @@ export function ApplicationsPage() {
           }))}
           value={search.tab}
         />
-        <PageToolbarActions panel={<PanelPageTrigger name="the insights" />}>
+        <div className="flex min-w-28 flex-1 justify-end">
           <PageSearch
             onChange={(q) => changeSearch({ q })}
             onOpenFilters={() => setIsFilterOpen(true)}
             placeholder="Search applications"
             value={search.q}
+          />
+        </div>
+        <PageToolbarActions panel={<PanelPageTrigger name="the insights" />}>
+          <ToolbarIconButton
+            label="Start an application"
+            onClick={() => setIsCreateOpen(true)}
+            type="button"
+          >
+            <PlusIcon />
+          </ToolbarIconButton>
+          <ExportMenu
+            isExporting={exportApplications.isPending}
+            label="Export the applications"
+            onExport={exportApplications.mutate}
           />
           <ApplicationViewToggle onChange={(view) => changeSearch({ view })} value={search.view} />
           <ApplicationFilterMenu
@@ -98,13 +114,6 @@ export function ApplicationsPage() {
             }
           />
           <ApplicationDisplayOptions />
-          <ToolbarIconButton
-            label="Start an application"
-            onClick={() => setIsCreateOpen(true)}
-            type="button"
-          >
-            <PlusIcon />
-          </ToolbarIconButton>
         </PageToolbarActions>
       </PageToolbar>
       <h1 className="sr-only">Applications</h1>

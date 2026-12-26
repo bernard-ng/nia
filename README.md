@@ -72,6 +72,8 @@ Every record has a stable `key`. The importer derives deterministic IDs from the
 those keys, so rerunning the same seed updates its records instead of creating duplicates. It merges
 seeded records into the account and does not delete data created through the interface.
 
+The same file can be imported and exported from the profiles page. See [Import and export](docs/technical/import-export.md).
+
 ## MCP server
 
 Nia exposes an authenticated Streamable HTTP MCP endpoint at `http://localhost:3000/mcp`. Its

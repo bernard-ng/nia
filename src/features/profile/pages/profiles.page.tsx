@@ -1,19 +1,21 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { getRouteApi } from "@tanstack/react-router";
-import { PlusIcon } from "lucide-react";
+import { FileInputIcon, PlusIcon } from "lucide-react";
 import { useState } from "react";
 
 import { ClientDataTable } from "~/core/ui/components/client-table/client-data-table";
+import { ExportMenu } from "~/core/ui/components/export-menu";
 import { TablePage } from "~/core/ui/components/list-page";
 import { ToolbarIconButton } from "~/core/ui/components/page-toolbar";
 import { PageActions } from "~/core/ui/components/page-toolbar-slots";
 import type { TableViews } from "~/core/ui/components/table-toolbar/table-filters";
 import { TableToolbar } from "~/core/ui/components/table-toolbar/table-toolbar";
 
+import { ImportProfilesDialog } from "../components/import-profiles-dialog";
 import { profileColumns } from "../components/profile-columns";
 import { ProfileDialog } from "../components/profile-dialog";
 import { PROFILE_READINESS_LABELS, type ProfileReadiness } from "../model/profile-readiness";
-import { profilesQuery } from "../profile.queries";
+import { exportProfilesMutation, profilesQuery } from "../profile.queries";
 
 const routeApi = getRouteApi("/profile");
 
@@ -39,6 +41,8 @@ export function ProfilesPage() {
   const { q, tab } = routeApi.useSearch();
   const navigate = routeApi.useNavigate();
   const [isAddOpen, setIsAddOpen] = useState(false);
+  const [isImportOpen, setIsImportOpen] = useState(false);
+  const exportProfiles = useMutation(exportProfilesMutation());
 
   return (
     <TablePage title="Profiles">
@@ -46,6 +50,18 @@ export function ProfilesPage() {
         <ToolbarIconButton label="Add a profile" onClick={() => setIsAddOpen(true)} type="button">
           <PlusIcon />
         </ToolbarIconButton>
+        <ToolbarIconButton
+          label="Import profiles"
+          onClick={() => setIsImportOpen(true)}
+          type="button"
+        >
+          <FileInputIcon />
+        </ToolbarIconButton>
+        <ExportMenu
+          isExporting={exportProfiles.isPending}
+          label="Export the profiles"
+          onExport={exportProfiles.mutate}
+        />
       </PageActions>
       <ClientDataTable
         columns={profileColumns}
@@ -75,6 +91,7 @@ export function ProfilesPage() {
       />
 
       <ProfileDialog onOpenChange={setIsAddOpen} open={isAddOpen} />
+      <ImportProfilesDialog onOpenChange={setIsImportOpen} open={isImportOpen} />
     </TablePage>
   );
 }

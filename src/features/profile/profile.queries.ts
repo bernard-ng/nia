@@ -1,13 +1,17 @@
 import { mutationOptions, queryOptions } from "@tanstack/react-query";
 
+import { type ExportFormat, downloadExport } from "~/core/lib/files/export-file";
 import { queryKeys } from "~/core/query/query-keys";
 
+import { profilesExport } from "./model/profiles-export";
 import {
   createProfile,
   deleteProfile,
+  exportProfileArchive,
   exportProfileResume,
   getProfile,
   getProfiles,
+  importProfileArchive,
   removeProfileExperience,
   removeProfileItem,
   reuseProfileExperience,
@@ -85,6 +89,24 @@ export function removeProfileItemMutation() {
     meta: { errorMessage: "Could not remove the entry. Try again.", invalidates },
     mutationFn: (data: Parameters<typeof removeProfileItem>[0]["data"]) =>
       removeProfileItem({ data }),
+  });
+}
+
+/** Without a profile, the file holds all of them. */
+export function exportProfilesMutation(profileId?: string) {
+  return mutationOptions({
+    meta: { errorMessage: "Could not export the profiles. Try again." },
+    mutationFn: async (format: ExportFormat) =>
+      downloadExport(format, profilesExport(await exportProfileArchive({ data: { profileId } }))),
+  });
+}
+
+/** The window of the import shows the error. */
+export function importProfilesMutation() {
+  return mutationOptions({
+    meta: { invalidates: [...invalidates, queryKeys.accountLinks] },
+    mutationFn: (data: Parameters<typeof importProfileArchive>[0]["data"]) =>
+      importProfileArchive({ data }),
   });
 }
 

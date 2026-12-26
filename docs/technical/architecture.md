@@ -11,7 +11,7 @@ Each layer imports only from the ones below it. **Checked.**
 | `src/routes` | The URL, its search parameters, its loader and its breadcrumb. A page route has 25 lines at most. |
 | `src/app` | The frame around every page: navigation, header, search window, account menu, providers, error pages. |
 | `src/features/<domain>` | One domain: its contracts, server functions, service, repository, pages and components. |
-| `src/core` | What no domain owns: the design system (`core/ui`), dates, query keys, database, storage, API and MCP. |
+| `src/core` | What no domain owns: the design system (`core/ui`), dates, files, query keys, database, storage, API and MCP. |
 
 `core/ui` imports nothing else from Nia, so it can be compared file by file with the design systems it comes from.
 

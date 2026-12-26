@@ -1,13 +1,17 @@
 import { mutationOptions, queryOptions } from "@tanstack/react-query";
 
+import { type ExportFormat, downloadExport } from "~/core/lib/files/export-file";
 import { queryKeys } from "~/core/query/query-keys";
 
+import { opportunitiesExport } from "./model/opportunity-table";
+import type { ImportedOpportunity } from "./opportunity.contracts";
 import {
   createOpportunity,
   deleteOpportunity,
   getOpenOpportunities,
   getOpportunities,
   getOpportunity,
+  importOpportunities,
   setOpportunityStatus,
   updateOpportunity,
 } from "./opportunity.functions";
@@ -40,6 +44,23 @@ export function createOpportunityMutation() {
     meta: { invalidates: [queryKeys.opportunities], successMessage: "Opportunity added" },
     mutationFn: (data: Parameters<typeof createOpportunity>[0]["data"]) =>
       createOpportunity({ data }),
+  });
+}
+
+/** The window of the import shows the error. */
+export function importOpportunitiesMutation() {
+  return mutationOptions({
+    meta: { invalidates: [queryKeys.opportunities] },
+    mutationFn: (opportunities: ImportedOpportunity[]) =>
+      importOpportunities({ data: { opportunities } }),
+  });
+}
+
+export function exportOpportunitiesMutation() {
+  return mutationOptions({
+    meta: { errorMessage: "Could not export the opportunities. Try again." },
+    mutationFn: async (format: ExportFormat) =>
+      downloadExport(format, opportunitiesExport(await getOpportunities())),
   });
 }
 

@@ -23,6 +23,7 @@ import {
   setRequirementCompletedRecordForUser,
   updateApplicationRecord,
 } from "./application.repository.server";
+import { readApplicationsExportForUser } from "./application-export.repository.server";
 
 async function reloadApplication(userId: string, applicationId: string) {
   const application = await readApplicationDetailForUser(userId, applicationId);
@@ -42,6 +43,8 @@ export function createApplicationService(actor: Actor) {
       }),
     delete: (id: string) =>
       runAction(actor, WRITE_PERMISSION, () => deleteApplicationRecord(entityIdSchema.parse(id))),
+    export: () =>
+      runAction(actor, READ_PERMISSION, () => readApplicationsExportForUser(actor.userId)),
     get: (id: string) =>
       runAction(actor, READ_PERMISSION, () =>
         readApplicationDetailForUser(actor.userId, entityIdSchema.parse(id)),

@@ -8,6 +8,7 @@ import { queryKeys } from "~/core/query/query-keys";
 import { ConfirmDialog } from "~/core/ui/components/confirm-dialog";
 import { DetailDocument, DetailDocumentSection } from "~/core/ui/components/detail-document";
 import { EmptyNote } from "~/core/ui/components/empty-note";
+import { ExportMenu } from "~/core/ui/components/export-menu";
 import {
   PageBackLink,
   PageToolbar,
@@ -29,7 +30,7 @@ import { ProfileExperienceSection } from "../components/profile-experience-secti
 import { ProfileItemSections } from "../components/profile-item-sections";
 import { ProfileProperties } from "../components/profile-properties";
 import { ResumeExportDialog } from "../components/resume-export-dialog";
-import { deleteProfileMutation, profileQuery } from "../profile.queries";
+import { deleteProfileMutation, exportProfilesMutation, profileQuery } from "../profile.queries";
 
 const routeApi = getRouteApi("/profile_/$profileId");
 
@@ -44,6 +45,7 @@ export function ProfileDetailPage() {
   const { data } = useQuery({ ...profileQuery(loadedProfile.id), initialData: loadedProfile });
   const profile = data ?? loadedProfile;
   const content = profile.content[locale];
+  const exportProfile = useMutation(exportProfilesMutation(loadedProfile.id));
   const deleteProfile = useMutation({
     ...deleteProfileMutation(),
     // Leave first: the record on screen no longer exists.
@@ -75,6 +77,11 @@ export function ProfileDetailPage() {
           >
             <DownloadIcon />
           </ToolbarIconButton>
+          <ExportMenu
+            isExporting={exportProfile.isPending}
+            label="Export the profile"
+            onExport={exportProfile.mutate}
+          />
           <ToolbarIconButton
             label="Edit profile"
             onClick={() => setOpenDialog("edit")}

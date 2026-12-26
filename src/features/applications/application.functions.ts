@@ -17,6 +17,11 @@ export const listApplications = createServerFn({ method: "GET" }).handler(async 
   return api.applications.list();
 });
 
+export const exportApplications = createServerFn({ method: "GET" }).handler(async () => {
+  const api = await createAppApi();
+  return api.applications.export();
+});
+
 export const getApplication = createServerFn({ method: "GET" })
   .validator(entityIdInputSchema)
   .handler(async ({ data }) => {

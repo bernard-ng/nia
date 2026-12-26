@@ -1,5 +1,6 @@
 import { mutationOptions, queryOptions } from "@tanstack/react-query";
 
+import { type ExportFormat, downloadExport } from "~/core/lib/files/export-file";
 import { queryKeys } from "~/core/query/query-keys";
 
 import type { ApplicationStatus, ApplicationSummary } from "./application.contracts";
@@ -8,17 +9,27 @@ import {
   createRequirement,
   deleteApplication,
   deleteRequirement,
+  exportApplications,
   getApplication,
   listApplications,
   setApplicationStatus,
   setRequirementCompleted,
   updateApplication,
 } from "./application.functions";
+import { applicationsExport } from "./model/applications-export";
 
 export function applicationsQuery() {
   return queryOptions({
     queryFn: () => listApplications(),
     queryKey: queryKeys.applications,
+  });
+}
+
+export function exportApplicationsMutation() {
+  return mutationOptions({
+    meta: { errorMessage: "Could not export the applications. Try again." },
+    mutationFn: async (format: ExportFormat) =>
+      downloadExport(format, applicationsExport(await exportApplications())),
   });
 }
 

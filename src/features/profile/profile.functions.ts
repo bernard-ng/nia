@@ -10,6 +10,7 @@ import {
   profileItemLinkSchema,
   updateProfileSchema,
 } from "./profile.contracts";
+import { exportProfileArchiveSchema, profileArchiveSchema } from "./profile-archive.contracts";
 
 export const getProfiles = createServerFn({ method: "GET" }).handler(async () => {
   const api = await createAppApi();
@@ -77,4 +78,18 @@ export const exportProfileResume = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const api = await createAppApi();
     return api.profiles.exportResume(data);
+  });
+
+export const exportProfileArchive = createServerFn({ method: "GET" })
+  .validator(exportProfileArchiveSchema)
+  .handler(async ({ data }) => {
+    const api = await createAppApi();
+    return api.profiles.exportArchive(data);
+  });
+
+export const importProfileArchive = createServerFn({ method: "POST" })
+  .validator(profileArchiveSchema)
+  .handler(async ({ data }) => {
+    const api = await createAppApi();
+    await api.profiles.importArchive(data);
   });
